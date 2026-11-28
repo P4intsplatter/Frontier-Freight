@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="organ_wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B9794A"/>
+      <stop offset="0.5" stop-color="#7C4A2C"/>
+      <stop offset="1" stop-color="#442A1E"/>
+    </linearGradient>
+    <linearGradient id="organ_key" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF7E2"/>
+      <stop offset="1" stop-color="#D9C8A2"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="32" cy="58" rx="25" ry="2" fill="#2F3E55" opacity="0.45"/>
+
+  <!-- Legs and pedal -->
+  <rect x="10" y="50" width="5" height="8" fill="#5A3622" stroke="#2F3E55" stroke-width="1.2"/>
+  <rect x="49" y="50" width="5" height="8" fill="#5A3622" stroke="#2F3E55" stroke-width="1.2"/>
+  <path d="M22 54 L42 54 L40 57 L24 57 Z" fill="#B5532A" stroke="#2F3E55" stroke-width="1.1" stroke-linejoin="round"/>
+
+  <!-- Upper cabinet -->
+  <rect x="10" y="12" width="44" height="21" rx="1.6" fill="url(#organ_wood)" stroke="#2F3E55" stroke-width="1.5"/>
+  <path d="M10 12 Q32 3.6 54 12 L54 15 L10 15 Z" fill="url(#organ_wood)" stroke="#2F3E55" stroke-width="1.4" stroke-linejoin="round"/>
+  <circle cx="32" cy="7.8" r="2" fill="#E8B04A" stroke="#6F5018" stroke-width="0.8"/>
+  <!-- Fretwork panel -->
+  <rect x="14" y="17" width="36" height="13" fill="#7E2A2E" stroke="#2F3E55" stroke-width="1"/>
+  <g stroke="#E8B04A" stroke-width="0.9" fill="none" stroke-linecap="round">
+    <path d="M18 17 L18 30 M23 17 L23 30 M28 17 L28 30 M33 17 L33 30 M38 17 L38 30 M43 17 L43 30 M48 17 L48 30"/>
+    <path d="M14 23.4 L50 23.4"/>
+  </g>
+
+  <!-- Keyboard shelf -->
+  <path d="M8 34 L56 34 L58 45 L6 45 Z" fill="url(#organ_wood)" stroke="#2F3E55" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M11 36 L53 36 L54.6 43 L9.4 43 Z" fill="url(#organ_key)" stroke="#2F3E55" stroke-width="1"/>
+  <g stroke="#6F5435" stroke-width="0.6">
+    <path d="M16 36 L15.4 43 M21 36 L20.6 43 M26 36 L25.8 43 M31 36 L31 43 M36 36 L36.2 43 M41 36 L41.6 43 M46 36 L46.6 43 M51 36 L51.8 43"/>
+  </g>
+  <g fill="#1E1612">
+    <rect x="14.6" y="36" width="3" height="4.4"/>
+    <rect x="19.6" y="36" width="3" height="4.4"/>
+    <rect x="29.6" y="36" width="3" height="4.4"/>
+    <rect x="34.6" y="36" width="3" height="4.4"/>
+    <rect x="39.6" y="36" width="3" height="4.4"/>
+    <rect x="49" y="36" width="3" height="4.4"/>
+  </g>
+
+  <!-- Lower case -->
+  <rect x="8" y="45" width="48" height="8" fill="url(#organ_wood)" stroke="#2F3E55" stroke-width="1.5"/>
+  <rect x="12" y="47" width="40" height="4" fill="none" stroke="#E8B04A" stroke-width="0.8" opacity="0.8"/>
+
+  <!-- Golden rim light -->
+  <g fill="none" stroke="#E8B04A" stroke-width="1.2" stroke-linecap="round">
+    <path d="M11 11.6 Q32 5 53 11.6" opacity="0.9"/>
+    <path d="M10.8 16 L10.8 32" opacity="0.8"/>
+    <path d="M9 35 L55 35" opacity="0.85"/>
+  </g>
+</svg>

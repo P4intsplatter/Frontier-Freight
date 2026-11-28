@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="meat" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#F3C6A8"/>
+      <stop offset="0.28" stop-color="#D99483"/>
+      <stop offset="0.65" stop-color="#BA6F6C"/>
+      <stop offset="1" stop-color="#824B50"/>
+    </linearGradient>
+    <linearGradient id="fat" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#FFF0D2"/>
+      <stop offset="0.45" stop-color="#EBD4B5"/>
+      <stop offset="1" stop-color="#C7A58C"/>
+    </linearGradient>
+    <linearGradient id="rind" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#9A625A"/>
+      <stop offset="0.5" stop-color="#71464B"/>
+      <stop offset="1" stop-color="#49343D"/>
+    </linearGradient>
+    <linearGradient id="salt_pork_highlight" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#FFE2AE"/>
+      <stop offset="1" stop-color="#E8B04A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cast shadow -->
+  <ellipse cx="32" cy="53" rx="23" ry="5" fill="#49343D" opacity="0.55"/>
+
+  <!-- Rear slab shadow -->
+  <path d="M17 17 L23 12 L38 11 L45 15 L50 23 L49 32
+           L44 38 L29 41 L19 36 L14 29 Z"
+        fill="url(#rind)" stroke="#49343D" stroke-width="1.5"/>
+
+  <!-- Rear pork slab -->
+  <path d="M18 17 L24 14 L38 13 L44 17 L47 23 L46 31
+           L41 36 L29 38 L21 34 L16 28 Z"
+        fill="url(#meat)" stroke="#71464B" stroke-width="1.1"/>
+
+  <!-- Rear fat patches -->
+  <path d="M19 19 L24 16 L30 17 L29 21 L23 24
+           L19 28 L17 25 Z"
+        fill="url(#fat)"/>
+  <path d="M33 15 L39 16 L43 20 L41 24 L35 22 Z"
+        fill="#F4DEC2"/>
+  <path d="M27 31 L32 29 L36 32 L34 35 L29 35 Z"
+        fill="#E8B8A0" opacity="0.75"/>
+
+  <!-- Front slab dark silhouette -->
+  <path d="M9 30 L15 25 L24 23 L32 20 L42 22
+           L48 27 L53 35 L52 43 L47 48 L37 51
+           L24 50 L15 46 L10 40 L8 35 Z"
+        fill="url(#rind)" stroke="#49343D" stroke-width="1.8"/>
+
+  <!-- Main pork face -->
+  <path d="M12 31 L17 27 L25 25 L32 23 L41 24
+           L46 29 L50 35 L49 42 L44 46 L36 49
+           L25 48 L17 44 L12 39 L10 35 Z"
+        fill="url(#meat)" stroke="#824B50" stroke-width="1.1"/>
+
+  <!-- Large marbled fat cap -->
+  <path d="M13 31 L17 28 L24 26 L29 27 L30 30
+           L25 33 L19 35 L14 38 Z"
+        fill="url(#fat)" stroke="#C7A58C" stroke-width="0.6"/>
+
+  <!-- Creamy fat streaks -->
+  <path d="M29 25 L35 24 L40 27 L43 31 L39 33
+           L34 31 L30 29 Z"
+        fill="#F4DEC2"/>
+  <path d="M19 38 L24 35 L29 36 L32 40 L28 44
+           L22 43 Z"
+        fill="#EBD4B5"/>
+  <path d="M36 37 L41 34 L46 36 L47 40 L43 43
+           L38 42 Z"
+        fill="#F3C6A8" opacity="0.8"/>
+  <path d="M29 43 L34 41 L38 44 L36 47 L31 47 Z"
+        fill="#EBD4B5" opacity="0.75"/>
+
+  <!-- Golden light across upper-left edge -->
+  <path d="M12 31 L17 27 L25 25 L32 23 L37 24
+           L32 27 L24 29 L18 33 L14 37 Z"
+        fill="url(#salt_pork_highlight)" opacity="0.42"/>
+
+  <!-- Meat grain and marbling -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#824B50" stroke-width="0.9" opacity="0.7">
+      <path d="M17 34 L22 32 L27 33"/>
+      <path d="M31 29 L36 30 L40 32"/>
+      <path d="M20 40 L25 39 L28 41"/>
+      <path d="M35 43 L40 40 L44 40"/>
+      <path d="M28 45 L33 44"/>
+      <path d="M22 29 L24 30"/>
+    </g>
+    <g stroke="#FFF0D2" stroke-width="1.1" opacity="0.8">
+      <path d="M16 30 L21 28 L25 28"/>
+      <path d="M32 25 L37 26 L39 28"/>
+      <path d="M22 37 L26 36 L29 38"/>
+      <path d="M38 37 L42 36"/>
+    </g>
+    <g stroke="#D99483" stroke-width="1.4" opacity="0.65">
+      <path d="M18 35 L23 34"/>
+      <path d="M33 32 L37 34"/>
+      <path d="M27 40 L31 42"/>
+      <path d="M40 43 L43 41"/>
+    </g>
+  </g>
+
+  <!-- Salt crystals, scattered across cured surface -->
+  <g fill="#FFF0D2" stroke="#C7A58C" stroke-width="0.4">
+    <path d="M17 29 L19 27 L21 29 L19 31 Z"/>
+    <path d="M27 25 L29 23 L31 25 L29 27 Z"/>
+    <path d="M39 26 L41 24 L43 26 L41 28 Z"/>
+    <path d="M44 32 L46 30 L48 32 L46 34 Z"/>
+    <path d="M23 45 L25 43 L27 45 L25 47 Z"/>
+    <path d="M35 46 L37 44 L39 46 L37 48 Z"/>
+    <path d="M13 38 L15 36 L17 38 L15 40 Z"/>
+  </g>
+
+  <!-- Dark cured rind along lower edge -->
+  <path d="M12 39 L17 44 L25 48 L36 49 L44 46
+           L49 42 L47 46 L43 49 L36 51 L24 50
+           L16 47 L11 42 Z"
+        fill="#71464B" opacity="0.72"/>
+
+  <!-- Upper-left cut edge highlight -->
+  <path d="M12 31 L17 27 L25 25 L31 23"
+        fill="none" stroke="#FFE2AE" stroke-width="1.3"
+        stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Tiny aged surface speckles -->
+  <g fill="#824B50" opacity="0.5">
+    <circle cx="21" cy="32" r="0.65"/>
+    <circle cx="34" cy="35" r="0.7"/>
+    <circle cx="27" cy="44" r="0.6"/>
+    <circle cx="43" cy="38" r="0.65"/>
+    <circle cx="19" cy="41" r="0.6"/>
+  </g>
+</svg>

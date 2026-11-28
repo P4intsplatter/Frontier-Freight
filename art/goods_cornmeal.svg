@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="kernel" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#E8B04A"/>
+      <stop offset="0.5" stop-color="#C79A58"/>
+      <stop offset="1" stop-color="#8A6B43"/>
+    </linearGradient>
+    <linearGradient id="corn" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#E8B04A"/>
+      <stop offset="0.5" stop-color="#C79A58"/>
+      <stop offset="1" stop-color="#8A6B43"/>
+    </linearGradient>
+    <linearGradient id="husk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8A8A3E"/>
+      <stop offset="1" stop-color="#3F5A2A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ear of corn behind the grain pile -->
+  <path d="M36 8 C42 5 48 9 50 16 C53 25 51 35 46 42
+           C42 47 36 46 33 40 C29 32 29 18 36 8 Z"
+        fill="#3F5A2A" stroke="#2F3E55" stroke-width="1.5"/>
+  <path d="M39 10 C43 7 47 10 49 16 C51 24 49 34 44 39
+           C41 42 37 40 35 34 C32 25 34 15 39 10 Z"
+        fill="url(#corn)" stroke="#6F5435" stroke-width="1.2"/>
+
+  <!-- Individual kernels on the cob -->
+  <g fill="#E8B04A" stroke="#8A6B43" stroke-width="0.5">
+    <ellipse cx="39" cy="14" rx="2.1" ry="2.8" transform="rotate(-20 39 14)"/>
+    <ellipse cx="44" cy="13" rx="2.1" ry="2.7" transform="rotate(15 44 13)"/>
+    <ellipse cx="37" cy="19" rx="2.2" ry="2.7" transform="rotate(-15 37 19)"/>
+    <ellipse cx="42" cy="19" rx="2.2" ry="2.7"/>
+    <ellipse cx="47" cy="19" rx="2" ry="2.6" transform="rotate(15 47 19)"/>
+    <ellipse cx="36" cy="24" rx="2.1" ry="2.7"/>
+    <ellipse cx="41" cy="24" rx="2.2" ry="2.7"/>
+    <ellipse cx="46" cy="24" rx="2.1" ry="2.7"/>
+    <ellipse cx="36" cy="29" rx="2.1" ry="2.7"/>
+    <ellipse cx="41" cy="29" rx="2.2" ry="2.7"/>
+    <ellipse cx="45" cy="29" rx="2" ry="2.6"/>
+    <ellipse cx="37" cy="34" rx="2" ry="2.6"/>
+    <ellipse cx="41" cy="34" rx="2.1" ry="2.6"/>
+    <ellipse cx="44" cy="34" rx="1.9" ry="2.4"/>
+  </g>
+
+  <!-- Husk leaves -->
+  <path d="M35 39 C29 43 26 49 27 55 C34 51 38 46 39 42 Z"
+        fill="url(#husk)" stroke="#2F3E55" stroke-width="1.2"/>
+  <path d="M43 39 C45 47 49 51 54 52 C52 45 49 40 46 37 Z"
+        fill="url(#husk)" stroke="#2F3E55" stroke-width="1.2"/>
+  <path d="M37 40 C35 48 35 52 38 56 C42 49 43 44 42 40 Z"
+        fill="#8A8A3E" stroke="#2F3E55" stroke-width="1.1"/>
+
+  <!-- Ground shadow under grain pile -->
+  <ellipse cx="29" cy="53" rx="23" ry="6" fill="#2F3E55" opacity="0.55"/>
+
+  <!-- Large mound of ground cornmeal -->
+  <path d="M6 49 L10 44 L15 40 L20 35 L25 32 L29 30
+           L34 33 L39 36 L44 40 L49 44 L54 48
+           L57 52 L54 56 L48 57 L14 57 L8 55 Z"
+        fill="#8A6B43" stroke="#6F5435" stroke-width="1.5"/>
+
+  <!-- Main golden grain mound -->
+  <path d="M8 49 L13 44 L18 40 L23 36 L28 33
+           L32 32 L36 34 L41 37 L46 41 L51 45
+           L55 49 L54 53 L49 55 L15 55 L10 53 Z"
+        fill="url(#kernel)"/>
+
+  <!-- Sunlit surface -->
+  <path d="M10 48 L15 43 L20 39 L25 36 L29 34
+           L33 34 L38 37 L34 39 L27 41 L21 45
+           L15 49 Z"
+        fill="#E8B04A" opacity="0.7"/>
+
+  <!-- Grainy texture: individual coarse meal pieces -->
+  <g fill="#E0C48E" opacity="0.9">
+    <ellipse cx="17" cy="45" rx="1.5" ry="1" transform="rotate(-30 17 45)"/>
+    <ellipse cx="21" cy="41" rx="1.3" ry="0.9" transform="rotate(20 21 41)"/>
+    <ellipse cx="25" cy="38" rx="1.5" ry="1" transform="rotate(-15 25 38)"/>
+    <ellipse cx="29" cy="36" rx="1.3" ry="1"/>
+    <ellipse cx="34" cy="37" rx="1.5" ry="1" transform="rotate(25 34 37)"/>
+    <ellipse cx="39" cy="40" rx="1.4" ry="0.9" transform="rotate(-20 39 40)"/>
+    <ellipse cx="44" cy="43" rx="1.5" ry="1"/>
+    <ellipse cx="48" cy="47" rx="1.3" ry="0.9"/>
+    <ellipse cx="20" cy="49" rx="1.5" ry="1"/>
+    <ellipse cx="26" cy="45" rx="1.4" ry="0.9"/>
+    <ellipse cx="31" cy="43" rx="1.5" ry="1"/>
+    <ellipse cx="36" cy="44" rx="1.3" ry="0.9"/>
+    <ellipse cx="41" cy="47" rx="1.5" ry="1"/>
+    <ellipse cx="46" cy="50" rx="1.4" ry="0.9"/>
+    <ellipse cx="27" cy="51" rx="1.5" ry="1"/>
+    <ellipse cx="33" cy="49" rx="1.3" ry="0.9"/>
+    <ellipse cx="38" cy="51" rx="1.5" ry="1"/>
+  </g>
+
+  <!-- Darker grain shadows to add depth -->
+  <g fill="#6F5435" opacity="0.6">
+    <ellipse cx="19" cy="46" rx="1.2" ry="0.8"/>
+    <ellipse cx="24" cy="43" rx="1.1" ry="0.8"/>
+    <ellipse cx="29" cy="40" rx="1.2" ry="0.8"/>
+    <ellipse cx="35" cy="41" rx="1.1" ry="0.8"/>
+    <ellipse cx="40" cy="44" rx="1.2" ry="0.8"/>
+    <ellipse cx="45" cy="47" rx="1.1" ry="0.8"/>
+    <ellipse cx="30" cy="47" rx="1.2" ry="0.8"/>
+    <ellipse cx="36" cy="48" rx="1.1" ry="0.8"/>
+  </g>
+
+  <!-- Loose meal kernels -->
+  <g fill="#C79A58" stroke="#8A6B43" stroke-width="0.5">
+    <ellipse cx="8" cy="55" rx="1.5" ry="1"/>
+    <ellipse cx="12" cy="57" rx="1.3" ry="0.9"/>
+    <ellipse cx="52" cy="56" rx="1.5" ry="1"/>
+    <ellipse cx="56" cy="53" rx="1.3" ry="0.9"/>
+  </g>
+</svg>

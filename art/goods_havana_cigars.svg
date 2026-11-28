@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="cigar_leaf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C58A4E"/>
+      <stop offset="0.45" stop-color="#7E4A28"/>
+      <stop offset="1" stop-color="#3E2418"/>
+    </linearGradient>
+    <linearGradient id="cigar_band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C0443A"/>
+      <stop offset="1" stop-color="#7A1F22"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="32" cy="49.4" rx="23" ry="2" fill="#2F3E55" opacity="0.45"/>
+  <g transform="translate(32 31) scale(0.97) translate(-32 -32)">
+  <g transform="translate(0 -13) rotate(-7 32 32)">
+    <path d="M7 29 Q7 24.6 11.6 24.6 L50 24.6 Q57 24.6 57 29 Q57 33.4 50 33.4 L11.6 33.4 Q7 33.4 7 29 Z"
+          fill="url(#cigar_leaf)" stroke="#2F3E55" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M7.4 27.4 Q7.8 25 11.6 25 L13 25 L13 33 L11.6 33 Q8 33 7.4 30.6 Z" fill="#E0B87E"/>
+    <g fill="none" stroke="#3E2418" stroke-width="0.8" stroke-linecap="round" opacity="0.7">
+      <path d="M17 25 L19 33 M24 25 L26 33 M31 25 L33 33 M45 25 L47 33 M51 25 L52.4 32"/>
+    </g>
+    <rect x="36" y="24.6" width="6" height="8.8" fill="url(#cigar_band)" stroke="#2F3E55" stroke-width="1"/>
+    <rect x="36" y="27.6" width="6" height="2.8" fill="#E8B04A"/>
+    <path d="M9 26.2 L48 26.2" fill="none" stroke="#E8B04A" stroke-width="1.1" stroke-linecap="round" opacity="0.9"/>
+  </g>
+  <g transform="translate(0 -1) rotate(-1 32 32)">
+    <path d="M7 29 Q7 24.6 11.6 24.6 L50 24.6 Q57 24.6 57 29 Q57 33.4 50 33.4 L11.6 33.4 Q7 33.4 7 29 Z"
+          fill="url(#cigar_leaf)" stroke="#2F3E55" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M7.4 27.4 Q7.8 25 11.6 25 L13 25 L13 33 L11.6 33 Q8 33 7.4 30.6 Z" fill="#E0B87E"/>
+    <g fill="none" stroke="#3E2418" stroke-width="0.8" stroke-linecap="round" opacity="0.7">
+      <path d="M17 25 L19 33 M24 25 L26 33 M31 25 L33 33 M45 25 L47 33 M51 25 L52.4 32"/>
+    </g>
+    <rect x="36" y="24.6" width="6" height="8.8" fill="url(#cigar_band)" stroke="#2F3E55" stroke-width="1"/>
+    <rect x="36" y="27.6" width="6" height="2.8" fill="#E8B04A"/>
+    <path d="M9 26.2 L48 26.2" fill="none" stroke="#E8B04A" stroke-width="1.1" stroke-linecap="round" opacity="0.9"/>
+  </g>
+  <g transform="translate(0 12) rotate(5 32 32)">
+    <path d="M7 29 Q7 24.6 11.6 24.6 L50 24.6 Q57 24.6 57 29 Q57 33.4 50 33.4 L11.6 33.4 Q7 33.4 7 29 Z"
+          fill="url(#cigar_leaf)" stroke="#2F3E55" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M7.4 27.4 Q7.8 25 11.6 25 L13 25 L13 33 L11.6 33 Q8 33 7.4 30.6 Z" fill="#E0B87E"/>
+    <g fill="none" stroke="#3E2418" stroke-width="0.8" stroke-linecap="round" opacity="0.7">
+      <path d="M17 25 L19 33 M24 25 L26 33 M31 25 L33 33 M45 25 L47 33 M51 25 L52.4 32"/>
+    </g>
+    <rect x="36" y="24.6" width="6" height="8.8" fill="url(#cigar_band)" stroke="#2F3E55" stroke-width="1"/>
+    <rect x="36" y="27.6" width="6" height="2.8" fill="#E8B04A"/>
+    <path d="M9 26.2 L48 26.2" fill="none" stroke="#E8B04A" stroke-width="1.1" stroke-linecap="round" opacity="0.9"/>
+  </g>
+  </g>
+</svg>

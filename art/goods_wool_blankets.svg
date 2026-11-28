@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="blanket" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#e9e5e1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main flat blanket -->
+  <path d="M9 14 L47 9 L56 17 L54 48 L16 55 L7 47 Z"
+        fill="url(#blanket)" stroke="#713b32" stroke-width="2.2"
+        stroke-linejoin="round"/>
+
+  <!-- Red decorative border -->
+  <path d="M13 18 L46 13 L51 19 L49 44 L17 50 L12 45 Z"
+        fill="none" stroke="#a33c35" stroke-width="2"
+        stroke-linejoin="round"/>
+
+  <!-- Abstract woven design -->
+  <path d="M22 23 L31 19 L40 22 L44 29 L39 36 L31 40 L23 36 L18 29 Z"
+        fill="none" stroke="#8b4338" stroke-width="2"
+        stroke-linejoin="round"/>
+  <path d="M27 26 L31 24 L35 26 L38 29 L35 33 L31 35 L27 33 L24 29 Z"
+        fill="#fff" stroke="#a33c35" stroke-width="1.5"
+        stroke-linejoin="round"/>
+
+  <!-- Small geometric motifs -->
+  <path d="M17 23 L20 25 L17 27 L14 25 Z
+           M44 20 L47 22 L44 24 L41 22 Z
+           M20 40 L23 42 L20 44 L17 42 Z
+           M43 38 L46 40 L43 42 L40 40 Z"
+        fill="#a33c35" stroke="#713b32" stroke-width="1"/>
+
+  <!-- Red accent lines -->
+  <path d="M16 30 L13 31 M47 30 L50 29
+           M28 43 L30 45 M36 42 L38 44"
+        fill="none" stroke="#a33c35" stroke-width="1.5"
+        stroke-linecap="round"/>
+</svg>

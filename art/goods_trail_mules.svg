@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="mule_coat" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#B58A5E"/>
+      <stop offset="0.45" stop-color="#8A6040"/>
+      <stop offset="1" stop-color="#4F3D36"/>
+    </linearGradient>
+    <linearGradient id="mule_coatLit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D2A872"/>
+      <stop offset="1" stop-color="#96704B"/>
+    </linearGradient>
+    <linearGradient id="mule_canvas" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#F0DDB0"/>
+      <stop offset="0.55" stop-color="#E0C48E"/>
+      <stop offset="1" stop-color="#9C8458"/>
+    </linearGradient>
+    <linearGradient id="mule_blanket" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#C9663A"/>
+      <stop offset="1" stop-color="#7E3A20"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(32.2 32) scale(0.93) translate(-31.5 -31.5)">
+
+  <!-- Ground shadow -->
+  <ellipse cx="34" cy="58" rx="25" ry="2" fill="#2F3E55" opacity="0.5"/>
+
+  <!-- Far-side legs, in cool shadow -->
+  <path d="M26 38 L31 38 L31 46 L30 52 L31 57 L26 57 L27 52 L26 46 Z"
+        fill="#3E3A48" stroke="#2F3E55" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M37 37 L44 37 L43 45 L41 49 L42 57 L37 57 L38 50 L36 45 Z"
+        fill="#3E3A48" stroke="#2F3E55" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M26 54 L31 54 L32 57 L26 57 Z M37 54 L42 54 L43 57 L37 57 Z" fill="#232838"/>
+
+  <!-- Tail -->
+  <path d="M54 25 L58 28 L59 36 L58 44 L55 48 L54 42 L56 35 L54 30 Z"
+        fill="#3A2A22" stroke="#2F3E55" stroke-width="1.1" stroke-linejoin="round"/>
+
+  <!-- Ears -->
+  <path d="M17 12 L20 4 L23 8 L21 15 Z"
+        fill="#5E4332" stroke="#2F3E55" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M13 13 L10 4 L15 7 L17 14 Z"
+        fill="url(#mule_coat)" stroke="#2F3E55" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M13 11 L11.5 6.5 L14.5 8.5 L15.5 12 Z" fill="#D4A58A"/>
+
+  <!-- Near-side legs -->
+  <path d="M17 36 L24 36 L24 44 L23 51 L24 57 L18 57 L19 51 L18 44 Z"
+        fill="url(#mule_coat)" stroke="#2F3E55" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M46 34 L54 34 L53 42 L51 48 L52 57 L47 57 L47 50 L44 44 Z"
+        fill="url(#mule_coat)" stroke="#2F3E55" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M18 54 L24 54 L25 57 L17 57 Z M47 54 L52 54 L53 57 L46 57 Z" fill="#2A2F3D"/>
+
+  <!-- Body and neck silhouette -->
+  <path d="M15 13 L26 19 L36 20 L45 21 L51 23 L54 25 L55 31 L54 38
+           L47 41 L38 43 L28 42 L22 41 L17 38 L17 32 L20 27 Z"
+        fill="url(#mule_coat)" stroke="#2F3E55" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Lit planes: shoulder, neck, rump -->
+  <path d="M18 24 L22 21 L27 22 L28 30 L23 34 L18 33 Z" fill="url(#mule_coatLit)" opacity="0.8"/>
+  <path d="M16 15 L22 17 L24 22 L19 26 L17 31 Z" fill="#C79A66" opacity="0.7"/>
+  <path d="M44 25 L52 25 L54 31 L50 33 L45 31 Z" fill="#B58A5E" opacity="0.75"/>
+
+  <!-- Cool belly and thigh shadow planes -->
+  <path d="M20 38 L28 41 L38 42 L47 40 L46 36 L36 37 L26 37 Z" fill="#2F3E55" opacity="0.45"/>
+  <path d="M46 34 L54 34 L54 38 L47 41 L44 38 Z" fill="#2F3E55" opacity="0.35"/>
+
+  <!-- Dark roached mane along the crest -->
+  <path d="M15 12 L22 14 L27 18 L26 21 L21 18 L15 16 Z"
+        fill="#3A2A22" stroke="#2F3E55" stroke-width="0.8" stroke-linejoin="round"/>
+
+  <!-- Saddle blanket -->
+  <path d="M27 19 L46 20 L47 31 L44 32 L29 31 L26 30 Z"
+        fill="url(#mule_blanket)" stroke="#2F3E55" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M27 27 L46 28 L46.5 30 L27 29 Z" fill="#E0C48E"/>
+  <path d="M27 19 L46 20 L46 22 L27 21 Z" fill="#E8B04A" opacity="0.55"/>
+
+  <!-- Bedroll pack lashed on top -->
+  <path d="M30 9 L44 9 Q48 9 48 14 Q48 19 44 19 L30 19 Q26 19 26 14 Q26 9 30 9 Z"
+        fill="url(#mule_canvas)" stroke="#2F3E55" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M44.5 10 Q47 11.5 47 14 Q47 17 44.5 18 Q42.5 16.5 42.5 14 Q42.5 11.5 44.5 10 Z"
+        fill="#C9AE78" stroke="#8C7650" stroke-width="0.8"/>
+  <path d="M33 9.5 L33 18.5 M39 9.5 L39 18.5"
+        fill="none" stroke="#6F5435" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M29 11 L43 11" fill="none" stroke="#FFF0C8" stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Head -->
+  <path d="M14 12 L10 16 L6 25 L4 30 L5 34 L9 35 L14 32 L18 27 L20 24 L21 19 L17 12 Z"
+        fill="url(#mule_coat)" stroke="#2F3E55" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M14 13 L10 17 L7 25 L10 27 L14 22 L17 16 Z" fill="#D2A872" opacity="0.8"/>
+  <path d="M10 26 L14 24 L16 29 L13 32 L9 35 L5 34 L4 30 L6 25 Z" fill="#CDB08A" opacity="0.9"/>
+  <path d="M14 11 L17 12 L16 16 L14 15 Z" fill="#3A2A22"/>
+
+  <!-- Halter straps -->
+  <path d="M7 28 L13 24 L15 14" fill="none" stroke="#B5532A" stroke-width="1.4"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Eye and nostril -->
+  <ellipse cx="11.5" cy="20" rx="1.3" ry="1.1" fill="#1F1A1A"/>
+  <circle cx="11" cy="19.5" r="0.45" fill="#E0C48E"/>
+  <ellipse cx="6.2" cy="30.5" rx="0.9" ry="1.3" fill="#4A3025"/>
+
+  <!-- Golden rim light, upper left -->
+  <g fill="none" stroke="#E8B04A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 13 L10 17 L7 25 L5 30" opacity="0.95"/>
+    <path d="M11 6.5 L12.4 12" opacity="0.9"/>
+    <path d="M19.6 39 L19.8 50" opacity="0.6"/>
+  </g>
+  </g>
+</svg>

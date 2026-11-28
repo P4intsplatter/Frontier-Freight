@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<g transform="translate(32 32) scale(0.918) translate(-31.10 -31.30)">
+  <defs>
+    <linearGradient id="lima" x1="0" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#f3f0d6"/>
+      <stop offset=".45" stop-color="#d9dcb0"/>
+      <stop offset="1" stop-color="#a7ad7c"/>
+    </linearGradient>
+    <linearGradient id="limaLit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffbe7"/>
+      <stop offset=".5" stop-color="#e5e5c1"/>
+      <stop offset="1" stop-color="#b8bb8e"/>
+    </linearGradient>
+    <linearGradient id="limaShade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dfe2bc"/>
+      <stop offset=".6" stop-color="#c0c49a"/>
+      <stop offset="1" stop-color="#92986b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ground shadow -->
+  <ellipse cx="32" cy="53" rx="24" ry="7" fill="#4c3c26" opacity=".19"/>
+
+  <!-- rear layer -->
+  <g stroke="#9da17b" stroke-width=".7">
+    <!-- rear left bean -->
+    <path d="M6 22
+      C4 16 9 10 16 9
+      C22 8 27 11 27 16
+      C27 20 23 23 18 24
+      C13 25 9 25 6 22Z"
+      fill="url(#lima)"/>
+    <path d="M10 15 Q15 11 20 12 Q23 13 23 16"
+      fill="none" stroke="#fffbe9" stroke-width="1.1" opacity=".75"/>
+
+    <!-- rear top -->
+    <path d="M25 13
+      C22 7 27 3 34 3
+      C40 3 45 7 44 12
+      C43 17 37 19 32 18
+      C28 17 26 16 25 13Z"
+      fill="url(#limaLit)"/>
+    <path d="M29 8 Q35 5 39 8 Q41 10 40 12"
+      fill="none" stroke="#fffdf0" stroke-width="1.2" opacity=".8"/>
+
+    <!-- rear right -->
+    <path d="M43 20
+      C39 14 44 9 51 9
+      C57 9 61 13 60 18
+      C59 23 54 25 49 24
+      C46 23 44 22 43 20Z"
+      fill="url(#limaShade)"/>
+    <path d="M47 14 Q52 11 56 13"
+      fill="none" stroke="#f6f2d9" stroke-width="1.1" opacity=".7"/>
+
+    <!-- middle left -->
+    <path d="M3 37
+      C0 31 5 25 12 24
+      C19 23 24 27 23 32
+      C22 37 17 40 11 40
+      C7 40 4 39 3 37Z"
+      fill="url(#limaLit)"/>
+    <path d="M7 30 Q12 26 17 28 Q19 29 19 31"
+      fill="none" stroke="#fffdf0" stroke-width="1.2" opacity=".7"/>
+
+    <!-- middle right -->
+    <path d="M43 35
+      C39 29 44 24 51 23
+      C57 23 61 27 60 32
+      C59 37 54 39 49 39
+      C46 38 44 37 43 35Z"
+      fill="url(#lima)"/>
+    <path d="M47 28 Q52 25 56 27"
+      fill="none" stroke="#f7f4de" stroke-width="1.1" opacity=".75"/>
+  </g>
+
+  <!-- foreground beans -->
+  <g stroke="#969b73" stroke-width=".8">
+    <!-- broad central bean -->
+    <path d="M13 37
+      C8 31 12 24 20 22
+      C27 20 35 23 37 28
+      C39 33 34 38 27 40
+      C21 42 16 41 13 37Z"
+      fill="url(#limaLit)"/>
+    <path d="M16 31
+      C20 26 26 25 31 27
+      C33 28 34 30 33 32"
+      fill="none" stroke="#fffdf1" stroke-width="1.4" opacity=".8"/>
+    <path d="M15 37 Q21 40 27 38"
+      fill="none" stroke="#b5b68c" stroke-width=".8"/>
+
+    <!-- central upper bean -->
+    <path d="M26 29
+      C22 23 27 18 35 17
+      C42 16 47 20 46 25
+      C45 30 39 33 33 32
+      C29 31 27 30 26 29Z"
+      fill="url(#lima)"/>
+    <path d="M30 23 Q35 19 40 21 Q42 22 42 24"
+      fill="none" stroke="#fffdf0" stroke-width="1.2" opacity=".75"/>
+
+    <!-- front lower left -->
+    <path d="M7 48
+      C3 42 8 36 15 35
+      C22 34 27 38 26 43
+      C25 48 19 51 14 51
+      C10 51 8 50 7 48Z"
+      fill="url(#limaShade)"/>
+    <path d="M11 42 Q15 38 20 40 Q22 41 22 43"
+      fill="none" stroke="#f7f4df" stroke-width="1.1" opacity=".75"/>
+
+    <!-- front middle bean -->
+    <path d="M22 48
+      C17 42 22 36 30 35
+      C37 34 42 38 41 43
+      C40 48 34 51 28 51
+      C25 50 23 49 22 48Z"
+      fill="url(#limaLit)"/>
+    <path d="M26 42 Q31 38 36 40 Q38 41 38 43"
+      fill="none" stroke="#fffdf0" stroke-width="1.3" opacity=".75"/>
+
+    <!-- front right bean -->
+    <path d="M39 48
+      C35 42 40 36 47 35
+      C54 34 59 38 58 43
+      C57 48 52 51 46 51
+      C42 50 40 49 39 48Z"
+      fill="url(#lima)"/>
+    <path d="M43 42 Q48 38 53 40 Q55 41 55 43"
+      fill="none" stroke="#fffdf0" stroke-width="1.1" opacity=".75"/>
+  </g>
+
+  <!-- delicate natural mottling -->
+  <g fill="#b3b78b" opacity=".35">
+    <ellipse cx="20" cy="17" rx="1.5" ry="1"/>
+    <ellipse cx="36" cy="12" rx="1.4" ry=".9"/>
+    <ellipse cx="52" cy="18" rx="1.5" ry="1"/>
+    <ellipse cx="12" cy="32" rx="1.4" ry=".9"/>
+    <ellipse cx="51" cy="31" rx="1.5" ry=".9"/>
+    <ellipse cx="18" cy="45" rx="1.3" ry=".9"/>
+    <ellipse cx="32" cy="45" rx="1.5" ry=".9"/>
+    <ellipse cx="49" cy="45" rx="1.4" ry=".9"/>
+  </g>
+</g>
+</svg>

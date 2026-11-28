@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<g transform="translate(32 32) scale(0.961) translate(-31.80 -36.40)">
+  <defs>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb9d5"/>
+      <stop offset="0.48" stop-color="#e979a8"/>
+      <stop offset="1" stop-color="#b94f7d"/>
+    </linearGradient>
+    <linearGradient id="ribbonLight" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#ffe0ee"/>
+      <stop offset="1" stop-color="#e78ab4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left bow loop -->
+  <path d="M29 30
+           C23 23 10 10 6 15
+           C1 22 11 35 26 39
+           L31 34 Z"
+        fill="url(#ribbonLight)" stroke="#853c5d" stroke-width="2"
+        stroke-linejoin="round"/>
+
+  <!-- Right bow loop -->
+  <path d="M35 30
+           C42 22 53 11 58 17
+           C62 24 51 36 37 40
+           L33 34 Z"
+        fill="url(#ribbon)" stroke="#853c5d" stroke-width="2"
+        stroke-linejoin="round"/>
+
+  <!-- Left ribbon tail -->
+  <path d="M27 35
+           L23 45 L13 56 L22 54 L28 59
+           L32 39 Z"
+        fill="url(#ribbonLight)" stroke="#853c5d" stroke-width="2"
+        stroke-linejoin="round"/>
+
+  <!-- Right ribbon tail -->
+  <path d="M36 35
+           L40 45 L51 55 L43 54 L37 59
+           L32 39 Z"
+        fill="url(#ribbon)" stroke="#853c5d" stroke-width="2"
+        stroke-linejoin="round"/>
+
+  <!-- Bow center knot -->
+  <ellipse cx="32" cy="32" rx="6" ry="7"
+           fill="#f6a8ca" stroke="#853c5d" stroke-width="2"/>
+
+  <!-- Silk highlights -->
+  <path d="M10 18 C14 19 20 26 23 30"
+        fill="none" stroke="#fff0f7" stroke-width="2"
+        stroke-linecap="round"/>
+  <path d="M53 19 C49 21 43 27 40 30"
+        fill="none" stroke="#f9cde1" stroke-width="2"
+        stroke-linecap="round"/>
+  <path d="M17 48 L23 53"
+        fill="none" stroke="#fff0f7" stroke-width="1.5"
+        stroke-linecap="round"/>
+  <path d="M47 48 L41 53"
+        fill="none" stroke="#f4b5d1" stroke-width="1.5"
+        stroke-linecap="round"/>
+</g>
+</svg>

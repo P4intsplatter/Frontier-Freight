@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="wire_wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#DDB27A"/>
+      <stop offset="0.5" stop-color="#A87542"/>
+      <stop offset="1" stop-color="#6A4426"/>
+    </linearGradient>
+    <linearGradient id="wire_coil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D3D8DA"/>
+      <stop offset="0.45" stop-color="#7C858A"/>
+      <stop offset="1" stop-color="#363D43"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="32" cy="57" rx="23" ry="2.2" fill="#2F3E55" opacity="0.45"/>
+
+  <!-- Back flange -->
+  <ellipse cx="15" cy="32" rx="6" ry="20" fill="#7A5230" stroke="#2F3E55" stroke-width="1.4"/>
+
+  <!-- Wire coil body -->
+  <rect x="15" y="18" width="34" height="28" fill="url(#wire_coil)" stroke="#2F3E55" stroke-width="1.4"/>
+  <path d="M18 18 L22 46 M23 18 L27 46 M28 18 L32 46 M33 18 L37 46 M38 18 L42 46 M43 18 L47 46"
+        fill="none" stroke="#2F353B" stroke-width="1.3"/>
+  <path d="M19.4 18 L23.4 46 M24.4 18 L28.4 46 M29.4 18 L33.4 46 M34.4 18 L38.4 46 M39.4 18 L43.4 46"
+        fill="none" stroke="#EEF0EE" stroke-width="0.6" opacity="0.7"/>
+
+  <!-- Barbs on the coil -->
+  <g fill="none" stroke="#1F2429" stroke-width="1.5" stroke-linecap="round">
+    <path d="M18 24 L24 30 M18 30 L24 24"/>
+    <path d="M30 36 L36 42 M30 42 L36 36"/>
+    <path d="M38 21 L44 27 M38 27 L44 21"/>
+    <path d="M24 38 L29 43 M24 43 L29 38"/>
+    <path d="M42 36 L47 41 M42 41 L47 36"/>
+  </g>
+  <g fill="none" stroke="#DCE0DE" stroke-width="0.6" stroke-linecap="round" opacity="0.8">
+    <path d="M18 24 L24 30 M30 36 L36 42 M38 21 L44 27 M24 38 L29 43"/>
+  </g>
+
+  <!-- Loose wire end with barbs -->
+  <path d="M27 46 Q25 55 15 55 Q8 55 9 50" fill="none" stroke="#2F353B" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M27 46 Q25 55 15 55 Q8 55 9 50" fill="none" stroke="#B9BFC1" stroke-width="1" stroke-linecap="round"/>
+  <g fill="none" stroke="#1F2429" stroke-width="1.4" stroke-linecap="round">
+    <path d="M19 52.4 L22 57 M19 57 L22 52.4"/>
+    <path d="M11 53 L14 57 M11 57 L14 53"/>
+  </g>
+
+  <!-- Front flange -->
+  <ellipse cx="49" cy="32" rx="6" ry="20" fill="url(#wire_wood)" stroke="#2F3E55" stroke-width="1.5"/>
+  <ellipse cx="49" cy="32" rx="4" ry="15" fill="none" stroke="#7A5230" stroke-width="1"/>
+  <ellipse cx="49" cy="32" rx="1.8" ry="3.4" fill="#2A1C12"/>
+  <path d="M46 16 Q44.5 32 46 48" fill="none" stroke="#F3D49A" stroke-width="1" opacity="0.7"/>
+
+  <!-- Golden rim light -->
+  <path d="M16 18.2 L48 18.2" fill="none" stroke="#E8B04A" stroke-width="1.3" stroke-linecap="round" opacity="0.9"/>
+  <path d="M10 22 Q9.4 32 10.6 42" fill="none" stroke="#E8B04A" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+</svg>

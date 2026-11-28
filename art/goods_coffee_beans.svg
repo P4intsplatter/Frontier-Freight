@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<g transform="translate(32 32) scale(0.957) translate(-32.20 -32.50)">
+  <defs>
+    <linearGradient id="sack" x1="0" y1="0" x2="1" y2=".85">
+      <stop offset="0" stop-color="#c49a65"/>
+      <stop offset=".35" stop-color="#aa7b49"/>
+      <stop offset=".75" stop-color="#8a5e37"/>
+      <stop offset="1" stop-color="#65432b"/>
+    </linearGradient>
+    <linearGradient id="sackLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e1bd87"/>
+      <stop offset="1" stop-color="#a77a4c"/>
+    </linearGradient>
+    <linearGradient id="coffee" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#87512d"/>
+      <stop offset=".4" stop-color="#59331e"/>
+      <stop offset="1" stop-color="#301b11"/>
+    </linearGradient>
+    <linearGradient id="beanLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b77b49"/>
+      <stop offset=".5" stop-color="#774528"/>
+      <stop offset="1" stop-color="#3b2115"/>
+    </linearGradient>
+  </defs>
+
+  <!-- sack silhouette -->
+  <path d="M22 12
+    Q19 8 20 5
+    L44 5
+    Q45 9 42 12
+    Q50 18 54 27
+    Q60 40 56 51
+    Q53 59 44 60
+    L20 60
+    Q11 58 8 50
+    Q5 40 10 28
+    Q14 18 22 12Z"
+    fill="url(#sack)" stroke="#63442b" stroke-width="1.4"/>
+
+  <!-- folded neck and gathered sack -->
+  <path d="M21 7
+    Q24 11 32 11
+    Q40 11 43 7
+    L42 13
+    Q38 17 32 17
+    Q25 17 22 13Z"
+    fill="url(#sackLight)" stroke="#765332" stroke-width="1"/>
+  <path d="M24 11 Q27 14 32 14 Q37 14 40 11"
+    fill="none" stroke="#765332" stroke-width="1.2"/>
+  <path d="M28 5 L28 12 M36 5 L36 12"
+    stroke="#96704b" stroke-width="1" opacity=".65"/>
+
+  <!-- tie cord -->
+  <path d="M22 12 Q32 17 42 12
+    M25 14 Q32 18 39 14"
+    fill="none" stroke="#5d3e25" stroke-width="1.5"/>
+  <path d="M31 14 L28 19 L32 18 L34 22 L35 16"
+    fill="#7c5632" stroke="#5d3e25" stroke-width=".8"/>
+
+  <!-- sack highlights -->
+  <path d="M18 20 Q12 30 11 39 Q10 47 15 51"
+    fill="none" stroke="#d5ad78" stroke-width="2" opacity=".55"/>
+  <path d="M22 18 Q18 25 18 29"
+    fill="none" stroke="#e1bd87" stroke-width="1.2" opacity=".45"/>
+  <path d="M49 22 Q54 34 52 44"
+    fill="none" stroke="#573922" stroke-width="2" opacity=".5"/>
+  <path d="M15 53 Q24 59 42 57"
+    fill="none" stroke="#d2a876" stroke-width="1.3" opacity=".45"/>
+
+  <!-- burlap weave -->
+  <g fill="none" stroke-linecap="round" opacity=".22">
+    <path d="M17 24 L20 54 M22 21 L25 56 M27 19 L30 57
+             M33 19 L35 57 M39 19 L40 56 M45 21 L45 54"
+      stroke="#efd0a0" stroke-width=".65"/>
+    <path d="M12 30 L50 30 M10 36 L53 36 M9 42 L54 42
+             M11 48 L52 48 M15 54 L48 54"
+      stroke="#51351e" stroke-width=".7"/>
+  </g>
+
+  <!-- large roasted coffee bean on sack -->
+  <g transform="rotate(-24 32 38)">
+    <path d="M22 37
+      C18 31 22 25 29 24
+      C36 22 43 27 43 34
+      C43 41 38 47 31 47
+      C26 46 23 42 22 37Z"
+      fill="url(#beanLight)" stroke="#3a2114" stroke-width="1.4"/>
+    <!-- bean crease -->
+    <path d="M25 29
+      C29 33 30 37 31 41
+      C32 44 35 45 37 43
+      C39 41 40 37 39 34
+      C38 30 34 27 31 27"
+      fill="none" stroke="#2e190f" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M24 30 Q27 27 30 27"
+      fill="none" stroke="#c28a55" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M23 35 Q24 40 27 42"
+      fill="none" stroke="#b77b49" stroke-width="1" opacity=".7"/>
+  </g>
+
+  <!-- small stitched details -->
+  <g fill="none" stroke="#65452a" stroke-width=".8" opacity=".8">
+    <path d="M15 25 L17 24 L18 26 L20 25 L21 27"/>
+    <path d="M45 51 L47 50 L48 52 L50 51"/>
+    <path d="M13 47 L15 46 L16 48"/>
+  </g>
+</g>
+</svg>

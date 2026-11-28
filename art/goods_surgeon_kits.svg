@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="surg_leather" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8A5A36"/>
+      <stop offset="0.5" stop-color="#5A3A22"/>
+      <stop offset="1" stop-color="#34211A"/>
+    </linearGradient>
+    <linearGradient id="surg_steel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0F3F2"/>
+      <stop offset="0.5" stop-color="#A7AFB3"/>
+      <stop offset="1" stop-color="#5A6268"/>
+    </linearGradient>
+    <linearGradient id="surg_brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE4A6"/>
+      <stop offset="0.5" stop-color="#E8B04A"/>
+      <stop offset="1" stop-color="#8A6020"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="32" cy="57.4" rx="26" ry="2" fill="#2F3E55" opacity="0.45"/>
+
+  <!-- Raised lid -->
+  <rect x="8" y="6" width="48" height="25" rx="3" fill="url(#surg_leather)" stroke="#2F3E55" stroke-width="1.5"/>
+  <rect x="11" y="9" width="42" height="19" rx="1.4" fill="#7E2A2E" stroke="#2F3E55" stroke-width="1"/>
+  <!-- Bone saw in the lid -->
+  <path d="M14 14 L36 14 L36 18.4 L14 18.4 Z" fill="url(#surg_steel)" stroke="#2F3E55" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M14 18.4 L15.6 20.6 L17.2 18.4 L18.8 20.6 L20.4 18.4 L22 20.6 L23.6 18.4 L25.2 20.6 L26.8 18.4 L28.4 20.6 L30 18.4 L31.6 20.6 L33.2 18.4 L34.8 20.6 L36 18.4 Z" fill="#8F979C" stroke="#2F3E55" stroke-width="0.7" stroke-linejoin="round"/>
+  <path d="M36 13 L48 13 Q50.6 13 50.6 16.2 Q50.6 19.4 48 19.4 L36 19.4 Z" fill="#E4D2A6" stroke="#2F3E55" stroke-width="1.1" stroke-linejoin="round"/>
+  <!-- Forceps in the lid -->
+  <path d="M14 24 L32 22.6 L32 24.2 L14 25.4 Z" fill="url(#surg_steel)" stroke="#2F3E55" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M34 22.2 L46 22.2 L46 25 L34 25 Z" fill="url(#surg_steel)" stroke="#2F3E55" stroke-width="0.8" stroke-linejoin="round"/>
+
+  <!-- Base case -->
+  <rect x="6" y="33" width="52" height="22" rx="3" fill="url(#surg_leather)" stroke="#2F3E55" stroke-width="1.6"/>
+  <rect x="9" y="36" width="46" height="16" rx="1.4" fill="#7E2A2E" stroke="#2F3E55" stroke-width="1"/>
+  <!-- Scalpels -->
+  <g stroke="#2F3E55" stroke-width="0.8" stroke-linejoin="round">
+    <rect x="12" y="38.2" width="13" height="2.8" rx="1" fill="#F0E2BC"/>
+    <path d="M25 38.4 L41 39.6 L25 41 Z" fill="url(#surg_steel)"/>
+    <rect x="12" y="43" width="13" height="2.8" rx="1" fill="#F0E2BC"/>
+    <path d="M25 43.2 L40 44.4 L25 45.8 Z" fill="url(#surg_steel)"/>
+    <rect x="12" y="47.8" width="13" height="2.8" rx="1" fill="#F0E2BC"/>
+    <path d="M25 48 L38 49.2 L25 50.6 Z" fill="url(#surg_steel)"/>
+  </g>
+  <!-- Curved needle and probe -->
+  <path d="M44 38 Q52 40 49 47" fill="none" stroke="#2F3E55" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M44 38 Q52 40 49 47" fill="none" stroke="#D5DADB" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M44 50 L53 50" stroke="#2F3E55" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M44 50 L53 50" stroke="#D5DADB" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- Brass latch, hinges and corners -->
+  <rect x="28.6" y="30.4" width="7" height="6" rx="1.2" fill="url(#surg_brass)" stroke="#2F3E55" stroke-width="1.1"/>
+  <circle cx="32.1" cy="33.6" r="0.9" fill="#4A3010"/>
+  <rect x="12" y="29.6" width="6" height="4.6" rx="1" fill="url(#surg_brass)" stroke="#2F3E55" stroke-width="1"/>
+  <rect x="46" y="29.6" width="6" height="4.6" rx="1" fill="url(#surg_brass)" stroke="#2F3E55" stroke-width="1"/>
+  <g fill="url(#surg_brass)" stroke="#2F3E55" stroke-width="0.8">
+    <rect x="6" y="49" width="5" height="6" rx="1.2"/>
+    <rect x="53" y="49" width="5" height="6" rx="1.2"/>
+  </g>
+
+  <!-- Golden rim light -->
+  <g fill="none" stroke="#E8B04A" stroke-width="1.3" stroke-linecap="round">
+    <path d="M10 8 L10 29" opacity="0.8"/>
+    <path d="M9.4 6.8 L53 6.8" opacity="0.9"/>
+    <path d="M7.4 35 L7.4 52" opacity="0.8"/>
+    <path d="M8 33.8 L55 33.8" opacity="0.9"/>
+  </g>
+</svg>

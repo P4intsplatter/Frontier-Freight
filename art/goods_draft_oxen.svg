@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="ox_coat" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#B66E44"/>
+      <stop offset="0.45" stop-color="#8A4B2E"/>
+      <stop offset="1" stop-color="#4E3030"/>
+    </linearGradient>
+    <linearGradient id="ox_coatLit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D58F5C"/>
+      <stop offset="1" stop-color="#9A5835"/>
+    </linearGradient>
+    <linearGradient id="ox_horn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3E6C4"/>
+      <stop offset="1" stop-color="#B49A68"/>
+    </linearGradient>
+    <linearGradient id="ox_wood" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#D9AB6C"/>
+      <stop offset="1" stop-color="#7E5430"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(32.2 31.2) scale(0.93) translate(-31.5 -31.5)">
+
+  <!-- Ground shadow -->
+  <ellipse cx="34" cy="58" rx="25" ry="2" fill="#2F3E55" opacity="0.5"/>
+
+  <!-- Far-side legs, in cool shadow -->
+  <path d="M28 40 L34 40 L34 48 L33 53 L34 57 L28 57 L29 53 L28 48 Z"
+        fill="#3E3036" stroke="#2F3E55" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M38 40 L45 40 L45 47 L43 52 L44 57 L38 57 L39 52 L38 47 Z"
+        fill="#3E3036" stroke="#2F3E55" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M28 54 L34 54 L35 57 L28 57 Z M38 54 L44 54 L45 57 L38 57 Z" fill="#232838"/>
+
+  <!-- Tail -->
+  <path d="M56 25 L58 30 L58 40 L56 46 L57 51 L53 50 L54 44 L55 35 L54 28 Z"
+        fill="#3A2420" stroke="#2F3E55" stroke-width="1.1" stroke-linejoin="round"/>
+
+  <!-- Far horn -->
+  <path d="M18 17 Q16 11 20 6 Q22 12 22 18 Z"
+        fill="#9C8760" stroke="#2F3E55" stroke-width="1.2" stroke-linejoin="round"/>
+
+  <!-- Near-side legs -->
+  <path d="M18 38 L26 38 L26 47 L25 52 L26 57 L19 57 L20 52 L19 47 Z"
+        fill="url(#ox_coat)" stroke="#2F3E55" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M47 36 L56 36 L55 45 L53 50 L54 57 L48 57 L48 51 L46 46 Z"
+        fill="url(#ox_coat)" stroke="#2F3E55" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M19 54 L26 54 L27 57 L18 57 Z M48 54 L54 54 L55 57 L47 57 Z" fill="#2A2F3D"/>
+
+  <!-- Body, hump and dewlap silhouette -->
+  <path d="M17 23 L22 18 L27 16 L33 18 L40 20 L48 21 L54 23 L57 27 L57 34
+           L55 41 L48 44 L38 46 L28 45 L22 44 L18 41 L16 34 Z"
+        fill="url(#ox_coat)" stroke="#2F3E55" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- Lit planes: shoulder hump, rump -->
+  <path d="M20 24 L26 18 L32 19 L33 29 L25 34 L19 32 Z" fill="url(#ox_coatLit)" opacity="0.8"/>
+  <path d="M45 24 L54 24 L56 30 L51 32 L46 29 Z" fill="#B66E44" opacity="0.75"/>
+
+  <!-- Cool belly and dewlap shadow planes -->
+  <path d="M20 41 L28 44 L38 45 L48 43 L47 38 L36 39 L26 39 Z" fill="#2F3E55" opacity="0.45"/>
+  <path d="M17 33 L19 40 L22 43 L22 37 Z" fill="#2F3E55" opacity="0.35"/>
+
+  <!-- Head, lowered -->
+  <path d="M14 18 L10 21 L6 29 L4 35 L6 39 L10 39 L15 36 L18 30 L20 24 L19 19 Z"
+        fill="url(#ox_coat)" stroke="#2F3E55" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M14 19 L10 22 L7 29 L10 30 L14 25 L16 21 Z" fill="#D58F5C" opacity="0.8"/>
+  <path d="M6 31 L9 30 L12 34 L10 39 L6 39 L4 35 Z" fill="#D8C09A" opacity="0.9"/>
+
+  <!-- Near ear and near horn -->
+  <path d="M15 22 L21 19 L22 23 L17 25 Z"
+        fill="url(#ox_coat)" stroke="#2F3E55" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M16.5 22.5 L20 20.8 L20.4 22.4 L17.6 23.6 Z" fill="#D4A58A"/>
+  <path d="M13 19 Q7 18 6 11 Q6 9 8 9.5 Q9 15 16 17 Z"
+        fill="url(#ox_horn)" stroke="#2F3E55" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M6.2 11 Q6 9.6 7.4 9.7 Q7.8 11 8.6 12.2 Q7 12.2 6.2 11 Z" fill="#4A3A2C"/>
+
+  <!-- Eye and nostril -->
+  <ellipse cx="11.6" cy="25.4" rx="1.3" ry="1.1" fill="#1F1A1A"/>
+  <circle cx="11.1" cy="24.9" r="0.45" fill="#E0C48E"/>
+  <ellipse cx="5.8" cy="36.5" rx="0.9" ry="1.3" fill="#4A3025"/>
+
+  <!-- Wooden yoke across the shoulders, with bow under the neck -->
+  <path d="M19 19 Q15 27 20 34" fill="none" stroke="#2F3E55" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M19 19 Q15 27 20 34" fill="none" stroke="#9A6A3A" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M17 15 L31 13 Q33 13 33 15.5 Q33 18 31 18 L18 20 Q16 20 16 17.5 Q16 15.5 17 15 Z"
+        fill="url(#ox_wood)" stroke="#2F3E55" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M18 17.5 L32 15.6" fill="none" stroke="#7E5430" stroke-width="0.8" opacity="0.7"/>
+  <circle cx="19" cy="18.2" r="1.1" fill="#2A2F3D"/>
+
+  <!-- Golden rim light, upper left -->
+  <g fill="none" stroke="#E8B04A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 19 L10 22 L6.8 29" opacity="0.95"/>
+    <path d="M6.6 10.6 Q7.2 14 11 15.6" opacity="0.9"/>
+    <path d="M18 15.6 L31 13.8" opacity="0.5"/>
+  </g>
+  </g>
+</svg>

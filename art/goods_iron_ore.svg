@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="ore" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9b8b7c"/>
+      <stop offset="0.25" stop-color="#6c625a"/>
+      <stop offset="0.65" stop-color="#484441"/>
+      <stop offset="1" stop-color="#302c2a"/>
+    </linearGradient>
+    <linearGradient id="rust" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a65b39"/>
+      <stop offset="0.5" stop-color="#783b2b"/>
+      <stop offset="1" stop-color="#492a23"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#f1c66c"/>
+      <stop offset="1" stop-color="#bb843b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="32" cy="52" rx="22" ry="6" fill="#211e1b" opacity="0.38"/>
+
+  <!-- Main ore mass -->
+  <path d="M11 39 L14 25 L23 13 L35 9 L45 15 L53 25
+           L51 38 L45 48 L31 53 L19 49 Z"
+        fill="url(#ore)" stroke="#282624" stroke-width="2"
+        stroke-linejoin="round"/>
+
+  <!-- Upper left illuminated facets -->
+  <path d="M14 25 L23 13 L35 9 L30 21 L22 29 Z"
+        fill="#a89a8b"/>
+  <path d="M23 13 L35 9 L45 15 L39 24 L30 21 Z"
+        fill="#84796e"/>
+  <path d="M14 25 L22 29 L19 39 L11 39 Z"
+        fill="#766d63"/>
+
+  <!-- Central iron faces -->
+  <path d="M22 29 L30 21 L39 24 L43 34 L34 41 L19 39 Z"
+        fill="#5a5550"/>
+  <path d="M30 21 L39 24 L45 15 L53 25 L43 34 L39 24 Z"
+        fill="#6a625b"/>
+  <path d="M19 39 L34 41 L31 53 L19 49 L11 39 Z"
+        fill="#45413d"/>
+  <path d="M34 41 L43 34 L51 38 L45 48 L31 53 Z"
+        fill="#393633"/>
+
+  <!-- Rust colored mineral veins -->
+  <path d="M22 29 L27 26 L30 31 L25 35 L19 39 L18 34 Z"
+        fill="url(#rust)"/>
+  <path d="M39 24 L43 27 L41 33 L34 36 L30 31 Z"
+        fill="#925039"/>
+  <path d="M34 41 L38 38 L43 40 L40 46 L31 49 Z"
+        fill="#8a4930"/>
+  <path d="M44 16 L47 21 L43 25 L39 24 Z"
+        fill="#a65d3b"/>
+
+  <!-- Bright golden upper-left glints -->
+  <path d="M15 25 L23 14 L30 12 L26 19 L22 25 Z"
+        fill="url(#gold)" opacity="0.85"/>
+  <path d="M23 14 L31 11 L34 12 L29 17 Z"
+        fill="#e8b04a"/>
+  <path d="M15 26 L20 28 L18 32 L13 30 Z"
+        fill="#c69a57" opacity="0.75"/>
+
+  <!-- Angular cracks and facet separation -->
+  <path d="M22 29 L30 21 M30 21 L39 24 M22 29 L19 39
+           M39 24 L43 34 M34 41 L31 53"
+        fill="none" stroke="#292725" stroke-width="1.4"
+        stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Small reflective mineral flecks -->
+  <path d="M28 24 L31 22 L33 24 L30 26 Z"
+        fill="#c2b3a0" opacity="0.7"/>
+  <path d="M39 37 L42 35 L44 37 L41 39 Z"
+        fill="#c18a53" opacity="0.75"/>
+  <path d="M22 43 L25 42 L27 44 L24 46 Z"
+        fill="#897b6d" opacity="0.7"/>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="copper" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#f6c27a"/>
+      <stop offset="0.22" stop-color="#e99548"/>
+      <stop offset="0.55" stop-color="#b96232"/>
+      <stop offset="1" stop-color="#713b27"/>
+    </linearGradient>
+    <linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe0a0"/>
+      <stop offset="0.5" stop-color="#f5b968"/>
+      <stop offset="1" stop-color="#c46a3b"/>
+    </linearGradient>
+    <linearGradient id="darkSide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b96939"/>
+      <stop offset="1" stop-color="#713b29"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="32" cy="53" rx="23" ry="5" fill="#241b16" opacity="0.35"/>
+
+  <!-- Rear ingot -->
+  <path d="M14 24 L21 18 L40 18 L47 23 L44 35 L39 39
+           L18 39 L13 34 Z"
+        fill="#884725" stroke="#63351f" stroke-width="1.5"
+        stroke-linejoin="round"/>
+  <path d="M14 24 L21 18 L40 18 L47 23 L42 27 L18 27 Z"
+        fill="url(#topGlow)"/>
+  <path d="M18 27 L42 27 L44 35 L39 39 L18 39 L13 34 Z"
+        fill="url(#copper)"/>
+  <path d="M42 27 L47 23 L44 35 L39 39 L39 31 Z"
+        fill="#7f4229"/>
+
+  <!-- Front ingot -->
+  <path d="M8 36 L15 29 L35 29 L43 34 L40 47 L35 51
+           L12 51 L7 46 Z"
+        fill="#8e4928" stroke="#5d321f" stroke-width="1.6"
+        stroke-linejoin="round"/>
+  <path d="M8 36 L15 29 L35 29 L43 34 L38 38 L13 38 Z"
+        fill="url(#topGlow)"/>
+  <path d="M13 38 L38 38 L40 47 L35 51 L12 51 L7 46 Z"
+        fill="url(#copper)"/>
+  <path d="M38 38 L43 34 L40 47 L35 51 L35 43 Z"
+        fill="url(#darkSide)"/>
+
+  <!-- Bright upper-left highlights -->
+  <path d="M10 36 L15 30 L24 30 L19 35 L13 38 Z"
+        fill="#ffe2a4" opacity="0.9"/>
+  <path d="M15 29 L35 29 L39 32 L20 32 Z"
+        fill="#f8d08a" opacity="0.8"/>
+  <path d="M16 39 L28 39 L26 41 L15 41 Z"
+        fill="#f8c77c" opacity="0.75"/>
+
+  <!-- Cast metal surface marks -->
+  <path d="M21 34 L31 34 L33 35 L22 35 Z"
+        fill="#c87943" opacity="0.65"/>
+  <path d="M19 44 L29 44 L27 46 L18 46 Z"
+        fill="#a85a33" opacity="0.55"/>
+  <path d="M34 40 L36 40 L35 44 L33 44 Z"
+        fill="#f0a45b" opacity="0.6"/>
+
+  <!-- Metallic sparkle glints -->
+  <g fill="#fff2cf" stroke="#e8b04a" stroke-width="0.4">
+    <path d="M47 12 L48.2 15.4 L51.6 16.6 L48.2 17.8
+             L47 21.2 L45.8 17.8 L42.4 16.6 L45.8 15.4 Z"/>
+    <path d="M11 17 L12 19.7 L14.7 20.7 L12 21.7
+             L11 24.4 L10 21.7 L7.3 20.7 L10 19.7 Z"/>
+  </g>
+  <g fill="#f4d58f">
+    <circle cx="52" cy="27" r="0.8"/>
+    <circle cx="49" cy="45" r="0.9"/>
+    <circle cx="5" cy="30" r="0.7"/>
+  </g>
+</svg>

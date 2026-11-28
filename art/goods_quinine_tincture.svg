@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="quinine_glass" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#B3D2BC"/>
+      <stop offset="0.5" stop-color="#6C9C84"/>
+      <stop offset="1" stop-color="#2E5646"/>
+    </linearGradient>
+    <linearGradient id="quinine_liquid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9AE4E"/>
+      <stop offset="1" stop-color="#8A4A1A"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="32" cy="58" rx="24" ry="2" fill="#2F3E55" opacity="0.45"/>
+
+  <!-- Apothecary bottle -->
+  <path d="M20.6 9 L28.6 9 L28.6 18 L31 20.6 Q34 22.4 34 26 L34 53 Q34 56.4 30.6 56.4 L18.6 56.4 Q15.2 56.4 15.2 53 L15.2 26 Q15.2 22.4 18.2 20.6 L20.6 18 Z"
+        fill="url(#quinine_glass)" stroke="#2F3E55" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- Tincture inside -->
+  <path d="M16.2 31 L33 31 L33 53 Q33 55.4 30.4 55.4 L18.8 55.4 Q16.2 55.4 16.2 53 Z" fill="url(#quinine_liquid)" opacity="0.92"/>
+  <path d="M16.2 31 L33 31" stroke="#FFE2AE" stroke-width="1" opacity="0.9"/>
+  <!-- Cork -->
+  <rect x="20.2" y="4.8" width="8.8" height="5.2" rx="1.4" fill="#D9AB6C" stroke="#2F3E55" stroke-width="1.3"/>
+  <rect x="19.6" y="9" width="10" height="2.6" rx="0.8" fill="#4A7A66" stroke="#2F3E55" stroke-width="1"/>
+  <!-- Label, no text -->
+  <rect x="16.6" y="35.6" width="15.6" height="12.4" fill="#F1E2BC" stroke="#6F5435" stroke-width="0.9"/>
+  <rect x="18" y="37" width="12.8" height="9.6" fill="none" stroke="#3F7A5E" stroke-width="0.9"/>
+  <rect x="18" y="40.4" width="12.8" height="2.8" fill="#3F7A5E"/>
+  <!-- Glass highlights -->
+  <path d="M17.4 26 L17.4 52" fill="none" stroke="#FFF3D0" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
+  <path d="M21.4 12 L21.4 17" fill="none" stroke="#FFF3D0" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Paper powder packet with wax seal -->
+  <g transform="rotate(-8 46 47)">
+    <path d="M37 38 L56 38 L56 55 L37 55 Z" fill="#F4EAD0" stroke="#2F3E55" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M37 38 L46.5 47 L56 38" fill="#E3D3AE" stroke="#2F3E55" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M37 55 L46 47.4 M56 55 L47 47.4" fill="none" stroke="#B8A57A" stroke-width="0.8"/>
+    <circle cx="46.5" cy="47" r="3" fill="#9C2F2F" stroke="#5A1A1A" stroke-width="0.9"/>
+    <circle cx="45.6" cy="46" r="0.9" fill="#E26A5A"/>
+    <path d="M38 39.4 L45.6 39.4" fill="none" stroke="#E8B04A" stroke-width="1.2" stroke-linecap="round" opacity="0.9"/>
+  </g>
+</svg>

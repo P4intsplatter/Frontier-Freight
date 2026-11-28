@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="biscuitFace" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#E0C48E"/>
+      <stop offset="0.28" stop-color="#C79A58"/>
+      <stop offset="0.7" stop-color="#A47B4B"/>
+      <stop offset="1" stop-color="#6F5435"/>
+    </linearGradient>
+    <linearGradient id="biscuitEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E8B04A"/>
+      <stop offset="0.4" stop-color="#B58A51"/>
+      <stop offset="1" stop-color="#6F5435"/>
+    </linearGradient>
+    <linearGradient id="shadow" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#2F3E55"/>
+      <stop offset="1" stop-color="#6F7580"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Back biscuit, dark antique shadow -->
+  <path d="M14 17 L19 12 L34 10 L39 12 L45 17 L49 26
+           L47 32 L43 36 L27 37 L19 34 L14 28 L12 22 Z"
+        fill="url(#shadow)" stroke="#2F3E55" stroke-width="1.5"/>
+
+  <!-- Back biscuit rim -->
+  <path d="M16 18 L20 14 L34 12 L39 14 L44 19 L47 26
+           L44 31 L40 34 L27 35 L20 32 L16 27 L14 22 Z"
+        fill="url(#biscuitEdge)" stroke="#6F5435" stroke-width="1.3"/>
+
+  <!-- Back face, aged and uneven -->
+  <path d="M18 18 L22 16 L34 14 L38 16 L42 20 L45 26
+           L42 30 L38 32 L28 33 L22 30 L18 26 L16 22 Z"
+        fill="url(#biscuitFace)"/>
+
+  <!-- Front biscuit, thick and irregular -->
+  <path d="M10 28 L15 23 L23 21 L28 18 L39 20
+           L44 24 L49 32 L51 39 L47 45 L42 48
+           L29 49 L21 46 L15 43 L11 37 L9 32 Z"
+        fill="#6F5435" stroke="#2F3E55" stroke-width="1.7"/>
+
+  <!-- Front edge -->
+  <path d="M12 29 L16 25 L24 23 L29 20 L38 21
+           L43 25 L47 32 L49 38 L45 43 L41 46
+           L29 47 L22 44 L16 41 L12 36 L11 32 Z"
+        fill="url(#biscuitEdge)"/>
+
+  <!-- Main biscuit surface -->
+  <path d="M14 29 L18 26 L25 24 L30 22 L37 23
+           L41 26 L45 32 L47 38 L43 42 L39 44
+           L29 45 L23 42 L18 39 L14 35 L13 32 Z"
+        fill="url(#biscuitFace)"/>
+
+  <!-- Upper-left golden light -->
+  <path d="M14 29 L18 26 L25 24 L30 22 L37 23
+           L34 26 L26 28 L20 31 L16 35 Z"
+        fill="#E8B04A" opacity="0.62"/>
+
+  <!-- Crust variation and weathered patches -->
+  <path d="M17 31 L22 29 L26 31 L24 34 L19 35 Z"
+        fill="#E0C48E" opacity="0.32"/>
+  <path d="M31 25 L37 25 L40 29 L36 31 L32 29 Z"
+        fill="#6F5435" opacity="0.36"/>
+  <path d="M28 36 L35 33 L40 35 L37 39 L31 40 Z"
+        fill="#6F5435" opacity="0.3"/>
+  <path d="M19 38 L23 36 L27 39 L24 41 Z"
+        fill="#E0C48E" opacity="0.3"/>
+
+  <!-- Traditional hard-tack holes -->
+  <g fill="#6F5435" stroke="#8A6B43" stroke-width="0.45">
+    <ellipse cx="22" cy="30" rx="1.6" ry="1.9"/>
+    <ellipse cx="33" cy="27" rx="1.7" ry="1.6"/>
+    <ellipse cx="40" cy="32" rx="1.5" ry="1.8"/>
+    <ellipse cx="25" cy="38" rx="1.7" ry="1.5"/>
+    <ellipse cx="36" cy="38" rx="1.6" ry="1.8"/>
+  </g>
+
+  <!-- Hole highlights -->
+  <g fill="#E0C48E" opacity="0.7">
+    <circle cx="21.5" cy="29.5" r="0.6"/>
+    <circle cx="32.5" cy="26.5" r="0.6"/>
+    <circle cx="39.5" cy="31.5" r="0.6"/>
+    <circle cx="24.5" cy="37.5" r="0.6"/>
+    <circle cx="35.5" cy="37.5" r="0.6"/>
+  </g>
+
+  <!-- Cracks and aged surface marks -->
+  <g fill="none" stroke="#6F5435" stroke-width="0.75"
+     stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+    <path d="M18 27 L19 29 L18 31"/>
+    <path d="M28 23 L27 25 L29 27"/>
+    <path d="M43 35 L41 36 L42 38"/>
+    <path d="M29 43 L31 41 L30 39"/>
+    <path d="M16 36 L18 37 L19 39"/>
+  </g>
+
+  <!-- Small crumbs -->
+  <path d="M9 40 L11 42 L9 44 L7 42 Z"
+        fill="#C79A58" stroke="#6F5435" stroke-width="0.6"/>
+  <path d="M49 45 L51 46 L50 48 L48 47 Z"
+        fill="#E0C48E" stroke="#6F5435" stroke-width="0.6"/>
+</svg>

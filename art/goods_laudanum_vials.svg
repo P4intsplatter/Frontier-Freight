@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="laud_glass" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#86A8EA"/>
+      <stop offset="0.45" stop-color="#34529E"/>
+      <stop offset="1" stop-color="#121C46"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="32" cy="58" rx="24" ry="2" fill="#2F3E55" opacity="0.45"/>
+
+  <!-- Small vial, back right -->
+  <path d="M38.4 26 L43.8 26 L43.8 33 Q49.6 34.6 49.6 40 L49.6 52 Q49.6 55.4 46.2 55.4 L36 55.4 Q32.8 55.4 32.8 52 L32.8 40 Q32.8 34.6 38.4 33 Z"
+        fill="url(#laud_glass)" stroke="#2F3E55" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="37.6" y="21.6" width="7" height="5.4" rx="1.3" fill="#D9AB6C" stroke="#2F3E55" stroke-width="1.2"/>
+  <path d="M34.6 36 L34.6 52 M38 34.6 L38 54 M41.6 34.6 L41.6 54 M45 36 L45 52" fill="none" stroke="#9DB6F0" stroke-width="0.7" opacity="0.55"/>
+  <rect x="34" y="42" width="14.4" height="7" fill="#E9D8B0" stroke="#6F5435" stroke-width="0.9"/>
+  <path d="M41.2 43.2 L44.6 45.5 L41.2 47.8 L37.8 45.5 Z" fill="#9C2F2F"/>
+
+  <!-- Tall vial, front left -->
+  <path d="M17 14 L24.4 14 L24.4 24 Q31.4 26 31.4 33 L31.4 52 Q31.4 56 27.4 56 L14 56 Q10 56 10 52 L10 33 Q10 26 17 24 Z"
+        fill="url(#laud_glass)" stroke="#2F3E55" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M12.4 31 L12.4 52 M16.2 26 L16.2 55 M20.6 25 L20.6 55.4 M24.8 26 L24.8 55 M28.8 31 L28.8 52" fill="none" stroke="#9DB6F0" stroke-width="0.8" opacity="0.5"/>
+  <!-- Cork with wax seal -->
+  <rect x="16" y="8.6" width="9.4" height="6.2" rx="1.5" fill="#D9AB6C" stroke="#2F3E55" stroke-width="1.3"/>
+  <path d="M15.4 13.4 L26 13.4 L25.4 16.8 Q20.7 18.4 16 16.8 Z" fill="#9C2F2F" stroke="#5A1A1A" stroke-width="0.9" stroke-linejoin="round"/>
+  <!-- Label, no text -->
+  <rect x="11.2" y="36" width="19" height="12" fill="#E9D8B0" stroke="#6F5435" stroke-width="0.9"/>
+  <rect x="12.8" y="37.6" width="15.8" height="8.8" fill="none" stroke="#9C2F2F" stroke-width="0.9"/>
+  <path d="M20.7 38.6 L24.6 42 L20.7 45.4 L16.8 42 Z" fill="#9C2F2F"/>
+  <path d="M20.7 40.6 L22.6 42 L20.7 43.4 L18.8 42 Z" fill="#E9D8B0"/>
+
+  <!-- Glass highlights and golden rim light -->
+  <path d="M12.2 30 L12.2 52" fill="none" stroke="#E8B04A" stroke-width="1.5" stroke-linecap="round" opacity="0.85"/>
+  <path d="M18.2 16 L18.2 22" fill="none" stroke="#C9D8FF" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+  <path d="M34.4 38 L34.4 52" fill="none" stroke="#E8B04A" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="cedar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bd7650"/>
+      <stop offset="0.55" stop-color="#985337"/>
+      <stop offset="1" stop-color="#713b28"/>
+    </linearGradient>
+    <linearGradient id="cedarLight" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#d99a6d"/>
+      <stop offset="1" stop-color="#a65d3c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Thin bottom shingles -->
+  <g stroke="#633622" stroke-width="0.9" stroke-linejoin="round">
+    <path d="M12 39 L30 32 L48 39 L30 46 Z" fill="#8a4a30"/>
+    <path d="M12 39 L30 46 L30 49 L12 42 Z" fill="#78412d"/>
+    <path d="M30 46 L48 39 L48 42 L30 49 Z" fill="#693a28"/>
+
+    <path d="M16 31 L34 24 L52 31 L34 38 Z" fill="url(#cedarLight)"/>
+    <path d="M16 31 L34 38 L34 41 L16 34 Z" fill="#945334"/>
+    <path d="M34 38 L52 31 L52 34 L34 41 Z" fill="#743e29"/>
+
+    <path d="M10 23 L28 16 L46 23 L28 30 Z" fill="#bd7951"/>
+    <path d="M10 23 L28 30 L28 33 L10 26 Z" fill="#965738"/>
+    <path d="M28 30 L46 23 L46 26 L28 33 Z" fill="#75422d"/>
+  </g>
+
+  <!-- Subtle wood grain -->
+  <g fill="none" stroke="#d69a6c" stroke-width="0.6" opacity="0.7">
+    <path d="M14 24 L26 28"/>
+    <path d="M18 32 L30 36"/>
+    <path d="M14 40 L26 44"/>
+  </g>
+
+  <!-- Thin loose shingle at upper right -->
+  <g stroke="#633622" stroke-width="0.9" stroke-linejoin="round">
+    <path d="M44 15 L53 12 L59 19 L50 23 Z" fill="#c37c51"/>
+    <path d="M44 15 L50 23 L49 26 L43 18 Z" fill="#945334"/>
+    <path d="M50 23 L59 19 L58 22 L49 26 Z" fill="#743e29"/>
+  </g>
+
+  <!-- Thin loose foreground shingle -->
+  <g stroke="#633622" stroke-width="0.9" stroke-linejoin="round">
+    <path d="M37 46 L49 41 L57 47 L45 52 Z" fill="#c27b50"/>
+    <path d="M37 46 L45 52 L45 55 L37 49 Z" fill="#945334"/>
+    <path d="M45 52 L57 47 L57 50 L45 55 Z" fill="#743e29"/>
+  </g>
+
+  <!-- Warm highlights -->
+  <g fill="none" stroke="#e8b04a" stroke-width="0.9" stroke-linecap="round">
+    <path d="M12 23 L27 17"/>
+    <path d="M18 31 L33 25"/>
+    <path d="M14 39 L29 33"/>
+    <path d="M45 15 L52 13"/>
+    <path d="M38 46 L48 42"/>
+  </g>
+</svg>
