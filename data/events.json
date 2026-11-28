@@ -196,7 +196,7 @@
       "forest",
       "river"
     ],
-    "weight": 15,
+    "weight": 8,
     "effects": {
       "outlaw_strength": 1
     },
@@ -209,7 +209,7 @@
     "terrains": [
       "river"
     ],
-    "weight": 12,
+    "weight": 6,
     "effects": {
       "speed_mult": 0.75,
       "duration_min": 60,
@@ -224,7 +224,7 @@
     "terrains": [
       "plains"
     ],
-    "weight": 13,
+    "weight": 7,
     "effects": {
       "outlaw_strength": 2
     },
@@ -237,7 +237,7 @@
     "terrains": [
       "forest"
     ],
-    "weight": 11,
+    "weight": 6,
     "effects": {
       "damage": 10,
       "outlaw_strength": 3
@@ -251,7 +251,7 @@
     "terrains": [
       "desert"
     ],
-    "weight": 11,
+    "weight": 6,
     "effects": {
       "outlaw_strength": 3
     },
@@ -265,7 +265,7 @@
       "mountain",
       "desert"
     ],
-    "weight": 9,
+    "weight": 5,
     "effects": {
       "speed_mult": 0.7,
       "duration_min": 90,
@@ -281,7 +281,7 @@
       "desert",
       "plains"
     ],
-    "weight": 8,
+    "weight": 4,
     "effects": {
       "damage": 14,
       "outlaw_strength": 4
@@ -299,7 +299,7 @@
       "desert",
       "river"
     ],
-    "weight": 5,
+    "weight": 3,
     "effects": {
       "damage": 18,
       "outlaw_strength": 5
