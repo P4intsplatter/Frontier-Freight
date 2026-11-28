@@ -1,4 +1,5 @@
 import { GAME_MIN_PER_REAL_SEC } from "./config.js";
+import { skillLevelFromXp } from "./progression.js";
 
 const MS_PER_GAME_MIN = 1000 / GAME_MIN_PER_REAL_SEC;
 
@@ -38,7 +39,7 @@ export function init(data) {
 
 function getTrailcraftLevel(state) {
   const xp = Number(state?.skills?.trailcraft) || 0;
-  return Math.max(0, Math.min(10, Math.floor(xp / 100)));
+  return skillLevelFromXp("trailcraft", xp);
 }
 
 function pickWeightedEvent(candidates, rng) {
@@ -90,7 +91,7 @@ export function rollEvents(state, wagonUid, now, rng) {
   const durationMs = Math.max(1000, etaMs - departMs);
 
   const trailcraftLvl = getTrailcraftLevel(state);
-  const baseEventChance = Math.max(0.15, 0.65 - trailcraftLvl * 0.04);
+  const baseEventChance = Math.max(0.10, 0.40 - trailcraftLvl * 0.03);
 
   const rolled = [];
   if (rng() < baseEventChance) {
@@ -110,7 +111,7 @@ export function rollEvents(state, wagonUid, now, rng) {
       });
     }
 
-    const secondChance = Math.max(0.05, 0.25 - trailcraftLvl * 0.02);
+    const secondChance = Math.max(0.03, 0.10 - trailcraftLvl * 0.01);
     if (durationMs >= 20_000 && rng() < secondChance) {
       const second = pickWeightedEvent(candidates, rng);
       if (second) {

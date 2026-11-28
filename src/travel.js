@@ -1,5 +1,6 @@
 // travel.js
 import { MILES_PER_PIXEL, GAME_MIN_PER_REAL_SEC, toPixel } from "./config.js";
+import { skillLevelFromXp } from "./progression.js";
 
 const MS_PER_GAME_MIN = 1000 / GAME_MIN_PER_REAL_SEC;
 
@@ -52,7 +53,7 @@ export function distanceMiles(townA, townB) {
 
 function getTrailcraftLevel(state) {
   const xp = Number(state?.skills?.trailcraft) || 0;
-  return Math.max(0, Math.min(10, Math.floor(xp / 100)));
+  return skillLevelFromXp("trailcraft", xp);
 }
 
 export function speedFor(state, wagonUid, terrain) {

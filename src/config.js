@@ -1,5 +1,5 @@
 export const MILES_PER_PIXEL = 1.08;
-export const GAME_MIN_PER_REAL_SEC = 60;
+export const GAME_MIN_PER_REAL_SEC = 8;
 export const STARTING_CASH = 500;
 export const TERRAINS = ["plains", "desert", "mountain", "forest", "river"];
 export const CAL = { dx: 0, dy: 0 };

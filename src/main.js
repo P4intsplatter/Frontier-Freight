@@ -8,6 +8,7 @@ import * as events from './events.js';
 import * as combat from './combat.js';
 import * as progression from './progression.js';
 import * as contracts from './contracts.js';
+import * as awards from './awards.js';
 import * as hud from './ui/hud.js';
 import * as mapView from './ui/map_view.js';
 import * as marketUi from './ui/market_ui.js';
@@ -59,6 +60,14 @@ const pixelOf = (id) => {
 };
 const flavorEvent = (msgId) => (data.flavor && data.flavor.events && data.flavor.events[msgId]) || '';
 
+function announce(ups) {
+  const skillName = (id) => {
+    const sk = data.skills.find((x) => x.id === id);
+    return sk ? sk.name : id;
+  };
+  toast(awards.describe(ups, skillName));
+}
+
 function toast(msg) {
   if (!msg || !toastEl) return;
   toastEl.textContent = msg;
@@ -103,7 +112,9 @@ function buildApi() {
     // market and travel (pre-bound to state, like mock.js)
     getPrice: (townId, goodId, side) => economy.getPrice(state, townId, goodId, side),
     trade(uid, townId, goodId, qty) {
-      const r = friendly(economy.trade(state, uid, townId, goodId, qty));
+      const raw = economy.trade(state, uid, townId, goodId, qty);
+      if (raw.ok && qty < 0) announce(awards.forSale(state, -raw.cost));
+      const r = friendly(raw);
       updateUi();
       return r;
     },
@@ -180,6 +191,7 @@ function buildApi() {
       for (const w of order) {
         const r = contracts.deliver(state, w.uid, id, now());
         if (r.ok) {
+          announce(awards.forDelivery(state, r.reward));
           updateUi();
           return r;
         }
@@ -199,6 +211,7 @@ function buildApi() {
     },
     combatResolve() {
       const res = combat.resolve(state, combatUid, combatState);
+      announce(awards.forCombat(state, combatState.status, combatState.outlawStrength));
       combatState = null;
       combatUid = null;
       save();
@@ -233,6 +246,7 @@ function processTrips(t) {
     if (t >= trip.eta_ms) {
       w.location = trip.to;
       w.trip = null;
+      announce(awards.forArrival(state, travel.distanceMiles(trip.from, trip.to)));
     }
   }
 }
