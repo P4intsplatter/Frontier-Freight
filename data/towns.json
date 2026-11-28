@@ -1,0 +1,634 @@
+[
+  {
+    "id": "deadwood",
+    "name": "Deadwood",
+    "lat": 44.38,
+    "lon": -103.73,
+    "region": "Dakota Territory",
+    "pop": 5000,
+    "terrain": "mountain",
+    "tags": [
+      "mining",
+      "boomtown",
+      "trading_post"
+    ]
+  },
+  {
+    "id": "yankton",
+    "name": "Yankton",
+    "lat": 42.87,
+    "lon": -97.4,
+    "region": "Dakota Territory",
+    "pop": 2800,
+    "terrain": "river",
+    "tags": [
+      "capital",
+      "river_port",
+      "railhead"
+    ]
+  },
+  {
+    "id": "bismarck",
+    "name": "Bismarck",
+    "lat": 46.81,
+    "lon": -100.78,
+    "region": "Dakota Territory",
+    "pop": 1500,
+    "terrain": "plains",
+    "tags": [
+      "railhead",
+      "river_port",
+      "fort"
+    ]
+  },
+  {
+    "id": "fargo",
+    "name": "Fargo",
+    "lat": 46.88,
+    "lon": -96.79,
+    "region": "Dakota Territory",
+    "pop": 600,
+    "terrain": "plains",
+    "tags": [
+      "railhead",
+      "farming"
+    ]
+  },
+  {
+    "id": "fort_laramie",
+    "name": "Fort Laramie",
+    "lat": 42.2,
+    "lon": -104.56,
+    "region": "Wyoming Territory",
+    "pop": 900,
+    "terrain": "plains",
+    "tags": [
+      "fort",
+      "trading_post"
+    ]
+  },
+  {
+    "id": "cheyenne",
+    "name": "Cheyenne",
+    "lat": 41.14,
+    "lon": -104.82,
+    "region": "Wyoming Territory",
+    "pop": 3200,
+    "terrain": "plains",
+    "tags": [
+      "capital",
+      "railhead",
+      "ranching"
+    ]
+  },
+  {
+    "id": "laramie",
+    "name": "Laramie",
+    "lat": 41.31,
+    "lon": -105.59,
+    "region": "Wyoming Territory",
+    "pop": 2200,
+    "terrain": "plains",
+    "tags": [
+      "railhead",
+      "ranching",
+      "lumber"
+    ]
+  },
+  {
+    "id": "evanston",
+    "name": "Evanston",
+    "lat": 41.27,
+    "lon": -110.96,
+    "region": "Wyoming Territory",
+    "pop": 1100,
+    "terrain": "mountain",
+    "tags": [
+      "railhead",
+      "mining"
+    ]
+  },
+  {
+    "id": "virginia_city_mt",
+    "name": "Virginia City, MT",
+    "lat": 45.29,
+    "lon": -111.95,
+    "region": "Montana Territory",
+    "pop": 1400,
+    "terrain": "mountain",
+    "tags": [
+      "mining",
+      "trading_post"
+    ]
+  },
+  {
+    "id": "helena",
+    "name": "Helena",
+    "lat": 46.59,
+    "lon": -112.04,
+    "region": "Montana Territory",
+    "pop": 3500,
+    "terrain": "mountain",
+    "tags": [
+      "capital",
+      "mining",
+      "trading_post"
+    ]
+  },
+  {
+    "id": "fort_benton",
+    "name": "Fort Benton",
+    "lat": 47.82,
+    "lon": -110.67,
+    "region": "Montana Territory",
+    "pop": 1200,
+    "terrain": "river",
+    "tags": [
+      "river_port",
+      "fort",
+      "trading_post"
+    ]
+  },
+  {
+    "id": "boise",
+    "name": "Boise City",
+    "lat": 43.62,
+    "lon": -116.2,
+    "region": "Idaho Territory",
+    "pop": 1800,
+    "terrain": "plains",
+    "tags": [
+      "capital",
+      "fort",
+      "mining",
+      "farming"
+    ]
+  },
+  {
+    "id": "silver_city",
+    "name": "Silver City, ID",
+    "lat": 43.02,
+    "lon": -116.73,
+    "region": "Idaho Territory",
+    "pop": 1600,
+    "terrain": "mountain",
+    "tags": [
+      "mining",
+      "boomtown"
+    ]
+  },
+  {
+    "id": "salt_lake_city",
+    "name": "Salt Lake City",
+    "lat": 40.76,
+    "lon": -111.89,
+    "region": "Utah Territory",
+    "pop": 18000,
+    "terrain": "plains",
+    "tags": [
+      "capital",
+      "railhead",
+      "farming",
+      "trading_post"
+    ]
+  },
+  {
+    "id": "ogden",
+    "name": "Ogden",
+    "lat": 41.22,
+    "lon": -111.97,
+    "region": "Utah Territory",
+    "pop": 5200,
+    "terrain": "plains",
+    "tags": [
+      "railhead",
+      "farming",
+      "trading_post"
+    ]
+  },
+  {
+    "id": "denver",
+    "name": "Denver",
+    "lat": 39.74,
+    "lon": -104.99,
+    "region": "Colorado",
+    "pop": 22000,
+    "terrain": "plains",
+    "tags": [
+      "capital",
+      "railhead",
+      "mining",
+      "trading_post"
+    ]
+  },
+  {
+    "id": "central_city",
+    "name": "Central City",
+    "lat": 39.8,
+    "lon": -105.51,
+    "region": "Colorado",
+    "pop": 3100,
+    "terrain": "mountain",
+    "tags": [
+      "mining",
+      "boomtown"
+    ]
+  },
+  {
+    "id": "pueblo",
+    "name": "Pueblo",
+    "lat": 38.25,
+    "lon": -104.61,
+    "region": "Colorado",
+    "pop": 3400,
+    "terrain": "plains",
+    "tags": [
+      "railhead",
+      "ranching",
+      "trading_post"
+    ]
+  },
+  {
+    "id": "omaha",
+    "name": "Omaha",
+    "lat": 41.26,
+    "lon": -95.93,
+    "region": "Nebraska",
+    "pop": 24000,
+    "terrain": "river",
+    "tags": [
+      "railhead",
+      "river_port",
+      "trading_post"
+    ]
+  },
+  {
+    "id": "north_platte",
+    "name": "North Platte",
+    "lat": 41.14,
+    "lon": -100.77,
+    "region": "Nebraska",
+    "pop": 1100,
+    "terrain": "plains",
+    "tags": [
+      "railhead",
+      "ranching",
+      "fort"
+    ]
+  },
+  {
+    "id": "dodge_city",
+    "name": "Dodge City",
+    "lat": 37.75,
+    "lon": -100.02,
+    "region": "Kansas",
+    "pop": 1200,
+    "terrain": "plains",
+    "tags": [
+      "railhead",
+      "ranching",
+      "fort",
+      "boomtown"
+    ]
+  },
+  {
+    "id": "wichita",
+    "name": "Wichita",
+    "lat": 37.69,
+    "lon": -97.34,
+    "region": "Kansas",
+    "pop": 4500,
+    "terrain": "plains",
+    "tags": [
+      "railhead",
+      "ranching",
+      "farming"
+    ]
+  },
+  {
+    "id": "fort_worth",
+    "name": "Fort Worth",
+    "lat": 32.76,
+    "lon": -97.33,
+    "region": "Texas",
+    "pop": 4200,
+    "terrain": "plains",
+    "tags": [
+      "railhead",
+      "ranching",
+      "trading_post"
+    ]
+  },
+  {
+    "id": "san_antonio",
+    "name": "San Antonio",
+    "lat": 29.42,
+    "lon": -98.49,
+    "region": "Texas",
+    "pop": 16500,
+    "terrain": "plains",
+    "tags": [
+      "ranching",
+      "fort",
+      "trading_post"
+    ]
+  },
+  {
+    "id": "el_paso",
+    "name": "El Paso",
+    "lat": 31.76,
+    "lon": -106.49,
+    "region": "Texas",
+    "pop": 800,
+    "terrain": "desert",
+    "tags": [
+      "trading_post",
+      "fort",
+      "farming"
+    ]
+  },
+  {
+    "id": "galveston",
+    "name": "Galveston",
+    "lat": 29.3,
+    "lon": -94.8,
+    "region": "Texas",
+    "pop": 19000,
+    "terrain": "river",
+    "tags": [
+      "coastal",
+      "railhead",
+      "trading_post"
+    ]
+  },
+  {
+    "id": "santa_fe",
+    "name": "Santa Fe",
+    "lat": 35.69,
+    "lon": -105.94,
+    "region": "New Mexico Territory",
+    "pop": 5800,
+    "terrain": "desert",
+    "tags": [
+      "capital",
+      "trading_post",
+      "fort"
+    ]
+  },
+  {
+    "id": "albuquerque",
+    "name": "Albuquerque",
+    "lat": 35.08,
+    "lon": -106.65,
+    "region": "New Mexico Territory",
+    "pop": 1900,
+    "terrain": "desert",
+    "tags": [
+      "farming",
+      "ranching",
+      "trading_post"
+    ]
+  },
+  {
+    "id": "silver_city_nm",
+    "name": "Silver City, NM",
+    "lat": 32.77,
+    "lon": -108.28,
+    "region": "New Mexico Territory",
+    "pop": 1300,
+    "terrain": "mountain",
+    "tags": [
+      "mining",
+      "ranching",
+      "boomtown"
+    ]
+  },
+  {
+    "id": "tucson",
+    "name": "Tucson",
+    "lat": 32.22,
+    "lon": -110.97,
+    "region": "Arizona Territory",
+    "pop": 5400,
+    "terrain": "desert",
+    "tags": [
+      "capital",
+      "fort",
+      "trading_post",
+      "mining"
+    ]
+  },
+  {
+    "id": "prescott",
+    "name": "Prescott",
+    "lat": 34.54,
+    "lon": -112.47,
+    "region": "Arizona Territory",
+    "pop": 1500,
+    "terrain": "mountain",
+    "tags": [
+      "mining",
+      "fort",
+      "lumber"
+    ]
+  },
+  {
+    "id": "yuma",
+    "name": "Yuma",
+    "lat": 32.69,
+    "lon": -114.63,
+    "region": "Arizona Territory",
+    "pop": 1100,
+    "terrain": "desert",
+    "tags": [
+      "river_port",
+      "fort",
+      "trading_post"
+    ]
+  },
+  {
+    "id": "virginia_city_nv",
+    "name": "Virginia City, NV",
+    "lat": 39.31,
+    "lon": -119.65,
+    "region": "Nevada",
+    "pop": 19500,
+    "terrain": "mountain",
+    "tags": [
+      "mining",
+      "boomtown",
+      "railhead"
+    ]
+  },
+  {
+    "id": "carson_city",
+    "name": "Carson City",
+    "lat": 39.16,
+    "lon": -119.77,
+    "region": "Nevada",
+    "pop": 3800,
+    "terrain": "mountain",
+    "tags": [
+      "capital",
+      "railhead",
+      "lumber"
+    ]
+  },
+  {
+    "id": "elko",
+    "name": "Elko",
+    "lat": 40.83,
+    "lon": -115.76,
+    "region": "Nevada",
+    "pop": 950,
+    "terrain": "desert",
+    "tags": [
+      "railhead",
+      "ranching",
+      "mining"
+    ]
+  },
+  {
+    "id": "sacramento",
+    "name": "Sacramento",
+    "lat": 38.58,
+    "lon": -121.49,
+    "region": "California",
+    "pop": 20500,
+    "terrain": "river",
+    "tags": [
+      "capital",
+      "railhead",
+      "river_port",
+      "farming"
+    ]
+  },
+  {
+    "id": "san_francisco",
+    "name": "San Francisco",
+    "lat": 37.77,
+    "lon": -122.42,
+    "region": "California",
+    "pop": 50000,
+    "terrain": "river",
+    "tags": [
+      "coastal",
+      "railhead",
+      "trading_post"
+    ]
+  },
+  {
+    "id": "los_angeles",
+    "name": "Los Angeles",
+    "lat": 34.05,
+    "lon": -118.24,
+    "region": "California",
+    "pop": 9500,
+    "terrain": "plains",
+    "tags": [
+      "coastal",
+      "railhead",
+      "farming",
+      "ranching"
+    ]
+  },
+  {
+    "id": "redding",
+    "name": "Redding",
+    "lat": 40.59,
+    "lon": -122.39,
+    "region": "California",
+    "pop": 650,
+    "terrain": "forest",
+    "tags": [
+      "railhead",
+      "lumber",
+      "mining"
+    ]
+  },
+  {
+    "id": "portland",
+    "name": "Portland",
+    "lat": 45.52,
+    "lon": -122.68,
+    "region": "Oregon",
+    "pop": 14500,
+    "terrain": "river",
+    "tags": [
+      "river_port",
+      "coastal",
+      "lumber",
+      "trading_post"
+    ]
+  },
+  {
+    "id": "the_dalles",
+    "name": "The Dalles",
+    "lat": 45.59,
+    "lon": -121.18,
+    "region": "Oregon",
+    "pop": 1900,
+    "terrain": "river",
+    "tags": [
+      "river_port",
+      "trading_post",
+      "ranching"
+    ]
+  },
+  {
+    "id": "baker_city",
+    "name": "Baker City",
+    "lat": 44.77,
+    "lon": -117.83,
+    "region": "Oregon",
+    "pop": 850,
+    "terrain": "mountain",
+    "tags": [
+      "mining",
+      "lumber",
+      "ranching"
+    ]
+  },
+  {
+    "id": "seattle",
+    "name": "Seattle",
+    "lat": 47.61,
+    "lon": -122.33,
+    "region": "Washington Territory",
+    "pop": 2600,
+    "terrain": "forest",
+    "tags": [
+      "coastal",
+      "lumber",
+      "trading_post"
+    ]
+  },
+  {
+    "id": "walla_walla",
+    "name": "Walla Walla",
+    "lat": 46.06,
+    "lon": -118.34,
+    "region": "Washington Territory",
+    "pop": 2900,
+    "terrain": "plains",
+    "tags": [
+      "farming",
+      "fort",
+      "trading_post"
+    ]
+  },
+  {
+    "id": "olympia",
+    "name": "Olympia",
+    "lat": 47.04,
+    "lon": -122.9,
+    "region": "Washington Territory",
+    "pop": 1200,
+    "terrain": "forest",
+    "tags": [
+      "capital",
+      "coastal",
+      "lumber"
+    ]
+  }
+]

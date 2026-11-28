@@ -1,0 +1,42 @@
+[
+  {
+    "id": "trailcraft",
+    "name": "Trailcraft",
+    "max_level": 10,
+    "xp_curve": [80, 1.45],
+    "effect": {
+      "stat": "travel_speed_mult",
+      "per_level": 0.04
+    }
+  },
+  {
+    "id": "marksmanship",
+    "name": "Marksmanship",
+    "max_level": 10,
+    "xp_curve": [100, 1.5],
+    "effect": {
+      "stat": "combat_accuracy",
+      "per_level": 0.06
+    }
+  },
+  {
+    "id": "bargaining",
+    "name": "Bargaining",
+    "max_level": 10,
+    "xp_curve": [90, 1.4],
+    "effect": {
+      "stat": "price_mult",
+      "per_level": 0.03
+    }
+  },
+  {
+    "id": "animal_handling",
+    "name": "Animal Handling",
+    "max_level": 10,
+    "xp_curve": [85, 1.45],
+    "effect": {
+      "stat": "wagon_speed_mult",
+      "per_level": 0.035
+    }
+  }
+]

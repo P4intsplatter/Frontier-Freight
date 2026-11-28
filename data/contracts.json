@@ -1,0 +1,222 @@
+[
+  {
+    "id": "grain_for_the_garrison",
+    "title": "Garrison Cornmeal Rations",
+    "good_id": "cornmeal",
+    "qty": 12,
+    "from_tag": "farming",
+    "to_tag": "fort",
+    "reward_mult": 1.45,
+    "deadline_game_days": 8,
+    "min_level": 1
+  },
+  {
+    "id": "hard_tack_patrol_order",
+    "title": "Frontier Patrol Hard Tack",
+    "good_id": "hard_tack",
+    "qty": 20,
+    "from_tag": "farming",
+    "to_tag": "fort",
+    "reward_mult": 1.4,
+    "deadline_game_days": 7,
+    "min_level": 1
+  },
+  {
+    "id": "beans_for_claim_jumpers",
+    "title": "Camp Staples Run",
+    "good_id": "dried_beans",
+    "qty": 15,
+    "from_tag": "farming",
+    "to_tag": "mining",
+    "reward_mult": 1.5,
+    "deadline_game_days": 9,
+    "min_level": 1
+  },
+  {
+    "id": "salt_pork_logging_crew",
+    "title": "Timber Camp Salt Pork",
+    "good_id": "salt_pork",
+    "qty": 14,
+    "from_tag": "ranching",
+    "to_tag": "lumber",
+    "reward_mult": 1.5,
+    "deadline_game_days": 8,
+    "min_level": 2
+  },
+  {
+    "id": "pine_shaft_timbers",
+    "title": "Mine Shaft Shoring Timber",
+    "good_id": "pine_timber",
+    "qty": 8,
+    "from_tag": "lumber",
+    "to_tag": "mining",
+    "reward_mult": 1.55,
+    "deadline_game_days": 10,
+    "min_level": 2
+  },
+  {
+    "id": "picks_for_new_strike",
+    "title": "Boomtown Pick & Shovel Rush",
+    "good_id": "picks_shovels",
+    "qty": 16,
+    "from_tag": "railhead",
+    "to_tag": "boomtown",
+    "reward_mult": 1.6,
+    "deadline_game_days": 9,
+    "min_level": 3
+  },
+  {
+    "id": "smelter_charcoal_hauling",
+    "title": "Smelter Charcoal Supply",
+    "good_id": "charcoal_sacks",
+    "qty": 20,
+    "from_tag": "lumber",
+    "to_tag": "mining",
+    "reward_mult": 1.55,
+    "deadline_game_days": 9,
+    "min_level": 3
+  },
+  {
+    "id": "iron_ore_to_foundry",
+    "title": "Railhead Foundry Iron Ore",
+    "good_id": "iron_ore",
+    "qty": 15,
+    "from_tag": "mining",
+    "to_tag": "railhead",
+    "reward_mult": 1.65,
+    "deadline_game_days": 11,
+    "min_level": 4
+  },
+  {
+    "id": "canvas_for_outpost_tents",
+    "title": "Quartermaster Canvas Bolts",
+    "good_id": "canvas_bolt",
+    "qty": 16,
+    "from_tag": "river_port",
+    "to_tag": "fort",
+    "reward_mult": 1.6,
+    "deadline_game_days": 10,
+    "min_level": 4
+  },
+  {
+    "id": "barbed_wire_range_fence",
+    "title": "Open-Range Barbed Wire",
+    "good_id": "barbed_wire",
+    "qty": 18,
+    "from_tag": "railhead",
+    "to_tag": "ranching",
+    "reward_mult": 1.65,
+    "deadline_game_days": 10,
+    "min_level": 5
+  },
+  {
+    "id": "cedar_shingles_boomtown",
+    "title": "Main Street Cedar Shingles",
+    "good_id": "cedar_shingles",
+    "qty": 24,
+    "from_tag": "lumber",
+    "to_tag": "boomtown",
+    "reward_mult": 1.7,
+    "deadline_game_days": 11,
+    "min_level": 6
+  },
+  {
+    "id": "whiskey_for_strike_camp",
+    "title": "Saloon Keepers' Whiskey Order",
+    "good_id": "gateway_whiskey",
+    "qty": 20,
+    "from_tag": "river_port",
+    "to_tag": "boomtown",
+    "reward_mult": 1.8,
+    "deadline_game_days": 9,
+    "min_level": 7
+  },
+  {
+    "id": "coffee_for_cavalry_post",
+    "title": "Cavalry Roasted Coffee",
+    "good_id": "coffee_beans",
+    "qty": 18,
+    "from_tag": "coastal",
+    "to_tag": "fort",
+    "reward_mult": 1.85,
+    "deadline_game_days": 12,
+    "min_level": 8
+  },
+  {
+    "id": "wool_blankets_winter_issue",
+    "title": "Winter Wool Blanket Issue",
+    "good_id": "wool_blankets",
+    "qty": 22,
+    "from_tag": "ranching",
+    "to_tag": "fort",
+    "reward_mult": 1.75,
+    "deadline_game_days": 11,
+    "min_level": 9
+  },
+  {
+    "id": "copper_ingots_telegraph",
+    "title": "Capital Telegraph Copper",
+    "good_id": "copper_ingots",
+    "qty": 18,
+    "from_tag": "mining",
+    "to_tag": "capital",
+    "reward_mult": 1.85,
+    "deadline_game_days": 12,
+    "min_level": 10
+  },
+  {
+    "id": "quinine_river_fever",
+    "title": "Fever-Season Quinine Run",
+    "good_id": "quinine_tincture",
+    "qty": 16,
+    "from_tag": "coastal",
+    "to_tag": "river_port",
+    "reward_mult": 2,
+    "deadline_game_days": 8,
+    "min_level": 11
+  },
+  {
+    "id": "lever_rifles_frontier_armory",
+    "title": "Frontier Armory Lever Rifles",
+    "good_id": "lever_rifles",
+    "qty": 15,
+    "from_tag": "capital",
+    "to_tag": "fort",
+    "reward_mult": 1.95,
+    "deadline_game_days": 10,
+    "min_level": 13
+  },
+  {
+    "id": "silver_bullion_mint_escort",
+    "title": "Territorial Mint Silver Escort",
+    "good_id": "silver_bullion",
+    "qty": 14,
+    "from_tag": "mining",
+    "to_tag": "capital",
+    "reward_mult": 2.15,
+    "deadline_game_days": 11,
+    "min_level": 15
+  },
+  {
+    "id": "parlor_organs_opera_house",
+    "title": "Capital Opera House Melodeons",
+    "good_id": "parlor_organs",
+    "qty": 8,
+    "from_tag": "coastal",
+    "to_tag": "capital",
+    "reward_mult": 2.1,
+    "deadline_game_days": 14,
+    "min_level": 17
+  },
+  {
+    "id": "gold_dust_coastal_express",
+    "title": "Assayed Placer Gold Express",
+    "good_id": "gold_dust",
+    "qty": 12,
+    "from_tag": "mining",
+    "to_tag": "coastal",
+    "reward_mult": 2.35,
+    "deadline_game_days": 10,
+    "min_level": 19
+  }
+]

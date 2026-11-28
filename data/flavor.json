@@ -1,0 +1,161 @@
+{
+  "towns": {
+    "deadwood": {
+      "desc": "Lawless Black Hills gulch choked with placer miners, timber shacks, and gold dust fever."
+    },
+    "yankton": {
+      "desc": "Missouri River steamboat landing and territorial capital linking rails to the Dakota frontier."
+    },
+    "bismarck": {
+      "desc": "Northern Pacific rail terminus where riverboats and cavalry supply trains meet the plains."
+    },
+    "fargo": {
+      "desc": "Red River prairie railhead shipping hard spring wheat across the flat Dakota horizon."
+    },
+    "fort_laramie": {
+      "desc": "Sun-bleached adobe and timber army post guarding the North Platte emigrant trail."
+    },
+    "cheyenne": {
+      "desc": "Boisterous Union Pacific rail hub and cattlemen's capital ruled by trail bosses and bankers."
+    },
+    "laramie": {
+      "desc": "High-plains railroad town backed by timbered peaks, sawmills, and sprawling sheep ranches."
+    },
+    "evanston": {
+      "desc": "Bear River coal and rail junction feeding steam locomotives through the Wasatch grade."
+    },
+    "virginia_city_mt": {
+      "desc": "Alder Gulch placer camp where weathered boardwalks echo with stamp mills and freighters."
+    },
+    "helena": {
+      "desc": "Last Chance Gulch mining metropolis turned Montana capital, flush with bullion and trade."
+    },
+    "fort_benton": {
+      "desc": "Head of Missouri River navigation where keelboats unload cargo for northern wagon trains."
+    },
+    "boise": {
+      "desc": "Cottonwood-shaded oasis supplying Idaho gold camps with orchard produce and cavalry escorts."
+    },
+    "silver_city": {
+      "desc": "Wind-scoured Owyhee ridge camp perched above deep silver veins and steep mule grades."
+    },
+    "salt_lake_city": {
+      "desc": "Irrigated desert valley metropolis anchoring overland trade, granaries, and rail connections."
+    },
+    "ogden": {
+      "desc": "Busy canyon-mouth junction where transcontinental lines transfer freight and farm harvests."
+    },
+    "denver": {
+      "desc": "Queen City of the Plains, smelting Rocky Mountain ore and outfitting every mining camp west."
+    },
+    "central_city": {
+      "desc": "Steep-walled gulch packed with stamp mills, Cornish miners, and brick assay offices."
+    },
+    "pueblo": {
+      "desc": "Arkansas River smelter and stockyard town linking southern cattle trails to the rails."
+    },
+    "omaha": {
+      "desc": "Roaring Missouri River gateway where eastern freight crosses west onto Union Pacific tracks."
+    },
+    "north_platte": {
+      "desc": "Platte River division point flanked by open cattle range and blue-coated cavalry patrols."
+    },
+    "dodge_city": {
+      "desc": "Dusty Arkansas River cowtown at trail's end, loud with Texas drovers and rail shipping pens."
+    },
+    "wichita": {
+      "desc": "Bustling Chisholm Trail railhead trading longhorn herds for prairie wheat and dry goods."
+    },
+    "fort_worth": {
+      "desc": "Trinity River bluff town where northbound cattle outfits load saddlebags before the Red River."
+    },
+    "san_antonio": {
+      "desc": "Stone-walled Texas crossroads of Spanish plazas, army depots, and vast longhorn ranches."
+    },
+    "el_paso": {
+      "desc": "Sun-baked Rio Grande ford guarding desert caravan routes and irrigated valley vineyards."
+    },
+    "galveston": {
+      "desc": "Gulf island port crowded with cotton schooners, coastal steamers, and rail warehouses."
+    },
+    "santa_fe": {
+      "desc": "Ancient adobe capital at the end of the Santa Fe Trail, bustling with silver and wool trade."
+    },
+    "albuquerque": {
+      "desc": "Rio Grande valley oasis of adobe farms, sheep pastures, and dusty overland freight yards."
+    },
+    "silver_city_nm": {
+      "desc": "Rugged southwestern boomtown hauling silver ore out of Apache-watched mountain canyons."
+    },
+    "tucson": {
+      "desc": "Walled desert presidio and territorial capital provisioning miners and cavalry patrols."
+    },
+    "prescott": {
+      "desc": "Ponderosa-ringed mountain town where miners, loggers, and soldiers share muddy streets."
+    },
+    "yuma": {
+      "desc": "Blistering Colorado River ferry crossing and army depot amid shifting desert dunes."
+    },
+    "virginia_city_nv": {
+      "desc": "Comstock Lode silver colossus clinging to Mount Davidson above steaming underground shafts."
+    },
+    "carson_city": {
+      "desc": "Sierra-shadowed Nevada capital milling Comstock timber and minting silver dollars."
+    },
+    "elko": {
+      "desc": "Humboldt River rail stop serving remote Nevada cattle spreads and desert silver strikes."
+    },
+    "sacramento": {
+      "desc": "Levee-ringed river port and California capital shipping valley grain east over the Sierra."
+    },
+    "san_francisco": {
+      "desc": "Fog-draped Pacific emporium flush with Comstock silver, clipper ships, and rail barons."
+    },
+    "los_angeles": {
+      "desc": "Sunlit pueblo turning from cattle ranchos to citrus groves along new southern rail tracks."
+    },
+    "redding": {
+      "desc": "Northern Sacramento Valley railhead where redwood loggers meet Shasta gold prospectors."
+    },
+    "portland": {
+      "desc": "Willamette River timber and shipping port loading Pacific schooners with fir and wheat."
+    },
+    "the_dalles": {
+      "desc": "Basalt gorge portage on the Columbia where river steamers offload inland ranch cargo."
+    },
+    "baker_city": {
+      "desc": "Blue Mountain supply town linking Oregon gold diggings, sawmills, and cattle valleys."
+    },
+    "seattle": {
+      "desc": "Puget Sound mill town framed by towering evergreens and coal-laden coastal steamers."
+    },
+    "walla_walla": {
+      "desc": "Fertile valley wheat hub and garrison town anchoring Columbia Basin wagon freight."
+    },
+    "olympia": {
+      "desc": "Tidewater territorial capital tucked among dense cedar forests at Puget Sound's tip."
+    }
+  },
+  "events": {
+    "evt_prairie_thunderstorm": "Black thunderheads unleash a blinding cloudburst, turning the prairie trace into axle-deep gumbo.",
+    "evt_dust_devil_squall": "A howling alkali squall whips grit into eyes and axles, forcing the team to crawl blind.",
+    "evt_high_plains_blizzard": "Freezing gale winds drive horizontal sleet across the trail, numbing hands and battering the wagon.",
+    "evt_prairie_heatwave": "A scorching dry wind bakes the plain like an iron skillet, spoiling perishables in the wagon bed.",
+    "evt_haboob_sandstorm": "A towering wall of red desert sand swallows the horizon, scouring wood and choking the draft animals.",
+    "evt_desert_flash_flood": "A sudden wall of muddy water roars down the dry arroyo, wrenching wheels and soaking cargo.",
+    "evt_mountain_rockslide": "Loose shale and boulders thunder down the canyon wall, splintering spokes and blocking the grade.",
+    "evt_alpine_whiteout": "Swirling timberline snow erases the mountain pass, forcing a slow, bone-chilling crawl.",
+    "evt_mountain_fog_bank": "Thick pea-soup fog blankets the ridge trail, hiding drop-offs and slowing the team to a walk.",
+    "evt_timber_gale": "A fierce gale snaps dead pine limbs across the logging road, battering the wagon frame.",
+    "evt_river_freshet": "Upstream rains swell the river crossing into a brown torrent that batters the wagon bed.",
+    "evt_river_muggy_miasma": "Heavy, stagnant bottomland humidity hangs over the river trail, hastening rot in perishable goods.",
+    "evt_lone_highwayman": "A masked road agent spurs out of the brush with a leveled revolver, demanding your cashbox.",
+    "evt_creek_ford_ambush": "Armed ruffians block the narrow creek ford, demanding an exorbitant toll to cross.",
+    "evt_prairie_rustlers": "Three mounted rustlers circle your wagon on the open plain, eyeing your livestock and cargo.",
+    "evt_timber_bushwhackers": "Rifle shots crack from the dense pines as bushwhackers fire a warning volley into your wagon.",
+    "evt_badlands_desperadoes": "Sunburned desperadoes ride out from behind red sandstone buttes to cut off your trail.",
+    "evt_canyon_toll_gang": "A well-armed gang barricades the narrow canyon pass, trapping your team between sheer rock walls.",
+    "evt_border_renegades": "Hard-riding borderland renegades charge across the scrubland, firing wildly as they close in.",
+    "evt_notorious_syndicate": "The feared Black Hills Syndicate ambushes your outfit with disciplined crossfire from high ground."
+  }
+}

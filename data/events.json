@@ -1,0 +1,309 @@
+[
+  {
+    "id": "prairie_thunderstorm",
+    "type": "weather",
+    "name": "Prairie Cloudburst",
+    "terrains": [
+      "plains"
+    ],
+    "weight": 14,
+    "effects": {
+      "speed_mult": 0.65,
+      "duration_min": 180,
+      "spoil_mult": 1.4
+    },
+    "message_id": "evt_prairie_thunderstorm"
+  },
+  {
+    "id": "dust_devil_squall",
+    "type": "weather",
+    "name": "Alkali Dust Squall",
+    "terrains": [
+      "plains",
+      "desert"
+    ],
+    "weight": 12,
+    "effects": {
+      "speed_mult": 0.6,
+      "duration_min": 150,
+      "damage": 8
+    },
+    "message_id": "evt_dust_devil_squall"
+  },
+  {
+    "id": "high_plains_blizzard",
+    "type": "weather",
+    "name": "Northern Blizzard",
+    "terrains": [
+      "plains",
+      "mountain"
+    ],
+    "weight": 8,
+    "effects": {
+      "speed_mult": 0.4,
+      "duration_min": 360,
+      "damage": 16
+    },
+    "message_id": "evt_high_plains_blizzard"
+  },
+  {
+    "id": "prairie_heatwave",
+    "type": "weather",
+    "name": "Scorching Dry Wind",
+    "terrains": [
+      "plains",
+      "desert"
+    ],
+    "weight": 13,
+    "effects": {
+      "speed_mult": 0.85,
+      "duration_min": 300,
+      "spoil_mult": 2.2
+    },
+    "message_id": "evt_prairie_heatwave"
+  },
+  {
+    "id": "haboob_sandstorm",
+    "type": "weather",
+    "name": "Red Sand Haboob",
+    "terrains": [
+      "desert"
+    ],
+    "weight": 11,
+    "effects": {
+      "speed_mult": 0.45,
+      "duration_min": 240,
+      "damage": 14
+    },
+    "message_id": "evt_haboob_sandstorm"
+  },
+  {
+    "id": "desert_flash_flood",
+    "type": "weather",
+    "name": "Arroyo Flash Flood",
+    "terrains": [
+      "desert"
+    ],
+    "weight": 7,
+    "effects": {
+      "speed_mult": 0.5,
+      "duration_min": 120,
+      "damage": 22,
+      "spoil_mult": 1.6
+    },
+    "message_id": "evt_desert_flash_flood"
+  },
+  {
+    "id": "mountain_rockslide",
+    "type": "weather",
+    "name": "Pass Rockslide",
+    "terrains": [
+      "mountain"
+    ],
+    "weight": 10,
+    "effects": {
+      "speed_mult": 0.5,
+      "duration_min": 210,
+      "damage": 24
+    },
+    "message_id": "evt_mountain_rockslide"
+  },
+  {
+    "id": "alpine_whiteout",
+    "type": "weather",
+    "name": "Timberline Whiteout",
+    "terrains": [
+      "mountain",
+      "forest"
+    ],
+    "weight": 9,
+    "effects": {
+      "speed_mult": 0.45,
+      "duration_min": 270,
+      "damage": 12
+    },
+    "message_id": "evt_alpine_whiteout"
+  },
+  {
+    "id": "mountain_fog_bank",
+    "type": "weather",
+    "name": "Pea-Soup Ridge Fog",
+    "terrains": [
+      "mountain",
+      "forest",
+      "river"
+    ],
+    "weight": 15,
+    "effects": {
+      "speed_mult": 0.7,
+      "duration_min": 180
+    },
+    "message_id": "evt_mountain_fog_bank"
+  },
+  {
+    "id": "timber_gale",
+    "type": "weather",
+    "name": "Deadfall Windstorm",
+    "terrains": [
+      "forest"
+    ],
+    "weight": 11,
+    "effects": {
+      "speed_mult": 0.55,
+      "duration_min": 160,
+      "damage": 18
+    },
+    "message_id": "evt_timber_gale"
+  },
+  {
+    "id": "river_freshet",
+    "type": "weather",
+    "name": "Swollen Ford Freshet",
+    "terrains": [
+      "river"
+    ],
+    "weight": 12,
+    "effects": {
+      "speed_mult": 0.5,
+      "duration_min": 200,
+      "damage": 15,
+      "spoil_mult": 1.8
+    },
+    "message_id": "evt_river_freshet"
+  },
+  {
+    "id": "river_muggy_miasma",
+    "type": "weather",
+    "name": "Stagnant Bottomland Humidity",
+    "terrains": [
+      "river",
+      "forest"
+    ],
+    "weight": 14,
+    "effects": {
+      "speed_mult": 0.9,
+      "duration_min": 360,
+      "spoil_mult": 2.4
+    },
+    "message_id": "evt_river_muggy_miasma"
+  },
+  {
+    "id": "lone_highwayman",
+    "type": "outlaw",
+    "name": "Lone Road Agent",
+    "terrains": [
+      "plains",
+      "forest",
+      "river"
+    ],
+    "weight": 15,
+    "effects": {
+      "outlaw_strength": 1
+    },
+    "message_id": "evt_lone_highwayman"
+  },
+  {
+    "id": "creek_ford_ambush",
+    "type": "outlaw",
+    "name": "Ford Toll Extortionists",
+    "terrains": [
+      "river"
+    ],
+    "weight": 12,
+    "effects": {
+      "speed_mult": 0.75,
+      "duration_min": 60,
+      "outlaw_strength": 2
+    },
+    "message_id": "evt_creek_ford_ambush"
+  },
+  {
+    "id": "prairie_rustlers",
+    "type": "outlaw",
+    "name": "Trail Rustler Trio",
+    "terrains": [
+      "plains"
+    ],
+    "weight": 13,
+    "effects": {
+      "outlaw_strength": 2
+    },
+    "message_id": "evt_prairie_rustlers"
+  },
+  {
+    "id": "timber_bushwhackers",
+    "type": "outlaw",
+    "name": "Pinewoods Bushwhackers",
+    "terrains": [
+      "forest"
+    ],
+    "weight": 11,
+    "effects": {
+      "damage": 10,
+      "outlaw_strength": 3
+    },
+    "message_id": "evt_timber_bushwhackers"
+  },
+  {
+    "id": "badlands_desperadoes",
+    "type": "outlaw",
+    "name": "Alkali Flat Desperadoes",
+    "terrains": [
+      "desert"
+    ],
+    "weight": 11,
+    "effects": {
+      "outlaw_strength": 3
+    },
+    "message_id": "evt_badlands_desperadoes"
+  },
+  {
+    "id": "canyon_toll_gang",
+    "type": "outlaw",
+    "name": "Canyon Bottleneck Gang",
+    "terrains": [
+      "mountain",
+      "desert"
+    ],
+    "weight": 9,
+    "effects": {
+      "speed_mult": 0.7,
+      "duration_min": 90,
+      "outlaw_strength": 4
+    },
+    "message_id": "evt_canyon_toll_gang"
+  },
+  {
+    "id": "border_renegades",
+    "type": "outlaw",
+    "name": "Borderland Renegade Band",
+    "terrains": [
+      "desert",
+      "plains"
+    ],
+    "weight": 8,
+    "effects": {
+      "damage": 14,
+      "outlaw_strength": 4
+    },
+    "message_id": "evt_border_renegades"
+  },
+  {
+    "id": "notorious_syndicate",
+    "type": "outlaw",
+    "name": "The Black Hills Syndicate",
+    "terrains": [
+      "mountain",
+      "forest",
+      "plains",
+      "desert",
+      "river"
+    ],
+    "weight": 5,
+    "effects": {
+      "damage": 18,
+      "outlaw_strength": 5
+    },
+    "message_id": "evt_notorious_syndicate"
+  }
+]

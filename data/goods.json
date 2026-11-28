@@ -1,0 +1,362 @@
+[
+  {
+    "id": "hard_tack",
+    "name": "Hard Tack",
+    "category": "food",
+    "base_price": 4,
+    "weight": 15,
+    "perish": 0.005,
+    "tier": 1
+  },
+  {
+    "id": "cornmeal",
+    "name": "Cornmeal",
+    "category": "food",
+    "base_price": 6,
+    "weight": 50,
+    "perish": 0.02,
+    "tier": 1
+  },
+  {
+    "id": "salt_pork",
+    "name": "Salt Pork",
+    "category": "food",
+    "base_price": 14,
+    "weight": 40,
+    "perish": 0.015,
+    "tier": 1
+  },
+  {
+    "id": "dried_beans",
+    "name": "Dried Beans",
+    "category": "food",
+    "base_price": 8,
+    "weight": 45,
+    "perish": 0.01,
+    "tier": 1
+  },
+  {
+    "id": "coffee_beans",
+    "name": "Roasted Coffee",
+    "category": "food",
+    "base_price": 28,
+    "weight": 25,
+    "perish": 0.01,
+    "tier": 2
+  },
+  {
+    "id": "canned_peaches",
+    "name": "Canned Peaches",
+    "category": "food",
+    "base_price": 22,
+    "weight": 30,
+    "perish": 0.005,
+    "tier": 2
+  },
+  {
+    "id": "trail_mules",
+    "name": "Trail Mules",
+    "category": "livestock",
+    "base_price": 115,
+    "weight": 250,
+    "perish": 0.01,
+    "tier": 1
+  },
+  {
+    "id": "draft_oxen",
+    "name": "Draft Oxen",
+    "category": "livestock",
+    "base_price": 95,
+    "weight": 400,
+    "perish": 0.01,
+    "tier": 1
+  },
+  {
+    "id": "range_cattle",
+    "name": "Range Cattle",
+    "category": "livestock",
+    "base_price": 42,
+    "weight": 300,
+    "perish": 0.02,
+    "tier": 1
+  },
+  {
+    "id": "breeding_horses",
+    "name": "Breeding Horses",
+    "category": "livestock",
+    "base_price": 180,
+    "weight": 280,
+    "perish": 0.015,
+    "tier": 2
+  },
+  {
+    "id": "iron_ore",
+    "name": "Iron Ore",
+    "category": "ore",
+    "base_price": 18,
+    "weight": 120,
+    "perish": 0,
+    "tier": 1
+  },
+  {
+    "id": "lead_galena",
+    "name": "Lead Galena",
+    "category": "ore",
+    "base_price": 26,
+    "weight": 140,
+    "perish": 0,
+    "tier": 1
+  },
+  {
+    "id": "copper_ingots",
+    "name": "Copper Ingots",
+    "category": "ore",
+    "base_price": 85,
+    "weight": 80,
+    "perish": 0,
+    "tier": 2
+  },
+  {
+    "id": "silver_bullion",
+    "name": "Silver Bullion",
+    "category": "ore",
+    "base_price": 320,
+    "weight": 65,
+    "perish": 0,
+    "tier": 3
+  },
+  {
+    "id": "gold_dust",
+    "name": "Placer Gold",
+    "category": "ore",
+    "base_price": 460,
+    "weight": 20,
+    "perish": 0,
+    "tier": 3
+  },
+  {
+    "id": "pine_timber",
+    "name": "Pine Timber",
+    "category": "lumber",
+    "base_price": 12,
+    "weight": 90,
+    "perish": 0.005,
+    "tier": 1
+  },
+  {
+    "id": "cedar_shingles",
+    "name": "Cedar Shingles",
+    "category": "lumber",
+    "base_price": 24,
+    "weight": 55,
+    "perish": 0.01,
+    "tier": 1
+  },
+  {
+    "id": "wagon_spokes",
+    "name": "Hickory Spokes",
+    "category": "lumber",
+    "base_price": 36,
+    "weight": 35,
+    "perish": 0.005,
+    "tier": 2
+  },
+  {
+    "id": "redwood_planks",
+    "name": "Redwood Planks",
+    "category": "lumber",
+    "base_price": 52,
+    "weight": 85,
+    "perish": 0.005,
+    "tier": 2
+  },
+  {
+    "id": "canvas_bolt",
+    "name": "Heavy Canvas",
+    "category": "textile",
+    "base_price": 30,
+    "weight": 45,
+    "perish": 0.015,
+    "tier": 1
+  },
+  {
+    "id": "denim_bolts",
+    "name": "Indigo Denim",
+    "category": "textile",
+    "base_price": 38,
+    "weight": 35,
+    "perish": 0.015,
+    "tier": 1
+  },
+  {
+    "id": "wool_blankets",
+    "name": "Wool Blankets",
+    "category": "textile",
+    "base_price": 48,
+    "weight": 30,
+    "perish": 0.02,
+    "tier": 2
+  },
+  {
+    "id": "silk_ribbons",
+    "name": "Silk Dry Goods",
+    "category": "textile",
+    "base_price": 145,
+    "weight": 12,
+    "perish": 0.025,
+    "tier": 3
+  },
+  {
+    "id": "picks_shovels",
+    "name": "Picks & Shovels",
+    "category": "tool",
+    "base_price": 25,
+    "weight": 40,
+    "perish": 0.005,
+    "tier": 1
+  },
+  {
+    "id": "barbed_wire",
+    "name": "Barbed Wire Spools",
+    "category": "tool",
+    "base_price": 44,
+    "weight": 80,
+    "perish": 0.005,
+    "tier": 2
+  },
+  {
+    "id": "blacksmith_anvils",
+    "name": "Smith Anvils",
+    "category": "tool",
+    "base_price": 130,
+    "weight": 150,
+    "perish": 0,
+    "tier": 2
+  },
+  {
+    "id": "assay_scales",
+    "name": "Assay Balances",
+    "category": "tool",
+    "base_price": 210,
+    "weight": 18,
+    "perish": 0.005,
+    "tier": 3
+  },
+  {
+    "id": "cap_ball_revolvers",
+    "name": "Service Revolvers",
+    "category": "weapon",
+    "base_price": 75,
+    "weight": 15,
+    "perish": 0.005,
+    "tier": 2
+  },
+  {
+    "id": "lever_rifles",
+    "name": "Lever Rifles",
+    "category": "weapon",
+    "base_price": 140,
+    "weight": 22,
+    "perish": 0.005,
+    "tier": 2
+  },
+  {
+    "id": "brass_ammunition",
+    "name": "Cartridge Crates",
+    "category": "weapon",
+    "base_price": 55,
+    "weight": 50,
+    "perish": 0.01,
+    "tier": 1
+  },
+  {
+    "id": "gateway_whiskey",
+    "name": "Frontier Whiskey",
+    "category": "luxury",
+    "base_price": 45,
+    "weight": 35,
+    "perish": 0.01,
+    "tier": 2
+  },
+  {
+    "id": "havana_cigars",
+    "name": "Imported Cigars",
+    "category": "luxury",
+    "base_price": 90,
+    "weight": 10,
+    "perish": 0.03,
+    "tier": 2
+  },
+  {
+    "id": "parlor_organs",
+    "name": "Parlor Melodeons",
+    "category": "luxury",
+    "base_price": 380,
+    "weight": 190,
+    "perish": 0.005,
+    "tier": 3
+  },
+  {
+    "id": "pocket_watches",
+    "name": "Railroad Watches",
+    "category": "luxury",
+    "base_price": 260,
+    "weight": 5,
+    "perish": 0,
+    "tier": 3
+  },
+  {
+    "id": "bituminous_coal",
+    "name": "Bituminous Coal",
+    "category": "fuel",
+    "base_price": 10,
+    "weight": 100,
+    "perish": 0.005,
+    "tier": 1
+  },
+  {
+    "id": "charcoal_sacks",
+    "name": "Smelter Charcoal",
+    "category": "fuel",
+    "base_price": 16,
+    "weight": 45,
+    "perish": 0.01,
+    "tier": 1
+  },
+  {
+    "id": "kerosene_drums",
+    "name": "Lamp Kerosene",
+    "category": "fuel",
+    "base_price": 34,
+    "weight": 60,
+    "perish": 0.015,
+    "tier": 2
+  },
+  {
+    "id": "quinine_tincture",
+    "name": "Quinine Tincture",
+    "category": "medicine",
+    "base_price": 65,
+    "weight": 8,
+    "perish": 0.025,
+    "tier": 2
+  },
+  {
+    "id": "laudanum_vials",
+    "name": "Laudanum Vials",
+    "category": "medicine",
+    "base_price": 80,
+    "weight": 6,
+    "perish": 0.02,
+    "tier": 2
+  },
+  {
+    "id": "surgeon_kits",
+    "name": "Field Surgeon Kits",
+    "category": "medicine",
+    "base_price": 240,
+    "weight": 20,
+    "perish": 0.01,
+    "tier": 3
+  }
+]

@@ -1,0 +1,104 @@
+[
+  {
+    "id": "buckboard",
+    "name": "Buckboard Wagon",
+    "capacity": 800,
+    "speed_mph": 5.5,
+    "durability": 80,
+    "guard_slots": 0,
+    "cost": 180,
+    "unlock_level": 1,
+    "terrain_mult": {
+      "plains": 1.1,
+      "desert": 0.95,
+      "mountain": 0.85,
+      "forest": 0.9,
+      "river": 0.85
+    }
+  },
+  {
+    "id": "farm_wagon",
+    "name": "Farm Wagon",
+    "capacity": 1800,
+    "speed_mph": 4.2,
+    "durability": 120,
+    "guard_slots": 1,
+    "cost": 450,
+    "unlock_level": 3,
+    "terrain_mult": {
+      "plains": 1.05,
+      "desert": 0.8,
+      "mountain": 0.7,
+      "forest": 0.85,
+      "river": 0.75
+    }
+  },
+  {
+    "id": "freight_wagon",
+    "name": "Freight Wagon",
+    "capacity": 3600,
+    "speed_mph": 3.4,
+    "durability": 180,
+    "guard_slots": 2,
+    "cost": 1150,
+    "unlock_level": 7,
+    "terrain_mult": {
+      "plains": 1.0,
+      "desert": 0.8,
+      "mountain": 0.65,
+      "forest": 0.75,
+      "river": 0.7
+    }
+  },
+  {
+    "id": "conestoga",
+    "name": "Conestoga Wagon",
+    "capacity": 5200,
+    "speed_mph": 3.0,
+    "durability": 240,
+    "guard_slots": 3,
+    "cost": 2400,
+    "unlock_level": 11,
+    "terrain_mult": {
+      "plains": 1.0,
+      "desert": 0.85,
+      "mountain": 0.75,
+      "forest": 0.8,
+      "river": 0.9
+    }
+  },
+  {
+    "id": "mule_team",
+    "name": "Twenty-Mule Team",
+    "capacity": 7500,
+    "speed_mph": 2.8,
+    "durability": 300,
+    "guard_slots": 3,
+    "cost": 4200,
+    "unlock_level": 15,
+    "terrain_mult": {
+      "plains": 0.95,
+      "desert": 1.05,
+      "mountain": 0.85,
+      "forest": 0.7,
+      "river": 0.75
+    }
+  },
+  {
+    "id": "stagecoach",
+    "name": "Concord Stagecoach",
+    "capacity": 1600,
+    "speed_mph": 7.2,
+    "durability": 160,
+    "guard_slots": 4,
+    "cost": 5500,
+    "unlock_level": 19,
+    "terrain_mult": {
+      "plains": 1.15,
+      "desert": 1.0,
+      "mountain": 0.9,
+      "forest": 0.9,
+      "river": 0.85
+    }
+  }
+]

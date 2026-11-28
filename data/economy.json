@@ -1,0 +1,5284 @@
+{
+  "deadwood": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 17
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 6
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 18
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 20
+    },
+    "coffee_beans": {
+      "prod": 4,
+      "cons": 19
+    },
+    "canned_peaches": {
+      "prod": 0,
+      "cons": 12
+    },
+    "trail_mules": {
+      "prod": 7,
+      "cons": 7
+    },
+    "iron_ore": {
+      "prod": 25,
+      "cons": 0
+    },
+    "lead_galena": {
+      "prod": 20,
+      "cons": 0
+    },
+    "copper_ingots": {
+      "prod": 11,
+      "cons": 0
+    },
+    "silver_bullion": {
+      "prod": 4,
+      "cons": 0
+    },
+    "gold_dust": {
+      "prod": 4,
+      "cons": 0
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 20
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 14
+    },
+    "canvas_bolt": {
+      "prod": 10,
+      "cons": 8
+    },
+    "denim_bolts": {
+      "prod": 10,
+      "cons": 13
+    },
+    "wool_blankets": {
+      "prod": 6,
+      "cons": 7
+    },
+    "silk_ribbons": {
+      "prod": 0,
+      "cons": 5
+    },
+    "picks_shovels": {
+      "prod": 0,
+      "cons": 31
+    },
+    "blacksmith_anvils": {
+      "prod": 0,
+      "cons": 4
+    },
+    "assay_scales": {
+      "prod": 2,
+      "cons": 4
+    },
+    "cap_ball_revolvers": {
+      "prod": 4,
+      "cons": 14
+    },
+    "brass_ammunition": {
+      "prod": 6,
+      "cons": 24
+    },
+    "gateway_whiskey": {
+      "prod": 11,
+      "cons": 37
+    },
+    "havana_cigars": {
+      "prod": 0,
+      "cons": 11
+    },
+    "bituminous_coal": {
+      "prod": 11,
+      "cons": 14
+    },
+    "charcoal_sacks": {
+      "prod": 0,
+      "cons": 20
+    },
+    "kerosene_drums": {
+      "prod": 0,
+      "cons": 12
+    },
+    "laudanum_vials": {
+      "prod": 0,
+      "cons": 12
+    }
+  },
+  "yankton": {
+    "cornmeal": {
+      "prod": 8,
+      "cons": 15
+    },
+    "salt_pork": {
+      "prod": 8,
+      "cons": 12
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 4
+    },
+    "canned_peaches": {
+      "prod": 0,
+      "cons": 7
+    },
+    "range_cattle": {
+      "prod": 0,
+      "cons": 17
+    },
+    "iron_ore": {
+      "prod": 0,
+      "cons": 17
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 8
+    },
+    "copper_ingots": {
+      "prod": 0,
+      "cons": 11
+    },
+    "silver_bullion": {
+      "prod": 0,
+      "cons": 3
+    },
+    "gold_dust": {
+      "prod": 0,
+      "cons": 2
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 25
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 8
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 6
+    },
+    "redwood_planks": {
+      "prod": 0,
+      "cons": 6
+    },
+    "canvas_bolt": {
+      "prod": 11,
+      "cons": 6
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 2
+    },
+    "silk_ribbons": {
+      "prod": 0,
+      "cons": 5
+    },
+    "picks_shovels": {
+      "prod": 11,
+      "cons": 4
+    },
+    "barbed_wire": {
+      "prod": 8,
+      "cons": 3
+    },
+    "blacksmith_anvils": {
+      "prod": 6,
+      "cons": 2
+    },
+    "assay_scales": {
+      "prod": 2,
+      "cons": 2
+    },
+    "cap_ball_revolvers": {
+      "prod": 5,
+      "cons": 4
+    },
+    "lever_rifles": {
+      "prod": 5,
+      "cons": 4
+    },
+    "brass_ammunition": {
+      "prod": 10,
+      "cons": 4
+    },
+    "gateway_whiskey": {
+      "prod": 10,
+      "cons": 5
+    },
+    "havana_cigars": {
+      "prod": 0,
+      "cons": 7
+    },
+    "parlor_organs": {
+      "prod": 0,
+      "cons": 3
+    },
+    "pocket_watches": {
+      "prod": 2,
+      "cons": 6
+    },
+    "bituminous_coal": {
+      "prod": 15,
+      "cons": 36
+    },
+    "kerosene_drums": {
+      "prod": 14,
+      "cons": 11
+    },
+    "quinine_tincture": {
+      "prod": 5,
+      "cons": 4
+    },
+    "surgeon_kits": {
+      "prod": 2,
+      "cons": 3
+    }
+  },
+  "bismarck": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 14
+    },
+    "cornmeal": {
+      "prod": 6,
+      "cons": 19
+    },
+    "salt_pork": {
+      "prod": 6,
+      "cons": 19
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 12
+    },
+    "coffee_beans": {
+      "prod": 0,
+      "cons": 6
+    },
+    "trail_mules": {
+      "prod": 0,
+      "cons": 5
+    },
+    "range_cattle": {
+      "prod": 0,
+      "cons": 12
+    },
+    "breeding_horses": {
+      "prod": 0,
+      "cons": 3
+    },
+    "iron_ore": {
+      "prod": 0,
+      "cons": 12
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 10
+    },
+    "copper_ingots": {
+      "prod": 0,
+      "cons": 5
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 19
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 6
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 5
+    },
+    "canvas_bolt": {
+      "prod": 8,
+      "cons": 11
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 2
+    },
+    "wool_blankets": {
+      "prod": 0,
+      "cons": 5
+    },
+    "picks_shovels": {
+      "prod": 8,
+      "cons": 3
+    },
+    "barbed_wire": {
+      "prod": 6,
+      "cons": 2
+    },
+    "blacksmith_anvils": {
+      "prod": 5,
+      "cons": 2
+    },
+    "cap_ball_revolvers": {
+      "prod": 0,
+      "cons": 4
+    },
+    "lever_rifles": {
+      "prod": 0,
+      "cons": 4
+    },
+    "brass_ammunition": {
+      "prod": 12,
+      "cons": 15
+    },
+    "gateway_whiskey": {
+      "prod": 7,
+      "cons": 3
+    },
+    "pocket_watches": {
+      "prod": 2,
+      "cons": 2
+    },
+    "bituminous_coal": {
+      "prod": 11,
+      "cons": 26
+    },
+    "kerosene_drums": {
+      "prod": 10,
+      "cons": 8
+    },
+    "quinine_tincture": {
+      "prod": 3,
+      "cons": 6
+    },
+    "surgeon_kits": {
+      "prod": 0,
+      "cons": 2
+    }
+  },
+  "fargo": {
+    "hard_tack": {
+      "prod": 9,
+      "cons": 0
+    },
+    "cornmeal": {
+      "prod": 13,
+      "cons": 2
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 1
+    },
+    "dried_beans": {
+      "prod": 12,
+      "cons": 2
+    },
+    "canned_peaches": {
+      "prod": 4,
+      "cons": 0
+    },
+    "draft_oxen": {
+      "prod": 3,
+      "cons": 2
+    },
+    "range_cattle": {
+      "prod": 0,
+      "cons": 8
+    },
+    "iron_ore": {
+      "prod": 0,
+      "cons": 8
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 4
+    },
+    "copper_ingots": {
+      "prod": 0,
+      "cons": 3
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 6
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 3
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 5
+    },
+    "canvas_bolt": {
+      "prod": 0,
+      "cons": 3
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 4
+    },
+    "picks_shovels": {
+      "prod": 5,
+      "cons": 5
+    },
+    "barbed_wire": {
+      "prod": 4,
+      "cons": 4
+    },
+    "blacksmith_anvils": {
+      "prod": 3,
+      "cons": 1
+    },
+    "brass_ammunition": {
+      "prod": 4,
+      "cons": 2
+    },
+    "pocket_watches": {
+      "prod": 1,
+      "cons": 1
+    },
+    "bituminous_coal": {
+      "prod": 7,
+      "cons": 11
+    },
+    "kerosene_drums": {
+      "prod": 4,
+      "cons": 3
+    }
+  },
+  "fort_laramie": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 11
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 8
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 10
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 10
+    },
+    "coffee_beans": {
+      "prod": 2,
+      "cons": 8
+    },
+    "trail_mules": {
+      "prod": 3,
+      "cons": 7
+    },
+    "breeding_horses": {
+      "prod": 0,
+      "cons": 3
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 3
+    },
+    "canvas_bolt": {
+      "prod": 4,
+      "cons": 8
+    },
+    "denim_bolts": {
+      "prod": 4,
+      "cons": 5
+    },
+    "wool_blankets": {
+      "prod": 3,
+      "cons": 7
+    },
+    "assay_scales": {
+      "prod": 1,
+      "cons": 1
+    },
+    "cap_ball_revolvers": {
+      "prod": 2,
+      "cons": 5
+    },
+    "lever_rifles": {
+      "prod": 0,
+      "cons": 3
+    },
+    "brass_ammunition": {
+      "prod": 6,
+      "cons": 14
+    },
+    "gateway_whiskey": {
+      "prod": 3,
+      "cons": 4
+    },
+    "kerosene_drums": {
+      "prod": 0,
+      "cons": 1
+    },
+    "quinine_tincture": {
+      "prod": 0,
+      "cons": 3
+    },
+    "surgeon_kits": {
+      "prod": 0,
+      "cons": 1
+    }
+  },
+  "cheyenne": {
+    "cornmeal": {
+      "prod": 0,
+      "cons": 18
+    },
+    "salt_pork": {
+      "prod": 18,
+      "cons": 3
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 16
+    },
+    "canned_peaches": {
+      "prod": 0,
+      "cons": 8
+    },
+    "trail_mules": {
+      "prod": 9,
+      "cons": 3
+    },
+    "draft_oxen": {
+      "prod": 9,
+      "cons": 2
+    },
+    "range_cattle": {
+      "prod": 25,
+      "cons": 18
+    },
+    "breeding_horses": {
+      "prod": 6,
+      "cons": 2
+    },
+    "iron_ore": {
+      "prod": 0,
+      "cons": 18
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 9
+    },
+    "copper_ingots": {
+      "prod": 0,
+      "cons": 12
+    },
+    "silver_bullion": {
+      "prod": 0,
+      "cons": 3
+    },
+    "gold_dust": {
+      "prod": 0,
+      "cons": 2
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 14
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 7
+    },
+    "redwood_planks": {
+      "prod": 0,
+      "cons": 7
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 11
+    },
+    "wool_blankets": {
+      "prod": 7,
+      "cons": 3
+    },
+    "silk_ribbons": {
+      "prod": 0,
+      "cons": 5
+    },
+    "picks_shovels": {
+      "prod": 11,
+      "cons": 5
+    },
+    "barbed_wire": {
+      "prod": 8,
+      "cons": 15
+    },
+    "blacksmith_anvils": {
+      "prod": 7,
+      "cons": 3
+    },
+    "assay_scales": {
+      "prod": 2,
+      "cons": 2
+    },
+    "cap_ball_revolvers": {
+      "prod": 5,
+      "cons": 4
+    },
+    "lever_rifles": {
+      "prod": 5,
+      "cons": 8
+    },
+    "brass_ammunition": {
+      "prod": 10,
+      "cons": 12
+    },
+    "havana_cigars": {
+      "prod": 0,
+      "cons": 8
+    },
+    "parlor_organs": {
+      "prod": 0,
+      "cons": 3
+    },
+    "pocket_watches": {
+      "prod": 2,
+      "cons": 7
+    },
+    "bituminous_coal": {
+      "prod": 16,
+      "cons": 25
+    },
+    "kerosene_drums": {
+      "prod": 8,
+      "cons": 7
+    },
+    "surgeon_kits": {
+      "prod": 2,
+      "cons": 3
+    }
+  },
+  "laramie": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 9
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 15
+    },
+    "salt_pork": {
+      "prod": 15,
+      "cons": 13
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 13
+    },
+    "coffee_beans": {
+      "prod": 0,
+      "cons": 4
+    },
+    "trail_mules": {
+      "prod": 8,
+      "cons": 3
+    },
+    "draft_oxen": {
+      "prod": 8,
+      "cons": 2
+    },
+    "range_cattle": {
+      "prod": 21,
+      "cons": 15
+    },
+    "breeding_horses": {
+      "prod": 5,
+      "cons": 1
+    },
+    "iron_ore": {
+      "prod": 0,
+      "cons": 15
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 8
+    },
+    "copper_ingots": {
+      "prod": 0,
+      "cons": 6
+    },
+    "pine_timber": {
+      "prod": 26,
+      "cons": 11
+    },
+    "cedar_shingles": {
+      "prod": 17,
+      "cons": 0
+    },
+    "wagon_spokes": {
+      "prod": 8,
+      "cons": 6
+    },
+    "redwood_planks": {
+      "prod": 7,
+      "cons": 0
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 9
+    },
+    "wool_blankets": {
+      "prod": 6,
+      "cons": 2
+    },
+    "picks_shovels": {
+      "prod": 9,
+      "cons": 10
+    },
+    "barbed_wire": {
+      "prod": 7,
+      "cons": 13
+    },
+    "blacksmith_anvils": {
+      "prod": 6,
+      "cons": 4
+    },
+    "lever_rifles": {
+      "prod": 0,
+      "cons": 3
+    },
+    "brass_ammunition": {
+      "prod": 8,
+      "cons": 10
+    },
+    "pocket_watches": {
+      "prod": 2,
+      "cons": 2
+    },
+    "bituminous_coal": {
+      "prod": 13,
+      "cons": 21
+    },
+    "charcoal_sacks": {
+      "prod": 15,
+      "cons": 0
+    },
+    "kerosene_drums": {
+      "prod": 7,
+      "cons": 6
+    }
+  },
+  "evanston": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 8
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 3
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 9
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 9
+    },
+    "range_cattle": {
+      "prod": 0,
+      "cons": 11
+    },
+    "iron_ore": {
+      "prod": 12,
+      "cons": 11
+    },
+    "lead_galena": {
+      "prod": 9,
+      "cons": 5
+    },
+    "copper_ingots": {
+      "prod": 5,
+      "cons": 4
+    },
+    "silver_bullion": {
+      "prod": 2,
+      "cons": 0
+    },
+    "gold_dust": {
+      "prod": 2,
+      "cons": 0
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 17
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 4
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 1
+    },
+    "picks_shovels": {
+      "prod": 7,
+      "cons": 11
+    },
+    "barbed_wire": {
+      "prod": 5,
+      "cons": 2
+    },
+    "blacksmith_anvils": {
+      "prod": 4,
+      "cons": 3
+    },
+    "assay_scales": {
+      "prod": 0,
+      "cons": 1
+    },
+    "brass_ammunition": {
+      "prod": 6,
+      "cons": 3
+    },
+    "gateway_whiskey": {
+      "prod": 0,
+      "cons": 4
+    },
+    "pocket_watches": {
+      "prod": 1,
+      "cons": 2
+    },
+    "bituminous_coal": {
+      "prod": 15,
+      "cons": 21
+    },
+    "charcoal_sacks": {
+      "prod": 0,
+      "cons": 9
+    },
+    "kerosene_drums": {
+      "prod": 5,
+      "cons": 4
+    },
+    "laudanum_vials": {
+      "prod": 0,
+      "cons": 2
+    }
+  },
+  "virginia_city_mt": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 9
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 3
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 10
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 10
+    },
+    "coffee_beans": {
+      "prod": 2,
+      "cons": 4
+    },
+    "trail_mules": {
+      "prod": 4,
+      "cons": 4
+    },
+    "iron_ore": {
+      "prod": 13,
+      "cons": 0
+    },
+    "lead_galena": {
+      "prod": 10,
+      "cons": 0
+    },
+    "copper_ingots": {
+      "prod": 6,
+      "cons": 0
+    },
+    "silver_bullion": {
+      "prod": 2,
+      "cons": 0
+    },
+    "gold_dust": {
+      "prod": 2,
+      "cons": 0
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 10
+    },
+    "canvas_bolt": {
+      "prod": 5,
+      "cons": 4
+    },
+    "denim_bolts": {
+      "prod": 5,
+      "cons": 7
+    },
+    "wool_blankets": {
+      "prod": 3,
+      "cons": 4
+    },
+    "picks_shovels": {
+      "prod": 0,
+      "cons": 9
+    },
+    "blacksmith_anvils": {
+      "prod": 0,
+      "cons": 2
+    },
+    "assay_scales": {
+      "prod": 1,
+      "cons": 2
+    },
+    "cap_ball_revolvers": {
+      "prod": 2,
+      "cons": 3
+    },
+    "brass_ammunition": {
+      "prod": 3,
+      "cons": 5
+    },
+    "gateway_whiskey": {
+      "prod": 3,
+      "cons": 10
+    },
+    "bituminous_coal": {
+      "prod": 6,
+      "cons": 7
+    },
+    "charcoal_sacks": {
+      "prod": 0,
+      "cons": 10
+    },
+    "kerosene_drums": {
+      "prod": 0,
+      "cons": 1
+    },
+    "laudanum_vials": {
+      "prod": 0,
+      "cons": 2
+    }
+  },
+  "helena": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 14
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 5
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 15
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 17
+    },
+    "coffee_beans": {
+      "prod": 4,
+      "cons": 7
+    },
+    "canned_peaches": {
+      "prod": 0,
+      "cons": 8
+    },
+    "trail_mules": {
+      "prod": 6,
+      "cons": 6
+    },
+    "iron_ore": {
+      "prod": 21,
+      "cons": 0
+    },
+    "lead_galena": {
+      "prod": 17,
+      "cons": 0
+    },
+    "copper_ingots": {
+      "prod": 9,
+      "cons": 5
+    },
+    "silver_bullion": {
+      "prod": 4,
+      "cons": 3
+    },
+    "gold_dust": {
+      "prod": 3,
+      "cons": 2
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 17
+    },
+    "redwood_planks": {
+      "prod": 0,
+      "cons": 7
+    },
+    "canvas_bolt": {
+      "prod": 8,
+      "cons": 7
+    },
+    "denim_bolts": {
+      "prod": 8,
+      "cons": 11
+    },
+    "wool_blankets": {
+      "prod": 5,
+      "cons": 6
+    },
+    "silk_ribbons": {
+      "prod": 0,
+      "cons": 5
+    },
+    "picks_shovels": {
+      "prod": 0,
+      "cons": 14
+    },
+    "blacksmith_anvils": {
+      "prod": 0,
+      "cons": 4
+    },
+    "assay_scales": {
+      "prod": 4,
+      "cons": 5
+    },
+    "cap_ball_revolvers": {
+      "prod": 9,
+      "cons": 9
+    },
+    "lever_rifles": {
+      "prod": 5,
+      "cons": 4
+    },
+    "brass_ammunition": {
+      "prod": 5,
+      "cons": 8
+    },
+    "gateway_whiskey": {
+      "prod": 5,
+      "cons": 15
+    },
+    "havana_cigars": {
+      "prod": 0,
+      "cons": 8
+    },
+    "parlor_organs": {
+      "prod": 0,
+      "cons": 4
+    },
+    "pocket_watches": {
+      "prod": 0,
+      "cons": 4
+    },
+    "bituminous_coal": {
+      "prod": 9,
+      "cons": 12
+    },
+    "charcoal_sacks": {
+      "prod": 0,
+      "cons": 17
+    },
+    "kerosene_drums": {
+      "prod": 0,
+      "cons": 2
+    },
+    "laudanum_vials": {
+      "prod": 0,
+      "cons": 4
+    },
+    "surgeon_kits": {
+      "prod": 2,
+      "cons": 3
+    }
+  },
+  "fort_benton": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 12
+    },
+    "cornmeal": {
+      "prod": 6,
+      "cons": 17
+    },
+    "salt_pork": {
+      "prod": 6,
+      "cons": 17
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 11
+    },
+    "coffee_beans": {
+      "prod": 2,
+      "cons": 9
+    },
+    "trail_mules": {
+      "prod": 3,
+      "cons": 8
+    },
+    "breeding_horses": {
+      "prod": 0,
+      "cons": 3
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 3
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 8
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 6
+    },
+    "canvas_bolt": {
+      "prod": 12,
+      "cons": 14
+    },
+    "denim_bolts": {
+      "prod": 5,
+      "cons": 6
+    },
+    "wool_blankets": {
+      "prod": 3,
+      "cons": 8
+    },
+    "assay_scales": {
+      "prod": 1,
+      "cons": 1
+    },
+    "cap_ball_revolvers": {
+      "prod": 2,
+      "cons": 6
+    },
+    "lever_rifles": {
+      "prod": 0,
+      "cons": 4
+    },
+    "brass_ammunition": {
+      "prod": 7,
+      "cons": 16
+    },
+    "gateway_whiskey": {
+      "prod": 9,
+      "cons": 7
+    },
+    "bituminous_coal": {
+      "prod": 0,
+      "cons": 8
+    },
+    "kerosene_drums": {
+      "prod": 4,
+      "cons": 4
+    },
+    "quinine_tincture": {
+      "prod": 3,
+      "cons": 6
+    },
+    "surgeon_kits": {
+      "prod": 0,
+      "cons": 1
+    }
+  },
+  "boise": {
+    "hard_tack": {
+      "prod": 15,
+      "cons": 25
+    },
+    "cornmeal": {
+      "prod": 22,
+      "cons": 12
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 23
+    },
+    "dried_beans": {
+      "prod": 20,
+      "cons": 22
+    },
+    "coffee_beans": {
+      "prod": 0,
+      "cons": 6
+    },
+    "canned_peaches": {
+      "prod": 6,
+      "cons": 6
+    },
+    "trail_mules": {
+      "prod": 0,
+      "cons": 5
+    },
+    "draft_oxen": {
+      "prod": 5,
+      "cons": 3
+    },
+    "breeding_horses": {
+      "prod": 0,
+      "cons": 4
+    },
+    "iron_ore": {
+      "prod": 15,
+      "cons": 0
+    },
+    "lead_galena": {
+      "prod": 12,
+      "cons": 4
+    },
+    "copper_ingots": {
+      "prod": 6,
+      "cons": 4
+    },
+    "silver_bullion": {
+      "prod": 3,
+      "cons": 2
+    },
+    "gold_dust": {
+      "prod": 2,
+      "cons": 2
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 12
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 5
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 3
+    },
+    "redwood_planks": {
+      "prod": 0,
+      "cons": 5
+    },
+    "canvas_bolt": {
+      "prod": 0,
+      "cons": 12
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 8
+    },
+    "wool_blankets": {
+      "prod": 0,
+      "cons": 6
+    },
+    "silk_ribbons": {
+      "prod": 0,
+      "cons": 4
+    },
+    "picks_shovels": {
+      "prod": 0,
+      "cons": 15
+    },
+    "barbed_wire": {
+      "prod": 0,
+      "cons": 5
+    },
+    "blacksmith_anvils": {
+      "prod": 0,
+      "cons": 3
+    },
+    "assay_scales": {
+      "prod": 2,
+      "cons": 3
+    },
+    "cap_ball_revolvers": {
+      "prod": 4,
+      "cons": 8
+    },
+    "lever_rifles": {
+      "prod": 4,
+      "cons": 8
+    },
+    "brass_ammunition": {
+      "prod": 5,
+      "cons": 14
+    },
+    "gateway_whiskey": {
+      "prod": 0,
+      "cons": 6
+    },
+    "havana_cigars": {
+      "prod": 0,
+      "cons": 6
+    },
+    "parlor_organs": {
+      "prod": 0,
+      "cons": 3
+    },
+    "pocket_watches": {
+      "prod": 0,
+      "cons": 3
+    },
+    "bituminous_coal": {
+      "prod": 7,
+      "cons": 8
+    },
+    "charcoal_sacks": {
+      "prod": 0,
+      "cons": 12
+    },
+    "kerosene_drums": {
+      "prod": 0,
+      "cons": 1
+    },
+    "quinine_tincture": {
+      "prod": 0,
+      "cons": 4
+    },
+    "laudanum_vials": {
+      "prod": 0,
+      "cons": 3
+    },
+    "surgeon_kits": {
+      "prod": 2,
+      "cons": 4
+    }
+  },
+  "silver_city": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 10
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 3
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 10
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 11
+    },
+    "coffee_beans": {
+      "prod": 0,
+      "cons": 6
+    },
+    "canned_peaches": {
+      "prod": 0,
+      "cons": 7
+    },
+    "iron_ore": {
+      "prod": 14,
+      "cons": 0
+    },
+    "lead_galena": {
+      "prod": 11,
+      "cons": 0
+    },
+    "copper_ingots": {
+      "prod": 6,
+      "cons": 0
+    },
+    "silver_bullion": {
+      "prod": 2,
+      "cons": 0
+    },
+    "gold_dust": {
+      "prod": 2,
+      "cons": 0
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 11
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 8
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 2
+    },
+    "silk_ribbons": {
+      "prod": 0,
+      "cons": 3
+    },
+    "picks_shovels": {
+      "prod": 0,
+      "cons": 18
+    },
+    "blacksmith_anvils": {
+      "prod": 0,
+      "cons": 2
+    },
+    "assay_scales": {
+      "prod": 0,
+      "cons": 1
+    },
+    "cap_ball_revolvers": {
+      "prod": 0,
+      "cons": 5
+    },
+    "brass_ammunition": {
+      "prod": 0,
+      "cons": 8
+    },
+    "gateway_whiskey": {
+      "prod": 2,
+      "cons": 16
+    },
+    "havana_cigars": {
+      "prod": 0,
+      "cons": 6
+    },
+    "bituminous_coal": {
+      "prod": 6,
+      "cons": 8
+    },
+    "charcoal_sacks": {
+      "prod": 0,
+      "cons": 11
+    },
+    "kerosene_drums": {
+      "prod": 0,
+      "cons": 7
+    },
+    "laudanum_vials": {
+      "prod": 0,
+      "cons": 7
+    }
+  },
+  "salt_lake_city": {
+    "hard_tack": {
+      "prod": 48,
+      "cons": 0
+    },
+    "cornmeal": {
+      "prod": 70,
+      "cons": 11
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 8
+    },
+    "dried_beans": {
+      "prod": 64,
+      "cons": 11
+    },
+    "coffee_beans": {
+      "prod": 8,
+      "cons": 16
+    },
+    "canned_peaches": {
+      "prod": 20,
+      "cons": 18
+    },
+    "trail_mules": {
+      "prod": 13,
+      "cons": 13
+    },
+    "draft_oxen": {
+      "prod": 16,
+      "cons": 11
+    },
+    "range_cattle": {
+      "prod": 0,
+      "cons": 43
+    },
+    "iron_ore": {
+      "prod": 0,
+      "cons": 43
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 21
+    },
+    "copper_ingots": {
+      "prod": 0,
+      "cons": 28
+    },
+    "silver_bullion": {
+      "prod": 0,
+      "cons": 7
+    },
+    "gold_dust": {
+      "prod": 0,
+      "cons": 5
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 32
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 16
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 26
+    },
+    "redwood_planks": {
+      "prod": 0,
+      "cons": 16
+    },
+    "canvas_bolt": {
+      "prod": 19,
+      "cons": 32
+    },
+    "denim_bolts": {
+      "prod": 19,
+      "cons": 43
+    },
+    "wool_blankets": {
+      "prod": 12,
+      "cons": 14
+    },
+    "silk_ribbons": {
+      "prod": 0,
+      "cons": 12
+    },
+    "picks_shovels": {
+      "prod": 27,
+      "cons": 27
+    },
+    "barbed_wire": {
+      "prod": 20,
+      "cons": 24
+    },
+    "blacksmith_anvils": {
+      "prod": 16,
+      "cons": 6
+    },
+    "assay_scales": {
+      "prod": 9,
+      "cons": 8
+    },
+    "cap_ball_revolvers": {
+      "prod": 20,
+      "cons": 20
+    },
+    "lever_rifles": {
+      "prod": 12,
+      "cons": 10
+    },
+    "brass_ammunition": {
+      "prod": 35,
+      "cons": 30
+    },
+    "gateway_whiskey": {
+      "prod": 12,
+      "cons": 16
+    },
+    "havana_cigars": {
+      "prod": 0,
+      "cons": 18
+    },
+    "parlor_organs": {
+      "prod": 0,
+      "cons": 8
+    },
+    "pocket_watches": {
+      "prod": 5,
+      "cons": 16
+    },
+    "bituminous_coal": {
+      "prod": 38,
+      "cons": 59
+    },
+    "kerosene_drums": {
+      "prod": 20,
+      "cons": 16
+    },
+    "surgeon_kits": {
+      "prod": 5,
+      "cons": 7
+    }
+  },
+  "ogden": {
+    "hard_tack": {
+      "prod": 26,
+      "cons": 0
+    },
+    "cornmeal": {
+      "prod": 37,
+      "cons": 6
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 4
+    },
+    "dried_beans": {
+      "prod": 35,
+      "cons": 6
+    },
+    "coffee_beans": {
+      "prod": 4,
+      "cons": 9
+    },
+    "canned_peaches": {
+      "prod": 11,
+      "cons": 0
+    },
+    "trail_mules": {
+      "prod": 7,
+      "cons": 7
+    },
+    "draft_oxen": {
+      "prod": 9,
+      "cons": 6
+    },
+    "range_cattle": {
+      "prod": 0,
+      "cons": 23
+    },
+    "iron_ore": {
+      "prod": 0,
+      "cons": 23
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 12
+    },
+    "copper_ingots": {
+      "prod": 0,
+      "cons": 9
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 17
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 9
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 14
+    },
+    "canvas_bolt": {
+      "prod": 10,
+      "cons": 17
+    },
+    "denim_bolts": {
+      "prod": 10,
+      "cons": 23
+    },
+    "wool_blankets": {
+      "prod": 6,
+      "cons": 8
+    },
+    "picks_shovels": {
+      "prod": 14,
+      "cons": 14
+    },
+    "barbed_wire": {
+      "prod": 11,
+      "cons": 13
+    },
+    "blacksmith_anvils": {
+      "prod": 9,
+      "cons": 3
+    },
+    "assay_scales": {
+      "prod": 2,
+      "cons": 1
+    },
+    "cap_ball_revolvers": {
+      "prod": 4,
+      "cons": 5
+    },
+    "brass_ammunition": {
+      "prod": 19,
+      "cons": 16
+    },
+    "gateway_whiskey": {
+      "prod": 6,
+      "cons": 9
+    },
+    "pocket_watches": {
+      "prod": 3,
+      "cons": 4
+    },
+    "bituminous_coal": {
+      "prod": 20,
+      "cons": 32
+    },
+    "kerosene_drums": {
+      "prod": 11,
+      "cons": 9
+    }
+  },
+  "denver": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 36
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 12
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 39
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 42
+    },
+    "coffee_beans": {
+      "prod": 9,
+      "cons": 18
+    },
+    "canned_peaches": {
+      "prod": 0,
+      "cons": 20
+    },
+    "trail_mules": {
+      "prod": 15,
+      "cons": 15
+    },
+    "range_cattle": {
+      "prod": 0,
+      "cons": 47
+    },
+    "iron_ore": {
+      "prod": 53,
+      "cons": 47
+    },
+    "lead_galena": {
+      "prod": 42,
+      "cons": 24
+    },
+    "copper_ingots": {
+      "prod": 22,
+      "cons": 31
+    },
+    "silver_bullion": {
+      "prod": 9,
+      "cons": 7
+    },
+    "gold_dust": {
+      "prod": 7,
+      "cons": 6
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 77
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 18
+    },
+    "redwood_planks": {
+      "prod": 0,
+      "cons": 18
+    },
+    "canvas_bolt": {
+      "prod": 21,
+      "cons": 18
+    },
+    "denim_bolts": {
+      "prod": 21,
+      "cons": 27
+    },
+    "wool_blankets": {
+      "prod": 13,
+      "cons": 16
+    },
+    "silk_ribbons": {
+      "prod": 0,
+      "cons": 13
+    },
+    "picks_shovels": {
+      "prod": 30,
+      "cons": 47
+    },
+    "barbed_wire": {
+      "prod": 22,
+      "cons": 9
+    },
+    "blacksmith_anvils": {
+      "prod": 18,
+      "cons": 16
+    },
+    "assay_scales": {
+      "prod": 10,
+      "cons": 13
+    },
+    "cap_ball_revolvers": {
+      "prod": 22,
+      "cons": 22
+    },
+    "lever_rifles": {
+      "prod": 13,
+      "cons": 11
+    },
+    "brass_ammunition": {
+      "prod": 39,
+      "cons": 33
+    },
+    "gateway_whiskey": {
+      "prod": 13,
+      "cons": 38
+    },
+    "havana_cigars": {
+      "prod": 0,
+      "cons": 20
+    },
+    "parlor_organs": {
+      "prod": 0,
+      "cons": 9
+    },
+    "pocket_watches": {
+      "prod": 6,
+      "cons": 18
+    },
+    "bituminous_coal": {
+      "prod": 65,
+      "cons": 95
+    },
+    "charcoal_sacks": {
+      "prod": 0,
+      "cons": 42
+    },
+    "kerosene_drums": {
+      "prod": 22,
+      "cons": 18
+    },
+    "laudanum_vials": {
+      "prod": 0,
+      "cons": 9
+    },
+    "surgeon_kits": {
+      "prod": 6,
+      "cons": 7
+    }
+  },
+  "central_city": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 13
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 4
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 14
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 16
+    },
+    "coffee_beans": {
+      "prod": 0,
+      "cons": 8
+    },
+    "canned_peaches": {
+      "prod": 0,
+      "cons": 9
+    },
+    "iron_ore": {
+      "prod": 20,
+      "cons": 0
+    },
+    "lead_galena": {
+      "prod": 16,
+      "cons": 0
+    },
+    "copper_ingots": {
+      "prod": 8,
+      "cons": 0
+    },
+    "silver_bullion": {
+      "prod": 3,
+      "cons": 0
+    },
+    "gold_dust": {
+      "prod": 3,
+      "cons": 0
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 16
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 11
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 2
+    },
+    "silk_ribbons": {
+      "prod": 0,
+      "cons": 4
+    },
+    "picks_shovels": {
+      "prod": 0,
+      "cons": 24
+    },
+    "blacksmith_anvils": {
+      "prod": 0,
+      "cons": 3
+    },
+    "assay_scales": {
+      "prod": 0,
+      "cons": 2
+    },
+    "cap_ball_revolvers": {
+      "prod": 0,
+      "cons": 7
+    },
+    "brass_ammunition": {
+      "prod": 0,
+      "cons": 11
+    },
+    "gateway_whiskey": {
+      "prod": 3,
+      "cons": 23
+    },
+    "havana_cigars": {
+      "prod": 0,
+      "cons": 8
+    },
+    "bituminous_coal": {
+      "prod": 9,
+      "cons": 11
+    },
+    "charcoal_sacks": {
+      "prod": 0,
+      "cons": 16
+    },
+    "kerosene_drums": {
+      "prod": 0,
+      "cons": 9
+    },
+    "laudanum_vials": {
+      "prod": 0,
+      "cons": 9
+    }
+  },
+  "pueblo": {
+    "cornmeal": {
+      "prod": 0,
+      "cons": 19
+    },
+    "salt_pork": {
+      "prod": 19,
+      "cons": 3
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 16
+    },
+    "coffee_beans": {
+      "prod": 3,
+      "cons": 7
+    },
+    "trail_mules": {
+      "prod": 15,
+      "cons": 9
+    },
+    "draft_oxen": {
+      "prod": 9,
+      "cons": 2
+    },
+    "range_cattle": {
+      "prod": 26,
+      "cons": 19
+    },
+    "breeding_horses": {
+      "prod": 6,
+      "cons": 2
+    },
+    "iron_ore": {
+      "prod": 0,
+      "cons": 19
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 9
+    },
+    "copper_ingots": {
+      "prod": 0,
+      "cons": 7
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 14
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 7
+    },
+    "canvas_bolt": {
+      "prod": 8,
+      "cons": 7
+    },
+    "denim_bolts": {
+      "prod": 8,
+      "cons": 20
+    },
+    "wool_blankets": {
+      "prod": 12,
+      "cons": 9
+    },
+    "picks_shovels": {
+      "prod": 12,
+      "cons": 5
+    },
+    "barbed_wire": {
+      "prod": 9,
+      "cons": 16
+    },
+    "blacksmith_anvils": {
+      "prod": 7,
+      "cons": 3
+    },
+    "assay_scales": {
+      "prod": 2,
+      "cons": 1
+    },
+    "cap_ball_revolvers": {
+      "prod": 3,
+      "cons": 4
+    },
+    "lever_rifles": {
+      "prod": 0,
+      "cons": 3
+    },
+    "brass_ammunition": {
+      "prod": 15,
+      "cons": 21
+    },
+    "gateway_whiskey": {
+      "prod": 5,
+      "cons": 7
+    },
+    "pocket_watches": {
+      "prod": 2,
+      "cons": 3
+    },
+    "bituminous_coal": {
+      "prod": 16,
+      "cons": 26
+    },
+    "kerosene_drums": {
+      "prod": 9,
+      "cons": 7
+    }
+  },
+  "omaha": {
+    "cornmeal": {
+      "prod": 25,
+      "cons": 43
+    },
+    "salt_pork": {
+      "prod": 25,
+      "cons": 34
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 12
+    },
+    "coffee_beans": {
+      "prod": 9,
+      "cons": 19
+    },
+    "trail_mules": {
+      "prod": 15,
+      "cons": 15
+    },
+    "range_cattle": {
+      "prod": 0,
+      "cons": 50
+    },
+    "iron_ore": {
+      "prod": 0,
+      "cons": 50
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 25
+    },
+    "copper_ingots": {
+      "prod": 0,
+      "cons": 19
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 74
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 25
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 19
+    },
+    "canvas_bolt": {
+      "prod": 53,
+      "cons": 37
+    },
+    "denim_bolts": {
+      "prod": 22,
+      "cons": 28
+    },
+    "wool_blankets": {
+      "prod": 14,
+      "cons": 16
+    },
+    "picks_shovels": {
+      "prod": 31,
+      "cons": 12
+    },
+    "barbed_wire": {
+      "prod": 23,
+      "cons": 9
+    },
+    "blacksmith_anvils": {
+      "prod": 19,
+      "cons": 7
+    },
+    "assay_scales": {
+      "prod": 5,
+      "cons": 3
+    },
+    "cap_ball_revolvers": {
+      "prod": 9,
+      "cons": 12
+    },
+    "brass_ammunition": {
+      "prod": 40,
+      "cons": 34
+    },
+    "gateway_whiskey": {
+      "prod": 42,
+      "cons": 33
+    },
+    "pocket_watches": {
+      "prod": 6,
+      "cons": 8
+    },
+    "bituminous_coal": {
+      "prod": 43,
+      "cons": 105
+    },
+    "kerosene_drums": {
+      "prod": 42,
+      "cons": 33
+    },
+    "quinine_tincture": {
+      "prod": 14,
+      "cons": 12
+    }
+  },
+  "north_platte": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 12
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 17
+    },
+    "salt_pork": {
+      "prod": 11,
+      "cons": 11
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 17
+    },
+    "coffee_beans": {
+      "prod": 0,
+      "cons": 5
+    },
+    "trail_mules": {
+      "prod": 5,
+      "cons": 6
+    },
+    "draft_oxen": {
+      "prod": 5,
+      "cons": 1
+    },
+    "range_cattle": {
+      "prod": 15,
+      "cons": 11
+    },
+    "breeding_horses": {
+      "prod": 3,
+      "cons": 4
+    },
+    "iron_ore": {
+      "prod": 0,
+      "cons": 11
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 9
+    },
+    "copper_ingots": {
+      "prod": 0,
+      "cons": 4
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 8
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 4
+    },
+    "canvas_bolt": {
+      "prod": 0,
+      "cons": 5
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 7
+    },
+    "wool_blankets": {
+      "prod": 4,
+      "cons": 6
+    },
+    "picks_shovels": {
+      "prod": 7,
+      "cons": 3
+    },
+    "barbed_wire": {
+      "prod": 5,
+      "cons": 9
+    },
+    "blacksmith_anvils": {
+      "prod": 4,
+      "cons": 1
+    },
+    "cap_ball_revolvers": {
+      "prod": 0,
+      "cons": 3
+    },
+    "lever_rifles": {
+      "prod": 0,
+      "cons": 5
+    },
+    "brass_ammunition": {
+      "prod": 10,
+      "cons": 18
+    },
+    "pocket_watches": {
+      "prod": 1,
+      "cons": 2
+    },
+    "bituminous_coal": {
+      "prod": 9,
+      "cons": 15
+    },
+    "kerosene_drums": {
+      "prod": 5,
+      "cons": 4
+    },
+    "quinine_tincture": {
+      "prod": 0,
+      "cons": 3
+    },
+    "surgeon_kits": {
+      "prod": 0,
+      "cons": 1
+    }
+  },
+  "dodge_city": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 12
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 18
+    },
+    "salt_pork": {
+      "prod": 11,
+      "cons": 12
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 18
+    },
+    "coffee_beans": {
+      "prod": 0,
+      "cons": 10
+    },
+    "canned_peaches": {
+      "prod": 0,
+      "cons": 6
+    },
+    "trail_mules": {
+      "prod": 6,
+      "cons": 6
+    },
+    "draft_oxen": {
+      "prod": 6,
+      "cons": 1
+    },
+    "range_cattle": {
+      "prod": 15,
+      "cons": 11
+    },
+    "breeding_horses": {
+      "prod": 4,
+      "cons": 4
+    },
+    "iron_ore": {
+      "prod": 0,
+      "cons": 11
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 9
+    },
+    "copper_ingots": {
+      "prod": 0,
+      "cons": 4
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 8
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 7
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 4
+    },
+    "canvas_bolt": {
+      "prod": 0,
+      "cons": 6
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 7
+    },
+    "wool_blankets": {
+      "prod": 4,
+      "cons": 6
+    },
+    "silk_ribbons": {
+      "prod": 0,
+      "cons": 2
+    },
+    "picks_shovels": {
+      "prod": 7,
+      "cons": 10
+    },
+    "barbed_wire": {
+      "prod": 5,
+      "cons": 9
+    },
+    "blacksmith_anvils": {
+      "prod": 4,
+      "cons": 2
+    },
+    "cap_ball_revolvers": {
+      "prod": 0,
+      "cons": 8
+    },
+    "lever_rifles": {
+      "prod": 0,
+      "cons": 6
+    },
+    "brass_ammunition": {
+      "prod": 10,
+      "cons": 26
+    },
+    "gateway_whiskey": {
+      "prod": 2,
+      "cons": 9
+    },
+    "havana_cigars": {
+      "prod": 0,
+      "cons": 5
+    },
+    "pocket_watches": {
+      "prod": 1,
+      "cons": 2
+    },
+    "bituminous_coal": {
+      "prod": 10,
+      "cons": 15
+    },
+    "kerosene_drums": {
+      "prod": 5,
+      "cons": 9
+    },
+    "quinine_tincture": {
+      "prod": 0,
+      "cons": 3
+    },
+    "laudanum_vials": {
+      "prod": 0,
+      "cons": 4
+    },
+    "surgeon_kits": {
+      "prod": 0,
+      "cons": 1
+    }
+  },
+  "wichita": {
+    "hard_tack": {
+      "prod": 24,
+      "cons": 0
+    },
+    "cornmeal": {
+      "prod": 35,
+      "cons": 21
+    },
+    "salt_pork": {
+      "prod": 21,
+      "cons": 4
+    },
+    "dried_beans": {
+      "prod": 32,
+      "cons": 19
+    },
+    "canned_peaches": {
+      "prod": 10,
+      "cons": 0
+    },
+    "trail_mules": {
+      "prod": 11,
+      "cons": 4
+    },
+    "draft_oxen": {
+      "prod": 19,
+      "cons": 8
+    },
+    "range_cattle": {
+      "prod": 30,
+      "cons": 21
+    },
+    "breeding_horses": {
+      "prod": 7,
+      "cons": 2
+    },
+    "iron_ore": {
+      "prod": 0,
+      "cons": 21
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 11
+    },
+    "copper_ingots": {
+      "prod": 0,
+      "cons": 8
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 16
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 8
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 13
+    },
+    "canvas_bolt": {
+      "prod": 0,
+      "cons": 8
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 23
+    },
+    "wool_blankets": {
+      "prod": 8,
+      "cons": 3
+    },
+    "picks_shovels": {
+      "prod": 13,
+      "cons": 13
+    },
+    "barbed_wire": {
+      "prod": 10,
+      "cons": 26
+    },
+    "blacksmith_anvils": {
+      "prod": 8,
+      "cons": 3
+    },
+    "lever_rifles": {
+      "prod": 0,
+      "cons": 4
+    },
+    "brass_ammunition": {
+      "prod": 12,
+      "cons": 15
+    },
+    "pocket_watches": {
+      "prod": 3,
+      "cons": 3
+    },
+    "bituminous_coal": {
+      "prod": 19,
+      "cons": 30
+    },
+    "kerosene_drums": {
+      "prod": 10,
+      "cons": 8
+    }
+  },
+  "fort_worth": {
+    "cornmeal": {
+      "prod": 0,
+      "cons": 21
+    },
+    "salt_pork": {
+      "prod": 21,
+      "cons": 4
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 18
+    },
+    "coffee_beans": {
+      "prod": 4,
+      "cons": 8
+    },
+    "trail_mules": {
+      "prod": 17,
+      "cons": 10
+    },
+    "draft_oxen": {
+      "prod": 10,
+      "cons": 3
+    },
+    "range_cattle": {
+      "prod": 29,
+      "cons": 21
+    },
+    "breeding_horses": {
+      "prod": 7,
+      "cons": 2
+    },
+    "iron_ore": {
+      "prod": 0,
+      "cons": 21
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 10
+    },
+    "copper_ingots": {
+      "prod": 0,
+      "cons": 8
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 16
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 8
+    },
+    "canvas_bolt": {
+      "prod": 9,
+      "cons": 8
+    },
+    "denim_bolts": {
+      "prod": 9,
+      "cons": 22
+    },
+    "wool_blankets": {
+      "prod": 14,
+      "cons": 10
+    },
+    "picks_shovels": {
+      "prod": 13,
+      "cons": 5
+    },
+    "barbed_wire": {
+      "prod": 10,
+      "cons": 17
+    },
+    "blacksmith_anvils": {
+      "prod": 8,
+      "cons": 3
+    },
+    "assay_scales": {
+      "prod": 2,
+      "cons": 1
+    },
+    "cap_ball_revolvers": {
+      "prod": 4,
+      "cons": 5
+    },
+    "lever_rifles": {
+      "prod": 0,
+      "cons": 4
+    },
+    "brass_ammunition": {
+      "prod": 17,
+      "cons": 23
+    },
+    "gateway_whiskey": {
+      "prod": 6,
+      "cons": 8
+    },
+    "pocket_watches": {
+      "prod": 3,
+      "cons": 3
+    },
+    "bituminous_coal": {
+      "prod": 18,
+      "cons": 29
+    },
+    "kerosene_drums": {
+      "prod": 10,
+      "cons": 8
+    }
+  },
+  "san_antonio": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 46
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 67
+    },
+    "salt_pork": {
+      "prod": 41,
+      "cons": 44
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 67
+    },
+    "coffee_beans": {
+      "prod": 8,
+      "cons": 35
+    },
+    "trail_mules": {
+      "prod": 33,
+      "cons": 36
+    },
+    "draft_oxen": {
+      "prod": 21,
+      "cons": 5
+    },
+    "range_cattle": {
+      "prod": 57,
+      "cons": 0
+    },
+    "breeding_horses": {
+      "prod": 13,
+      "cons": 15
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 13
+    },
+    "canvas_bolt": {
+      "prod": 18,
+      "cons": 36
+    },
+    "denim_bolts": {
+      "prod": 18,
+      "cons": 44
+    },
+    "wool_blankets": {
+      "prod": 27,
+      "cons": 37
+    },
+    "barbed_wire": {
+      "prod": 0,
+      "cons": 27
+    },
+    "assay_scales": {
+      "prod": 4,
+      "cons": 3
+    },
+    "cap_ball_revolvers": {
+      "prod": 8,
+      "cons": 23
+    },
+    "lever_rifles": {
+      "prod": 0,
+      "cons": 21
+    },
+    "brass_ammunition": {
+      "prod": 26,
+      "cons": 77
+    },
+    "gateway_whiskey": {
+      "prod": 12,
+      "cons": 15
+    },
+    "kerosene_drums": {
+      "prod": 0,
+      "cons": 4
+    },
+    "quinine_tincture": {
+      "prod": 0,
+      "cons": 12
+    },
+    "surgeon_kits": {
+      "prod": 0,
+      "cons": 5
+    }
+  },
+  "el_paso": {
+    "hard_tack": {
+      "prod": 10,
+      "cons": 10
+    },
+    "cornmeal": {
+      "prod": 15,
+      "cons": 8
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 10
+    },
+    "dried_beans": {
+      "prod": 14,
+      "cons": 9
+    },
+    "coffee_beans": {
+      "prod": 2,
+      "cons": 8
+    },
+    "canned_peaches": {
+      "prod": 4,
+      "cons": 0
+    },
+    "trail_mules": {
+      "prod": 3,
+      "cons": 6
+    },
+    "draft_oxen": {
+      "prod": 3,
+      "cons": 2
+    },
+    "breeding_horses": {
+      "prod": 0,
+      "cons": 3
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 3
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 3
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 2
+    },
+    "canvas_bolt": {
+      "prod": 4,
+      "cons": 11
+    },
+    "denim_bolts": {
+      "prod": 4,
+      "cons": 9
+    },
+    "wool_blankets": {
+      "prod": 3,
+      "cons": 7
+    },
+    "picks_shovels": {
+      "prod": 0,
+      "cons": 3
+    },
+    "barbed_wire": {
+      "prod": 0,
+      "cons": 3
+    },
+    "assay_scales": {
+      "prod": 1,
+      "cons": 1
+    },
+    "cap_ball_revolvers": {
+      "prod": 2,
+      "cons": 5
+    },
+    "lever_rifles": {
+      "prod": 0,
+      "cons": 3
+    },
+    "brass_ammunition": {
+      "prod": 6,
+      "cons": 13
+    },
+    "gateway_whiskey": {
+      "prod": 3,
+      "cons": 3
+    },
+    "kerosene_drums": {
+      "prod": 0,
+      "cons": 1
+    },
+    "quinine_tincture": {
+      "prod": 0,
+      "cons": 3
+    },
+    "surgeon_kits": {
+      "prod": 0,
+      "cons": 1
+    }
+  },
+  "galveston": {
+    "cornmeal": {
+      "prod": 0,
+      "cons": 11
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 8
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 11
+    },
+    "coffee_beans": {
+      "prod": 41,
+      "cons": 25
+    },
+    "canned_peaches": {
+      "prod": 25,
+      "cons": 8
+    },
+    "trail_mules": {
+      "prod": 14,
+      "cons": 14
+    },
+    "range_cattle": {
+      "prod": 0,
+      "cons": 44
+    },
+    "iron_ore": {
+      "prod": 0,
+      "cons": 44
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 22
+    },
+    "copper_ingots": {
+      "prod": 0,
+      "cons": 17
+    },
+    "silver_bullion": {
+      "prod": 0,
+      "cons": 8
+    },
+    "gold_dust": {
+      "prod": 0,
+      "cons": 7
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 33
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 17
+    },
+    "redwood_planks": {
+      "prod": 12,
+      "cons": 21
+    },
+    "canvas_bolt": {
+      "prod": 19,
+      "cons": 17
+    },
+    "denim_bolts": {
+      "prod": 19,
+      "cons": 25
+    },
+    "wool_blankets": {
+      "prod": 12,
+      "cons": 14
+    },
+    "silk_ribbons": {
+      "prod": 14,
+      "cons": 6
+    },
+    "picks_shovels": {
+      "prod": 28,
+      "cons": 11
+    },
+    "barbed_wire": {
+      "prod": 21,
+      "cons": 8
+    },
+    "blacksmith_anvils": {
+      "prod": 17,
+      "cons": 6
+    },
+    "assay_scales": {
+      "prod": 4,
+      "cons": 3
+    },
+    "cap_ball_revolvers": {
+      "prod": 8,
+      "cons": 10
+    },
+    "brass_ammunition": {
+      "prod": 36,
+      "cons": 30
+    },
+    "gateway_whiskey": {
+      "prod": 12,
+      "cons": 17
+    },
+    "havana_cigars": {
+      "prod": 23,
+      "cons": 10
+    },
+    "parlor_organs": {
+      "prod": 7,
+      "cons": 4
+    },
+    "pocket_watches": {
+      "prod": 14,
+      "cons": 11
+    },
+    "bituminous_coal": {
+      "prod": 39,
+      "cons": 61
+    },
+    "kerosene_drums": {
+      "prod": 21,
+      "cons": 17
+    },
+    "quinine_tincture": {
+      "prod": 21,
+      "cons": 6
+    },
+    "laudanum_vials": {
+      "prod": 17,
+      "cons": 6
+    },
+    "surgeon_kits": {
+      "prod": 8,
+      "cons": 3
+    }
+  },
+  "santa_fe": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 27
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 21
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 26
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 24
+    },
+    "coffee_beans": {
+      "prod": 5,
+      "cons": 21
+    },
+    "canned_peaches": {
+      "prod": 0,
+      "cons": 10
+    },
+    "trail_mules": {
+      "prod": 8,
+      "cons": 17
+    },
+    "breeding_horses": {
+      "prod": 0,
+      "cons": 7
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 8
+    },
+    "copper_ingots": {
+      "prod": 0,
+      "cons": 7
+    },
+    "silver_bullion": {
+      "prod": 0,
+      "cons": 4
+    },
+    "gold_dust": {
+      "prod": 0,
+      "cons": 3
+    },
+    "redwood_planks": {
+      "prod": 0,
+      "cons": 9
+    },
+    "canvas_bolt": {
+      "prod": 11,
+      "cons": 21
+    },
+    "denim_bolts": {
+      "prod": 11,
+      "cons": 14
+    },
+    "wool_blankets": {
+      "prod": 7,
+      "cons": 18
+    },
+    "silk_ribbons": {
+      "prod": 0,
+      "cons": 7
+    },
+    "assay_scales": {
+      "prod": 5,
+      "cons": 5
+    },
+    "cap_ball_revolvers": {
+      "prod": 11,
+      "cons": 19
+    },
+    "lever_rifles": {
+      "prod": 7,
+      "cons": 14
+    },
+    "brass_ammunition": {
+      "prod": 15,
+      "cons": 35
+    },
+    "gateway_whiskey": {
+      "prod": 7,
+      "cons": 9
+    },
+    "havana_cigars": {
+      "prod": 0,
+      "cons": 10
+    },
+    "parlor_organs": {
+      "prod": 0,
+      "cons": 5
+    },
+    "pocket_watches": {
+      "prod": 0,
+      "cons": 5
+    },
+    "kerosene_drums": {
+      "prod": 0,
+      "cons": 2
+    },
+    "quinine_tincture": {
+      "prod": 0,
+      "cons": 7
+    },
+    "surgeon_kits": {
+      "prod": 3,
+      "cons": 7
+    }
+  },
+  "albuquerque": {
+    "hard_tack": {
+      "prod": 16,
+      "cons": 0
+    },
+    "cornmeal": {
+      "prod": 23,
+      "cons": 14
+    },
+    "salt_pork": {
+      "prod": 14,
+      "cons": 3
+    },
+    "dried_beans": {
+      "prod": 21,
+      "cons": 12
+    },
+    "coffee_beans": {
+      "prod": 3,
+      "cons": 5
+    },
+    "canned_peaches": {
+      "prod": 7,
+      "cons": 0
+    },
+    "trail_mules": {
+      "prod": 11,
+      "cons": 7
+    },
+    "draft_oxen": {
+      "prod": 12,
+      "cons": 5
+    },
+    "range_cattle": {
+      "prod": 19,
+      "cons": 0
+    },
+    "breeding_horses": {
+      "prod": 5,
+      "cons": 1
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 5
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 3
+    },
+    "canvas_bolt": {
+      "prod": 6,
+      "cons": 10
+    },
+    "denim_bolts": {
+      "prod": 6,
+      "cons": 21
+    },
+    "wool_blankets": {
+      "prod": 9,
+      "cons": 7
+    },
+    "picks_shovels": {
+      "prod": 0,
+      "cons": 5
+    },
+    "barbed_wire": {
+      "prod": 0,
+      "cons": 14
+    },
+    "assay_scales": {
+      "prod": 1,
+      "cons": 1
+    },
+    "cap_ball_revolvers": {
+      "prod": 3,
+      "cons": 3
+    },
+    "lever_rifles": {
+      "prod": 0,
+      "cons": 3
+    },
+    "brass_ammunition": {
+      "prod": 3,
+      "cons": 12
+    },
+    "gateway_whiskey": {
+      "prod": 4,
+      "cons": 5
+    },
+    "kerosene_drums": {
+      "prod": 0,
+      "cons": 1
+    }
+  },
+  "silver_city_nm": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 9
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 12
+    },
+    "salt_pork": {
+      "prod": 12,
+      "cons": 9
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 17
+    },
+    "coffee_beans": {
+      "prod": 0,
+      "cons": 5
+    },
+    "canned_peaches": {
+      "prod": 0,
+      "cons": 6
+    },
+    "trail_mules": {
+      "prod": 6,
+      "cons": 2
+    },
+    "draft_oxen": {
+      "prod": 6,
+      "cons": 1
+    },
+    "range_cattle": {
+      "prod": 16,
+      "cons": 0
+    },
+    "breeding_horses": {
+      "prod": 4,
+      "cons": 1
+    },
+    "iron_ore": {
+      "prod": 13,
+      "cons": 0
+    },
+    "lead_galena": {
+      "prod": 10,
+      "cons": 0
+    },
+    "copper_ingots": {
+      "prod": 5,
+      "cons": 0
+    },
+    "silver_bullion": {
+      "prod": 2,
+      "cons": 0
+    },
+    "gold_dust": {
+      "prod": 2,
+      "cons": 0
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 10
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 7
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 7
+    },
+    "wool_blankets": {
+      "prod": 4,
+      "cons": 2
+    },
+    "silk_ribbons": {
+      "prod": 0,
+      "cons": 3
+    },
+    "picks_shovels": {
+      "prod": 0,
+      "cons": 16
+    },
+    "barbed_wire": {
+      "prod": 0,
+      "cons": 8
+    },
+    "blacksmith_anvils": {
+      "prod": 0,
+      "cons": 2
+    },
+    "assay_scales": {
+      "prod": 0,
+      "cons": 1
+    },
+    "cap_ball_revolvers": {
+      "prod": 0,
+      "cons": 4
+    },
+    "lever_rifles": {
+      "prod": 0,
+      "cons": 2
+    },
+    "brass_ammunition": {
+      "prod": 0,
+      "cons": 12
+    },
+    "gateway_whiskey": {
+      "prod": 2,
+      "cons": 15
+    },
+    "havana_cigars": {
+      "prod": 0,
+      "cons": 5
+    },
+    "bituminous_coal": {
+      "prod": 6,
+      "cons": 7
+    },
+    "charcoal_sacks": {
+      "prod": 0,
+      "cons": 10
+    },
+    "kerosene_drums": {
+      "prod": 0,
+      "cons": 6
+    },
+    "laudanum_vials": {
+      "prod": 0,
+      "cons": 6
+    }
+  },
+  "tucson": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 44
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 21
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 40
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 38
+    },
+    "coffee_beans": {
+      "prod": 4,
+      "cons": 20
+    },
+    "canned_peaches": {
+      "prod": 0,
+      "cons": 10
+    },
+    "trail_mules": {
+      "prod": 7,
+      "cons": 16
+    },
+    "breeding_horses": {
+      "prod": 0,
+      "cons": 7
+    },
+    "iron_ore": {
+      "prod": 26,
+      "cons": 0
+    },
+    "lead_galena": {
+      "prod": 21,
+      "cons": 7
+    },
+    "copper_ingots": {
+      "prod": 11,
+      "cons": 7
+    },
+    "silver_bullion": {
+      "prod": 4,
+      "cons": 4
+    },
+    "gold_dust": {
+      "prod": 4,
+      "cons": 3
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 21
+    },
+    "redwood_planks": {
+      "prod": 0,
+      "cons": 9
+    },
+    "canvas_bolt": {
+      "prod": 10,
+      "cons": 21
+    },
+    "denim_bolts": {
+      "prod": 10,
+      "cons": 13
+    },
+    "wool_blankets": {
+      "prod": 7,
+      "cons": 18
+    },
+    "silk_ribbons": {
+      "prod": 0,
+      "cons": 7
+    },
+    "picks_shovels": {
+      "prod": 0,
+      "cons": 18
+    },
+    "blacksmith_anvils": {
+      "prod": 0,
+      "cons": 4
+    },
+    "assay_scales": {
+      "prod": 5,
+      "cons": 7
+    },
+    "cap_ball_revolvers": {
+      "prod": 11,
+      "cons": 19
+    },
+    "lever_rifles": {
+      "prod": 7,
+      "cons": 13
+    },
+    "brass_ammunition": {
+      "prod": 15,
+      "cons": 34
+    },
+    "gateway_whiskey": {
+      "prod": 7,
+      "cons": 19
+    },
+    "havana_cigars": {
+      "prod": 0,
+      "cons": 10
+    },
+    "parlor_organs": {
+      "prod": 0,
+      "cons": 4
+    },
+    "pocket_watches": {
+      "prod": 0,
+      "cons": 5
+    },
+    "bituminous_coal": {
+      "prod": 12,
+      "cons": 15
+    },
+    "charcoal_sacks": {
+      "prod": 0,
+      "cons": 21
+    },
+    "kerosene_drums": {
+      "prod": 0,
+      "cons": 2
+    },
+    "quinine_tincture": {
+      "prod": 0,
+      "cons": 7
+    },
+    "laudanum_vials": {
+      "prod": 0,
+      "cons": 4
+    },
+    "surgeon_kits": {
+      "prod": 3,
+      "cons": 7
+    }
+  },
+  "prescott": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 31
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 11
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 29
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 20
+    },
+    "coffee_beans": {
+      "prod": 0,
+      "cons": 9
+    },
+    "trail_mules": {
+      "prod": 0,
+      "cons": 5
+    },
+    "breeding_horses": {
+      "prod": 0,
+      "cons": 3
+    },
+    "iron_ore": {
+      "prod": 14,
+      "cons": 0
+    },
+    "lead_galena": {
+      "prod": 11,
+      "cons": 4
+    },
+    "copper_ingots": {
+      "prod": 6,
+      "cons": 0
+    },
+    "silver_bullion": {
+      "prod": 2,
+      "cons": 0
+    },
+    "gold_dust": {
+      "prod": 2,
+      "cons": 0
+    },
+    "pine_timber": {
+      "prod": 22,
+      "cons": 11
+    },
+    "cedar_shingles": {
+      "prod": 14,
+      "cons": 0
+    },
+    "wagon_spokes": {
+      "prod": 7,
+      "cons": 0
+    },
+    "redwood_planks": {
+      "prod": 6,
+      "cons": 0
+    },
+    "canvas_bolt": {
+      "prod": 0,
+      "cons": 6
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 2
+    },
+    "wool_blankets": {
+      "prod": 0,
+      "cons": 5
+    },
+    "picks_shovels": {
+      "prod": 0,
+      "cons": 15
+    },
+    "blacksmith_anvils": {
+      "prod": 0,
+      "cons": 4
+    },
+    "assay_scales": {
+      "prod": 0,
+      "cons": 1
+    },
+    "cap_ball_revolvers": {
+      "prod": 0,
+      "cons": 4
+    },
+    "lever_rifles": {
+      "prod": 0,
+      "cons": 4
+    },
+    "brass_ammunition": {
+      "prod": 5,
+      "cons": 12
+    },
+    "gateway_whiskey": {
+      "prod": 0,
+      "cons": 5
+    },
+    "bituminous_coal": {
+      "prod": 6,
+      "cons": 8
+    },
+    "charcoal_sacks": {
+      "prod": 12,
+      "cons": 11
+    },
+    "kerosene_drums": {
+      "prod": 0,
+      "cons": 1
+    },
+    "quinine_tincture": {
+      "prod": 0,
+      "cons": 3
+    },
+    "laudanum_vials": {
+      "prod": 0,
+      "cons": 2
+    },
+    "surgeon_kits": {
+      "prod": 0,
+      "cons": 2
+    }
+  },
+  "yuma": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 12
+    },
+    "cornmeal": {
+      "prod": 5,
+      "cons": 16
+    },
+    "salt_pork": {
+      "prod": 5,
+      "cons": 17
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 11
+    },
+    "coffee_beans": {
+      "prod": 2,
+      "cons": 9
+    },
+    "trail_mules": {
+      "prod": 3,
+      "cons": 7
+    },
+    "breeding_horses": {
+      "prod": 0,
+      "cons": 3
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 3
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 8
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 5
+    },
+    "canvas_bolt": {
+      "prod": 11,
+      "cons": 13
+    },
+    "denim_bolts": {
+      "prod": 5,
+      "cons": 6
+    },
+    "wool_blankets": {
+      "prod": 3,
+      "cons": 8
+    },
+    "assay_scales": {
+      "prod": 1,
+      "cons": 1
+    },
+    "cap_ball_revolvers": {
+      "prod": 2,
+      "cons": 6
+    },
+    "lever_rifles": {
+      "prod": 0,
+      "cons": 3
+    },
+    "brass_ammunition": {
+      "prod": 7,
+      "cons": 15
+    },
+    "gateway_whiskey": {
+      "prod": 9,
+      "cons": 7
+    },
+    "bituminous_coal": {
+      "prod": 0,
+      "cons": 8
+    },
+    "kerosene_drums": {
+      "prod": 4,
+      "cons": 4
+    },
+    "quinine_tincture": {
+      "prod": 3,
+      "cons": 5
+    },
+    "surgeon_kits": {
+      "prod": 0,
+      "cons": 1
+    }
+  },
+  "virginia_city_nv": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 34
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 11
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 36
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 39
+    },
+    "coffee_beans": {
+      "prod": 0,
+      "cons": 21
+    },
+    "canned_peaches": {
+      "prod": 0,
+      "cons": 23
+    },
+    "range_cattle": {
+      "prod": 0,
+      "cons": 45
+    },
+    "iron_ore": {
+      "prod": 50,
+      "cons": 45
+    },
+    "lead_galena": {
+      "prod": 39,
+      "cons": 22
+    },
+    "copper_ingots": {
+      "prod": 21,
+      "cons": 17
+    },
+    "silver_bullion": {
+      "prod": 8,
+      "cons": 0
+    },
+    "gold_dust": {
+      "prod": 7,
+      "cons": 0
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 73
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 28
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 17
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 6
+    },
+    "silk_ribbons": {
+      "prod": 0,
+      "cons": 10
+    },
+    "picks_shovels": {
+      "prod": 28,
+      "cons": 73
+    },
+    "barbed_wire": {
+      "prod": 21,
+      "cons": 8
+    },
+    "blacksmith_anvils": {
+      "prod": 17,
+      "cons": 15
+    },
+    "assay_scales": {
+      "prod": 0,
+      "cons": 4
+    },
+    "cap_ball_revolvers": {
+      "prod": 0,
+      "cons": 17
+    },
+    "brass_ammunition": {
+      "prod": 25,
+      "cons": 39
+    },
+    "gateway_whiskey": {
+      "prod": 8,
+      "cons": 57
+    },
+    "havana_cigars": {
+      "prod": 0,
+      "cons": 21
+    },
+    "pocket_watches": {
+      "prod": 6,
+      "cons": 7
+    },
+    "bituminous_coal": {
+      "prod": 61,
+      "cons": 89
+    },
+    "charcoal_sacks": {
+      "prod": 0,
+      "cons": 39
+    },
+    "kerosene_drums": {
+      "prod": 21,
+      "cons": 36
+    },
+    "laudanum_vials": {
+      "prod": 0,
+      "cons": 23
+    }
+  },
+  "carson_city": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 12
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 5
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 17
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 5
+    },
+    "coffee_beans": {
+      "prod": 0,
+      "cons": 6
+    },
+    "canned_peaches": {
+      "prod": 0,
+      "cons": 8
+    },
+    "range_cattle": {
+      "prod": 0,
+      "cons": 20
+    },
+    "iron_ore": {
+      "prod": 0,
+      "cons": 20
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 10
+    },
+    "copper_ingots": {
+      "prod": 0,
+      "cons": 13
+    },
+    "silver_bullion": {
+      "prod": 0,
+      "cons": 3
+    },
+    "gold_dust": {
+      "prod": 0,
+      "cons": 2
+    },
+    "pine_timber": {
+      "prod": 35,
+      "cons": 15
+    },
+    "cedar_shingles": {
+      "prod": 22,
+      "cons": 0
+    },
+    "wagon_spokes": {
+      "prod": 11,
+      "cons": 7
+    },
+    "redwood_planks": {
+      "prod": 9,
+      "cons": 7
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 2
+    },
+    "silk_ribbons": {
+      "prod": 0,
+      "cons": 6
+    },
+    "picks_shovels": {
+      "prod": 12,
+      "cons": 14
+    },
+    "barbed_wire": {
+      "prod": 9,
+      "cons": 4
+    },
+    "blacksmith_anvils": {
+      "prod": 7,
+      "cons": 6
+    },
+    "assay_scales": {
+      "prod": 2,
+      "cons": 2
+    },
+    "cap_ball_revolvers": {
+      "prod": 6,
+      "cons": 5
+    },
+    "lever_rifles": {
+      "prod": 6,
+      "cons": 5
+    },
+    "brass_ammunition": {
+      "prod": 11,
+      "cons": 5
+    },
+    "havana_cigars": {
+      "prod": 0,
+      "cons": 8
+    },
+    "parlor_organs": {
+      "prod": 0,
+      "cons": 4
+    },
+    "pocket_watches": {
+      "prod": 2,
+      "cons": 7
+    },
+    "bituminous_coal": {
+      "prod": 17,
+      "cons": 27
+    },
+    "charcoal_sacks": {
+      "prod": 20,
+      "cons": 0
+    },
+    "kerosene_drums": {
+      "prod": 9,
+      "cons": 7
+    },
+    "surgeon_kits": {
+      "prod": 2,
+      "cons": 3
+    }
+  },
+  "elko": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 7
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 10
+    },
+    "salt_pork": {
+      "prod": 10,
+      "cons": 8
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 15
+    },
+    "trail_mules": {
+      "prod": 5,
+      "cons": 2
+    },
+    "draft_oxen": {
+      "prod": 5,
+      "cons": 1
+    },
+    "range_cattle": {
+      "prod": 14,
+      "cons": 10
+    },
+    "breeding_horses": {
+      "prod": 3,
+      "cons": 1
+    },
+    "iron_ore": {
+      "prod": 11,
+      "cons": 10
+    },
+    "lead_galena": {
+      "prod": 9,
+      "cons": 5
+    },
+    "copper_ingots": {
+      "prod": 5,
+      "cons": 4
+    },
+    "silver_bullion": {
+      "prod": 2,
+      "cons": 0
+    },
+    "gold_dust": {
+      "prod": 2,
+      "cons": 0
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 16
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 4
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 6
+    },
+    "wool_blankets": {
+      "prod": 4,
+      "cons": 1
+    },
+    "picks_shovels": {
+      "prod": 6,
+      "cons": 10
+    },
+    "barbed_wire": {
+      "prod": 5,
+      "cons": 8
+    },
+    "blacksmith_anvils": {
+      "prod": 4,
+      "cons": 3
+    },
+    "assay_scales": {
+      "prod": 0,
+      "cons": 1
+    },
+    "lever_rifles": {
+      "prod": 0,
+      "cons": 2
+    },
+    "brass_ammunition": {
+      "prod": 6,
+      "cons": 7
+    },
+    "gateway_whiskey": {
+      "prod": 0,
+      "cons": 4
+    },
+    "pocket_watches": {
+      "prod": 1,
+      "cons": 2
+    },
+    "bituminous_coal": {
+      "prod": 14,
+      "cons": 20
+    },
+    "charcoal_sacks": {
+      "prod": 0,
+      "cons": 9
+    },
+    "kerosene_drums": {
+      "prod": 5,
+      "cons": 4
+    },
+    "laudanum_vials": {
+      "prod": 0,
+      "cons": 2
+    }
+  },
+  "sacramento": {
+    "hard_tack": {
+      "prod": 52,
+      "cons": 0
+    },
+    "cornmeal": {
+      "prod": 97,
+      "cons": 40
+    },
+    "salt_pork": {
+      "prod": 23,
+      "cons": 31
+    },
+    "dried_beans": {
+      "prod": 69,
+      "cons": 11
+    },
+    "canned_peaches": {
+      "prod": 21,
+      "cons": 19
+    },
+    "draft_oxen": {
+      "prod": 17,
+      "cons": 11
+    },
+    "range_cattle": {
+      "prod": 0,
+      "cons": 46
+    },
+    "iron_ore": {
+      "prod": 0,
+      "cons": 46
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 23
+    },
+    "copper_ingots": {
+      "prod": 0,
+      "cons": 30
+    },
+    "silver_bullion": {
+      "prod": 0,
+      "cons": 7
+    },
+    "gold_dust": {
+      "prod": 0,
+      "cons": 6
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 69
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 40
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 28
+    },
+    "redwood_planks": {
+      "prod": 0,
+      "cons": 17
+    },
+    "canvas_bolt": {
+      "prod": 29,
+      "cons": 34
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 26
+    },
+    "silk_ribbons": {
+      "prod": 0,
+      "cons": 13
+    },
+    "picks_shovels": {
+      "prod": 29,
+      "cons": 29
+    },
+    "barbed_wire": {
+      "prod": 21,
+      "cons": 26
+    },
+    "blacksmith_anvils": {
+      "prod": 17,
+      "cons": 6
+    },
+    "assay_scales": {
+      "prod": 6,
+      "cons": 6
+    },
+    "cap_ball_revolvers": {
+      "prod": 13,
+      "cons": 11
+    },
+    "lever_rifles": {
+      "prod": 13,
+      "cons": 11
+    },
+    "brass_ammunition": {
+      "prod": 26,
+      "cons": 11
+    },
+    "gateway_whiskey": {
+      "prod": 26,
+      "cons": 13
+    },
+    "havana_cigars": {
+      "prod": 0,
+      "cons": 19
+    },
+    "parlor_organs": {
+      "prod": 0,
+      "cons": 9
+    },
+    "pocket_watches": {
+      "prod": 6,
+      "cons": 17
+    },
+    "bituminous_coal": {
+      "prod": 40,
+      "cons": 97
+    },
+    "kerosene_drums": {
+      "prod": 39,
+      "cons": 30
+    },
+    "quinine_tincture": {
+      "prod": 13,
+      "cons": 11
+    },
+    "surgeon_kits": {
+      "prod": 6,
+      "cons": 7
+    }
+  },
+  "san_francisco": {
+    "cornmeal": {
+      "prod": 0,
+      "cons": 18
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 13
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 18
+    },
+    "coffee_beans": {
+      "prod": 67,
+      "cons": 40
+    },
+    "canned_peaches": {
+      "prod": 40,
+      "cons": 13
+    },
+    "trail_mules": {
+      "prod": 22,
+      "cons": 22
+    },
+    "range_cattle": {
+      "prod": 0,
+      "cons": 72
+    },
+    "iron_ore": {
+      "prod": 0,
+      "cons": 72
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 36
+    },
+    "copper_ingots": {
+      "prod": 0,
+      "cons": 27
+    },
+    "silver_bullion": {
+      "prod": 0,
+      "cons": 13
+    },
+    "gold_dust": {
+      "prod": 0,
+      "cons": 11
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 54
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 27
+    },
+    "redwood_planks": {
+      "prod": 20,
+      "cons": 34
+    },
+    "canvas_bolt": {
+      "prod": 31,
+      "cons": 27
+    },
+    "denim_bolts": {
+      "prod": 31,
+      "cons": 40
+    },
+    "wool_blankets": {
+      "prod": 20,
+      "cons": 23
+    },
+    "silk_ribbons": {
+      "prod": 22,
+      "cons": 9
+    },
+    "picks_shovels": {
+      "prod": 45,
+      "cons": 18
+    },
+    "barbed_wire": {
+      "prod": 34,
+      "cons": 13
+    },
+    "blacksmith_anvils": {
+      "prod": 27,
+      "cons": 10
+    },
+    "assay_scales": {
+      "prod": 7,
+      "cons": 4
+    },
+    "cap_ball_revolvers": {
+      "prod": 13,
+      "cons": 17
+    },
+    "brass_ammunition": {
+      "prod": 58,
+      "cons": 49
+    },
+    "gateway_whiskey": {
+      "prod": 20,
+      "cons": 27
+    },
+    "havana_cigars": {
+      "prod": 37,
+      "cons": 17
+    },
+    "parlor_organs": {
+      "prod": 11,
+      "cons": 7
+    },
+    "pocket_watches": {
+      "prod": 22,
+      "cons": 18
+    },
+    "bituminous_coal": {
+      "prod": 63,
+      "cons": 98
+    },
+    "kerosene_drums": {
+      "prod": 34,
+      "cons": 27
+    },
+    "quinine_tincture": {
+      "prod": 34,
+      "cons": 10
+    },
+    "laudanum_vials": {
+      "prod": 27,
+      "cons": 10
+    },
+    "surgeon_kits": {
+      "prod": 13,
+      "cons": 4
+    }
+  },
+  "los_angeles": {
+    "hard_tack": {
+      "prod": 35,
+      "cons": 0
+    },
+    "cornmeal": {
+      "prod": 51,
+      "cons": 31
+    },
+    "salt_pork": {
+      "prod": 31,
+      "cons": 6
+    },
+    "dried_beans": {
+      "prod": 47,
+      "cons": 27
+    },
+    "coffee_beans": {
+      "prod": 23,
+      "cons": 6
+    },
+    "canned_peaches": {
+      "prod": 32,
+      "cons": 6
+    },
+    "trail_mules": {
+      "prod": 16,
+      "cons": 6
+    },
+    "draft_oxen": {
+      "prod": 27,
+      "cons": 12
+    },
+    "range_cattle": {
+      "prod": 43,
+      "cons": 31
+    },
+    "breeding_horses": {
+      "prod": 10,
+      "cons": 3
+    },
+    "iron_ore": {
+      "prod": 0,
+      "cons": 31
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 16
+    },
+    "copper_ingots": {
+      "prod": 0,
+      "cons": 12
+    },
+    "silver_bullion": {
+      "prod": 0,
+      "cons": 6
+    },
+    "gold_dust": {
+      "prod": 0,
+      "cons": 5
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 23
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 12
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 19
+    },
+    "redwood_planks": {
+      "prod": 9,
+      "cons": 15
+    },
+    "canvas_bolt": {
+      "prod": 0,
+      "cons": 12
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 33
+    },
+    "wool_blankets": {
+      "prod": 12,
+      "cons": 4
+    },
+    "silk_ribbons": {
+      "prod": 10,
+      "cons": 4
+    },
+    "picks_shovels": {
+      "prod": 19,
+      "cons": 19
+    },
+    "barbed_wire": {
+      "prod": 15,
+      "cons": 38
+    },
+    "blacksmith_anvils": {
+      "prod": 12,
+      "cons": 4
+    },
+    "lever_rifles": {
+      "prod": 0,
+      "cons": 6
+    },
+    "brass_ammunition": {
+      "prod": 18,
+      "cons": 21
+    },
+    "havana_cigars": {
+      "prod": 16,
+      "cons": 7
+    },
+    "parlor_organs": {
+      "prod": 5,
+      "cons": 3
+    },
+    "pocket_watches": {
+      "prod": 10,
+      "cons": 8
+    },
+    "bituminous_coal": {
+      "prod": 27,
+      "cons": 43
+    },
+    "kerosene_drums": {
+      "prod": 15,
+      "cons": 12
+    },
+    "quinine_tincture": {
+      "prod": 15,
+      "cons": 4
+    },
+    "laudanum_vials": {
+      "prod": 12,
+      "cons": 4
+    },
+    "surgeon_kits": {
+      "prod": 6,
+      "cons": 2
+    }
+  },
+  "redding": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 11
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 2
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 12
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 7
+    },
+    "coffee_beans": {
+      "prod": 0,
+      "cons": 2
+    },
+    "range_cattle": {
+      "prod": 0,
+      "cons": 8
+    },
+    "iron_ore": {
+      "prod": 9,
+      "cons": 8
+    },
+    "lead_galena": {
+      "prod": 7,
+      "cons": 4
+    },
+    "copper_ingots": {
+      "prod": 4,
+      "cons": 3
+    },
+    "silver_bullion": {
+      "prod": 2,
+      "cons": 0
+    },
+    "gold_dust": {
+      "prod": 1,
+      "cons": 0
+    },
+    "pine_timber": {
+      "prod": 14,
+      "cons": 13
+    },
+    "cedar_shingles": {
+      "prod": 9,
+      "cons": 0
+    },
+    "wagon_spokes": {
+      "prod": 5,
+      "cons": 3
+    },
+    "redwood_planks": {
+      "prod": 4,
+      "cons": 0
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 1
+    },
+    "picks_shovels": {
+      "prod": 5,
+      "cons": 12
+    },
+    "barbed_wire": {
+      "prod": 4,
+      "cons": 2
+    },
+    "blacksmith_anvils": {
+      "prod": 3,
+      "cons": 4
+    },
+    "assay_scales": {
+      "prod": 0,
+      "cons": 1
+    },
+    "brass_ammunition": {
+      "prod": 5,
+      "cons": 2
+    },
+    "gateway_whiskey": {
+      "prod": 0,
+      "cons": 3
+    },
+    "pocket_watches": {
+      "prod": 1,
+      "cons": 1
+    },
+    "bituminous_coal": {
+      "prod": 11,
+      "cons": 16
+    },
+    "charcoal_sacks": {
+      "prod": 8,
+      "cons": 7
+    },
+    "kerosene_drums": {
+      "prod": 4,
+      "cons": 3
+    },
+    "laudanum_vials": {
+      "prod": 0,
+      "cons": 2
+    }
+  },
+  "portland": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 24
+    },
+    "cornmeal": {
+      "prod": 19,
+      "cons": 34
+    },
+    "salt_pork": {
+      "prod": 19,
+      "cons": 53
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 10
+    },
+    "coffee_beans": {
+      "prod": 36,
+      "cons": 33
+    },
+    "canned_peaches": {
+      "prod": 22,
+      "cons": 7
+    },
+    "trail_mules": {
+      "prod": 12,
+      "cons": 12
+    },
+    "silver_bullion": {
+      "prod": 0,
+      "cons": 7
+    },
+    "gold_dust": {
+      "prod": 0,
+      "cons": 6
+    },
+    "pine_timber": {
+      "prod": 67,
+      "cons": 29
+    },
+    "cedar_shingles": {
+      "prod": 43,
+      "cons": 19
+    },
+    "wagon_spokes": {
+      "prod": 22,
+      "cons": 0
+    },
+    "redwood_planks": {
+      "prod": 29,
+      "cons": 18
+    },
+    "canvas_bolt": {
+      "prod": 41,
+      "cons": 29
+    },
+    "denim_bolts": {
+      "prod": 17,
+      "cons": 22
+    },
+    "wool_blankets": {
+      "prod": 11,
+      "cons": 13
+    },
+    "silk_ribbons": {
+      "prod": 12,
+      "cons": 5
+    },
+    "picks_shovels": {
+      "prod": 0,
+      "cons": 17
+    },
+    "blacksmith_anvils": {
+      "prod": 0,
+      "cons": 5
+    },
+    "assay_scales": {
+      "prod": 4,
+      "cons": 2
+    },
+    "cap_ball_revolvers": {
+      "prod": 7,
+      "cons": 9
+    },
+    "brass_ammunition": {
+      "prod": 10,
+      "cons": 17
+    },
+    "gateway_whiskey": {
+      "prod": 33,
+      "cons": 25
+    },
+    "havana_cigars": {
+      "prod": 20,
+      "cons": 9
+    },
+    "parlor_organs": {
+      "prod": 6,
+      "cons": 4
+    },
+    "pocket_watches": {
+      "prod": 7,
+      "cons": 4
+    },
+    "bituminous_coal": {
+      "prod": 0,
+      "cons": 29
+    },
+    "charcoal_sacks": {
+      "prod": 39,
+      "cons": 0
+    },
+    "kerosene_drums": {
+      "prod": 14,
+      "cons": 14
+    },
+    "quinine_tincture": {
+      "prod": 29,
+      "cons": 14
+    },
+    "laudanum_vials": {
+      "prod": 14,
+      "cons": 5
+    },
+    "surgeon_kits": {
+      "prod": 7,
+      "cons": 2
+    }
+  },
+  "the_dalles": {
+    "cornmeal": {
+      "prod": 7,
+      "cons": 23
+    },
+    "salt_pork": {
+      "prod": 21,
+      "cons": 10
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 12
+    },
+    "coffee_beans": {
+      "prod": 3,
+      "cons": 5
+    },
+    "trail_mules": {
+      "prod": 11,
+      "cons": 7
+    },
+    "draft_oxen": {
+      "prod": 7,
+      "cons": 2
+    },
+    "range_cattle": {
+      "prod": 19,
+      "cons": 0
+    },
+    "breeding_horses": {
+      "prod": 5,
+      "cons": 1
+    },
+    "pine_timber": {
+      "prod": 0,
+      "cons": 10
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 7
+    },
+    "canvas_bolt": {
+      "prod": 15,
+      "cons": 10
+    },
+    "denim_bolts": {
+      "prod": 6,
+      "cons": 15
+    },
+    "wool_blankets": {
+      "prod": 9,
+      "cons": 7
+    },
+    "barbed_wire": {
+      "prod": 0,
+      "cons": 9
+    },
+    "assay_scales": {
+      "prod": 1,
+      "cons": 1
+    },
+    "cap_ball_revolvers": {
+      "prod": 3,
+      "cons": 3
+    },
+    "lever_rifles": {
+      "prod": 0,
+      "cons": 3
+    },
+    "brass_ammunition": {
+      "prod": 3,
+      "cons": 12
+    },
+    "gateway_whiskey": {
+      "prod": 12,
+      "cons": 9
+    },
+    "bituminous_coal": {
+      "prod": 0,
+      "cons": 10
+    },
+    "kerosene_drums": {
+      "prod": 5,
+      "cons": 5
+    },
+    "quinine_tincture": {
+      "prod": 4,
+      "cons": 3
+    }
+  },
+  "baker_city": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 13
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 9
+    },
+    "salt_pork": {
+      "prod": 9,
+      "cons": 14
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 14
+    },
+    "coffee_beans": {
+      "prod": 0,
+      "cons": 3
+    },
+    "trail_mules": {
+      "prod": 5,
+      "cons": 2
+    },
+    "draft_oxen": {
+      "prod": 5,
+      "cons": 1
+    },
+    "range_cattle": {
+      "prod": 13,
+      "cons": 0
+    },
+    "breeding_horses": {
+      "prod": 3,
+      "cons": 1
+    },
+    "iron_ore": {
+      "prod": 10,
+      "cons": 0
+    },
+    "lead_galena": {
+      "prod": 8,
+      "cons": 0
+    },
+    "copper_ingots": {
+      "prod": 4,
+      "cons": 0
+    },
+    "silver_bullion": {
+      "prod": 2,
+      "cons": 0
+    },
+    "gold_dust": {
+      "prod": 1,
+      "cons": 0
+    },
+    "pine_timber": {
+      "prod": 16,
+      "cons": 8
+    },
+    "cedar_shingles": {
+      "prod": 10,
+      "cons": 0
+    },
+    "wagon_spokes": {
+      "prod": 5,
+      "cons": 0
+    },
+    "redwood_planks": {
+      "prod": 4,
+      "cons": 0
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 6
+    },
+    "wool_blankets": {
+      "prod": 3,
+      "cons": 1
+    },
+    "picks_shovels": {
+      "prod": 0,
+      "cons": 11
+    },
+    "barbed_wire": {
+      "prod": 0,
+      "cons": 6
+    },
+    "blacksmith_anvils": {
+      "prod": 0,
+      "cons": 3
+    },
+    "assay_scales": {
+      "prod": 0,
+      "cons": 1
+    },
+    "lever_rifles": {
+      "prod": 0,
+      "cons": 2
+    },
+    "brass_ammunition": {
+      "prod": 0,
+      "cons": 4
+    },
+    "gateway_whiskey": {
+      "prod": 0,
+      "cons": 4
+    },
+    "bituminous_coal": {
+      "prod": 5,
+      "cons": 6
+    },
+    "charcoal_sacks": {
+      "prod": 9,
+      "cons": 8
+    },
+    "kerosene_drums": {
+      "prod": 0,
+      "cons": 1
+    },
+    "laudanum_vials": {
+      "prod": 0,
+      "cons": 2
+    }
+  },
+  "seattle": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 10
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 4
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 14
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 4
+    },
+    "coffee_beans": {
+      "prod": 15,
+      "cons": 14
+    },
+    "canned_peaches": {
+      "prod": 9,
+      "cons": 3
+    },
+    "trail_mules": {
+      "prod": 5,
+      "cons": 5
+    },
+    "silver_bullion": {
+      "prod": 0,
+      "cons": 3
+    },
+    "gold_dust": {
+      "prod": 0,
+      "cons": 3
+    },
+    "pine_timber": {
+      "prod": 29,
+      "cons": 0
+    },
+    "cedar_shingles": {
+      "prod": 18,
+      "cons": 0
+    },
+    "wagon_spokes": {
+      "prod": 9,
+      "cons": 0
+    },
+    "redwood_planks": {
+      "prod": 12,
+      "cons": 8
+    },
+    "canvas_bolt": {
+      "prod": 7,
+      "cons": 6
+    },
+    "denim_bolts": {
+      "prod": 7,
+      "cons": 9
+    },
+    "wool_blankets": {
+      "prod": 5,
+      "cons": 5
+    },
+    "silk_ribbons": {
+      "prod": 5,
+      "cons": 2
+    },
+    "picks_shovels": {
+      "prod": 0,
+      "cons": 7
+    },
+    "blacksmith_anvils": {
+      "prod": 0,
+      "cons": 2
+    },
+    "assay_scales": {
+      "prod": 2,
+      "cons": 1
+    },
+    "cap_ball_revolvers": {
+      "prod": 3,
+      "cons": 4
+    },
+    "brass_ammunition": {
+      "prod": 4,
+      "cons": 7
+    },
+    "gateway_whiskey": {
+      "prod": 5,
+      "cons": 6
+    },
+    "havana_cigars": {
+      "prod": 8,
+      "cons": 4
+    },
+    "parlor_organs": {
+      "prod": 3,
+      "cons": 2
+    },
+    "pocket_watches": {
+      "prod": 3,
+      "cons": 2
+    },
+    "charcoal_sacks": {
+      "prod": 16,
+      "cons": 0
+    },
+    "kerosene_drums": {
+      "prod": 0,
+      "cons": 2
+    },
+    "quinine_tincture": {
+      "prod": 8,
+      "cons": 2
+    },
+    "laudanum_vials": {
+      "prod": 6,
+      "cons": 2
+    },
+    "surgeon_kits": {
+      "prod": 3,
+      "cons": 1
+    }
+  },
+  "walla_walla": {
+    "hard_tack": {
+      "prod": 19,
+      "cons": 19
+    },
+    "cornmeal": {
+      "prod": 28,
+      "cons": 15
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 18
+    },
+    "dried_beans": {
+      "prod": 26,
+      "cons": 17
+    },
+    "coffee_beans": {
+      "prod": 3,
+      "cons": 15
+    },
+    "canned_peaches": {
+      "prod": 8,
+      "cons": 0
+    },
+    "trail_mules": {
+      "prod": 5,
+      "cons": 12
+    },
+    "draft_oxen": {
+      "prod": 6,
+      "cons": 4
+    },
+    "breeding_horses": {
+      "prod": 0,
+      "cons": 5
+    },
+    "lead_galena": {
+      "prod": 0,
+      "cons": 5
+    },
+    "cedar_shingles": {
+      "prod": 0,
+      "cons": 6
+    },
+    "wagon_spokes": {
+      "prod": 0,
+      "cons": 4
+    },
+    "canvas_bolt": {
+      "prod": 8,
+      "cons": 22
+    },
+    "denim_bolts": {
+      "prod": 8,
+      "cons": 17
+    },
+    "wool_blankets": {
+      "prod": 5,
+      "cons": 13
+    },
+    "picks_shovels": {
+      "prod": 0,
+      "cons": 6
+    },
+    "barbed_wire": {
+      "prod": 0,
+      "cons": 6
+    },
+    "assay_scales": {
+      "prod": 2,
+      "cons": 1
+    },
+    "cap_ball_revolvers": {
+      "prod": 3,
+      "cons": 10
+    },
+    "lever_rifles": {
+      "prod": 0,
+      "cons": 6
+    },
+    "brass_ammunition": {
+      "prod": 11,
+      "cons": 25
+    },
+    "gateway_whiskey": {
+      "prod": 5,
+      "cons": 6
+    },
+    "kerosene_drums": {
+      "prod": 0,
+      "cons": 2
+    },
+    "quinine_tincture": {
+      "prod": 0,
+      "cons": 5
+    },
+    "surgeon_kits": {
+      "prod": 0,
+      "cons": 2
+    }
+  },
+  "olympia": {
+    "hard_tack": {
+      "prod": 0,
+      "cons": 7
+    },
+    "cornmeal": {
+      "prod": 0,
+      "cons": 3
+    },
+    "salt_pork": {
+      "prod": 0,
+      "cons": 10
+    },
+    "dried_beans": {
+      "prod": 0,
+      "cons": 3
+    },
+    "coffee_beans": {
+      "prod": 8,
+      "cons": 5
+    },
+    "canned_peaches": {
+      "prod": 6,
+      "cons": 7
+    },
+    "copper_ingots": {
+      "prod": 0,
+      "cons": 3
+    },
+    "silver_bullion": {
+      "prod": 0,
+      "cons": 4
+    },
+    "gold_dust": {
+      "prod": 0,
+      "cons": 3
+    },
+    "pine_timber": {
+      "prod": 19,
+      "cons": 0
+    },
+    "cedar_shingles": {
+      "prod": 12,
+      "cons": 0
+    },
+    "wagon_spokes": {
+      "prod": 6,
+      "cons": 0
+    },
+    "redwood_planks": {
+      "prod": 8,
+      "cons": 9
+    },
+    "denim_bolts": {
+      "prod": 0,
+      "cons": 1
+    },
+    "silk_ribbons": {
+      "prod": 3,
+      "cons": 5
+    },
+    "picks_shovels": {
+      "prod": 0,
+      "cons": 5
+    },
+    "blacksmith_anvils": {
+      "prod": 0,
+      "cons": 2
+    },
+    "assay_scales": {
+      "prod": 1,
+      "cons": 1
+    },
+    "cap_ball_revolvers": {
+      "prod": 3,
+      "cons": 3
+    },
+    "lever_rifles": {
+      "prod": 3,
+      "cons": 3
+    },
+    "havana_cigars": {
+      "prod": 6,
+      "cons": 7
+    },
+    "parlor_organs": {
+      "prod": 2,
+      "cons": 3
+    },
+    "pocket_watches": {
+      "prod": 2,
+      "cons": 3
+    },
+    "charcoal_sacks": {
+      "prod": 11,
+      "cons": 0
+    },
+    "kerosene_drums": {
+      "prod": 0,
+      "cons": 1
+    },
+    "quinine_tincture": {
+      "prod": 5,
+      "cons": 2
+    },
+    "laudanum_vials": {
+      "prod": 4,
+      "cons": 2
+    },
+    "surgeon_kits": {
+      "prod": 3,
+      "cons": 2
+    }
+  }
+}

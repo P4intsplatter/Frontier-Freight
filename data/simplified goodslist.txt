@@ -1,0 +1,1613 @@
+    "name": "Hard Tack",
+<!-- goods_hard_tack.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="biscuitFace" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#E0C48E"/>
+      <stop offset="0.28" stop-color="#C79A58"/>
+      <stop offset="0.7" stop-color="#A47B4B"/>
+      <stop offset="1" stop-color="#6F5435"/>
+    </linearGradient>
+    <linearGradient id="biscuitEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E8B04A"/>
+      <stop offset="0.4" stop-color="#B58A51"/>
+      <stop offset="1" stop-color="#6F5435"/>
+    </linearGradient>
+    <linearGradient id="shadow" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#2F3E55"/>
+      <stop offset="1" stop-color="#6F7580"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Back biscuit, dark antique shadow -->
+  <path d="M14 17 L19 12 L34 10 L39 12 L45 17 L49 26
+           L47 32 L43 36 L27 37 L19 34 L14 28 L12 22 Z"
+        fill="url(#shadow)" stroke="#2F3E55" stroke-width="1.5"/>
+
+  <!-- Back biscuit rim -->
+  <path d="M16 18 L20 14 L34 12 L39 14 L44 19 L47 26
+           L44 31 L40 34 L27 35 L20 32 L16 27 L14 22 Z"
+        fill="url(#biscuitEdge)" stroke="#6F5435" stroke-width="1.3"/>
+
+  <!-- Back face, aged and uneven -->
+  <path d="M18 18 L22 16 L34 14 L38 16 L42 20 L45 26
+           L42 30 L38 32 L28 33 L22 30 L18 26 L16 22 Z"
+        fill="url(#biscuitFace)"/>
+
+  <!-- Front biscuit, thick and irregular -->
+  <path d="M10 28 L15 23 L23 21 L28 18 L39 20
+           L44 24 L49 32 L51 39 L47 45 L42 48
+           L29 49 L21 46 L15 43 L11 37 L9 32 Z"
+        fill="#6F5435" stroke="#2F3E55" stroke-width="1.7"/>
+
+  <!-- Front edge -->
+  <path d="M12 29 L16 25 L24 23 L29 20 L38 21
+           L43 25 L47 32 L49 38 L45 43 L41 46
+           L29 47 L22 44 L16 41 L12 36 L11 32 Z"
+        fill="url(#biscuitEdge)"/>
+
+  <!-- Main biscuit surface -->
+  <path d="M14 29 L18 26 L25 24 L30 22 L37 23
+           L41 26 L45 32 L47 38 L43 42 L39 44
+           L29 45 L23 42 L18 39 L14 35 L13 32 Z"
+        fill="url(#biscuitFace)"/>
+
+  <!-- Upper-left golden light -->
+  <path d="M14 29 L18 26 L25 24 L30 22 L37 23
+           L34 26 L26 28 L20 31 L16 35 Z"
+        fill="#E8B04A" opacity="0.62"/>
+
+  <!-- Crust variation and weathered patches -->
+  <path d="M17 31 L22 29 L26 31 L24 34 L19 35 Z"
+        fill="#E0C48E" opacity="0.32"/>
+  <path d="M31 25 L37 25 L40 29 L36 31 L32 29 Z"
+        fill="#6F5435" opacity="0.36"/>
+  <path d="M28 36 L35 33 L40 35 L37 39 L31 40 Z"
+        fill="#6F5435" opacity="0.3"/>
+  <path d="M19 38 L23 36 L27 39 L24 41 Z"
+        fill="#E0C48E" opacity="0.3"/>
+
+  <!-- Traditional hard-tack holes -->
+  <g fill="#6F5435" stroke="#8A6B43" stroke-width="0.45">
+    <ellipse cx="22" cy="30" rx="1.6" ry="1.9"/>
+    <ellipse cx="33" cy="27" rx="1.7" ry="1.6"/>
+    <ellipse cx="40" cy="32" rx="1.5" ry="1.8"/>
+    <ellipse cx="25" cy="38" rx="1.7" ry="1.5"/>
+    <ellipse cx="36" cy="38" rx="1.6" ry="1.8"/>
+  </g>
+
+  <!-- Hole highlights -->
+  <g fill="#E0C48E" opacity="0.7">
+    <circle cx="21.5" cy="29.5" r="0.6"/>
+    <circle cx="32.5" cy="26.5" r="0.6"/>
+    <circle cx="39.5" cy="31.5" r="0.6"/>
+    <circle cx="24.5" cy="37.5" r="0.6"/>
+    <circle cx="35.5" cy="37.5" r="0.6"/>
+  </g>
+
+  <!-- Cracks and aged surface marks -->
+  <g fill="none" stroke="#6F5435" stroke-width="0.75"
+     stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+    <path d="M18 27 L19 29 L18 31"/>
+    <path d="M28 23 L27 25 L29 27"/>
+    <path d="M43 35 L41 36 L42 38"/>
+    <path d="M29 43 L31 41 L30 39"/>
+    <path d="M16 36 L18 37 L19 39"/>
+  </g>
+
+  <!-- Small crumbs -->
+  <path d="M9 40 L11 42 L9 44 L7 42 Z"
+        fill="#C79A58" stroke="#6F5435" stroke-width="0.6"/>
+  <path d="M49 45 L51 46 L50 48 L48 47 Z"
+        fill="#E0C48E" stroke="#6F5435" stroke-width="0.6"/>
+</svg>
+
+    "name": "Cornmeal",
+<!-- goods_cornmeal.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="kernel" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#E8B04A"/>
+      <stop offset="0.5" stop-color="#C79A58"/>
+      <stop offset="1" stop-color="#8A6B43"/>
+    </linearGradient>
+    <linearGradient id="corn" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#E8B04A"/>
+      <stop offset="0.5" stop-color="#C79A58"/>
+      <stop offset="1" stop-color="#8A6B43"/>
+    </linearGradient>
+    <linearGradient id="husk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8A8A3E"/>
+      <stop offset="1" stop-color="#3F5A2A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ear of corn behind the grain pile -->
+  <path d="M36 8 C42 5 48 9 50 16 C53 25 51 35 46 42
+           C42 47 36 46 33 40 C29 32 29 18 36 8 Z"
+        fill="#3F5A2A" stroke="#2F3E55" stroke-width="1.5"/>
+  <path d="M39 10 C43 7 47 10 49 16 C51 24 49 34 44 39
+           C41 42 37 40 35 34 C32 25 34 15 39 10 Z"
+        fill="url(#corn)" stroke="#6F5435" stroke-width="1.2"/>
+
+  <!-- Individual kernels on the cob -->
+  <g fill="#E8B04A" stroke="#8A6B43" stroke-width="0.5">
+    <ellipse cx="39" cy="14" rx="2.1" ry="2.8" transform="rotate(-20 39 14)"/>
+    <ellipse cx="44" cy="13" rx="2.1" ry="2.7" transform="rotate(15 44 13)"/>
+    <ellipse cx="37" cy="19" rx="2.2" ry="2.7" transform="rotate(-15 37 19)"/>
+    <ellipse cx="42" cy="19" rx="2.2" ry="2.7"/>
+    <ellipse cx="47" cy="19" rx="2" ry="2.6" transform="rotate(15 47 19)"/>
+    <ellipse cx="36" cy="24" rx="2.1" ry="2.7"/>
+    <ellipse cx="41" cy="24" rx="2.2" ry="2.7"/>
+    <ellipse cx="46" cy="24" rx="2.1" ry="2.7"/>
+    <ellipse cx="36" cy="29" rx="2.1" ry="2.7"/>
+    <ellipse cx="41" cy="29" rx="2.2" ry="2.7"/>
+    <ellipse cx="45" cy="29" rx="2" ry="2.6"/>
+    <ellipse cx="37" cy="34" rx="2" ry="2.6"/>
+    <ellipse cx="41" cy="34" rx="2.1" ry="2.6"/>
+    <ellipse cx="44" cy="34" rx="1.9" ry="2.4"/>
+  </g>
+
+  <!-- Husk leaves -->
+  <path d="M35 39 C29 43 26 49 27 55 C34 51 38 46 39 42 Z"
+        fill="url(#husk)" stroke="#2F3E55" stroke-width="1.2"/>
+  <path d="M43 39 C45 47 49 51 54 52 C52 45 49 40 46 37 Z"
+        fill="url(#husk)" stroke="#2F3E55" stroke-width="1.2"/>
+  <path d="M37 40 C35 48 35 52 38 56 C42 49 43 44 42 40 Z"
+        fill="#8A8A3E" stroke="#2F3E55" stroke-width="1.1"/>
+
+  <!-- Ground shadow under grain pile -->
+  <ellipse cx="29" cy="53" rx="23" ry="6" fill="#2F3E55" opacity="0.55"/>
+
+  <!-- Large mound of ground cornmeal -->
+  <path d="M6 49 L10 44 L15 40 L20 35 L25 32 L29 30
+           L34 33 L39 36 L44 40 L49 44 L54 48
+           L57 52 L54 56 L48 57 L14 57 L8 55 Z"
+        fill="#8A6B43" stroke="#6F5435" stroke-width="1.5"/>
+
+  <!-- Main golden grain mound -->
+  <path d="M8 49 L13 44 L18 40 L23 36 L28 33
+           L32 32 L36 34 L41 37 L46 41 L51 45
+           L55 49 L54 53 L49 55 L15 55 L10 53 Z"
+        fill="url(#kernel)"/>
+
+  <!-- Sunlit surface -->
+  <path d="M10 48 L15 43 L20 39 L25 36 L29 34
+           L33 34 L38 37 L34 39 L27 41 L21 45
+           L15 49 Z"
+        fill="#E8B04A" opacity="0.7"/>
+
+  <!-- Grainy texture: individual coarse meal pieces -->
+  <g fill="#E0C48E" opacity="0.9">
+    <ellipse cx="17" cy="45" rx="1.5" ry="1" transform="rotate(-30 17 45)"/>
+    <ellipse cx="21" cy="41" rx="1.3" ry="0.9" transform="rotate(20 21 41)"/>
+    <ellipse cx="25" cy="38" rx="1.5" ry="1" transform="rotate(-15 25 38)"/>
+    <ellipse cx="29" cy="36" rx="1.3" ry="1"/>
+    <ellipse cx="34" cy="37" rx="1.5" ry="1" transform="rotate(25 34 37)"/>
+    <ellipse cx="39" cy="40" rx="1.4" ry="0.9" transform="rotate(-20 39 40)"/>
+    <ellipse cx="44" cy="43" rx="1.5" ry="1"/>
+    <ellipse cx="48" cy="47" rx="1.3" ry="0.9"/>
+    <ellipse cx="20" cy="49" rx="1.5" ry="1"/>
+    <ellipse cx="26" cy="45" rx="1.4" ry="0.9"/>
+    <ellipse cx="31" cy="43" rx="1.5" ry="1"/>
+    <ellipse cx="36" cy="44" rx="1.3" ry="0.9"/>
+    <ellipse cx="41" cy="47" rx="1.5" ry="1"/>
+    <ellipse cx="46" cy="50" rx="1.4" ry="0.9"/>
+    <ellipse cx="27" cy="51" rx="1.5" ry="1"/>
+    <ellipse cx="33" cy="49" rx="1.3" ry="0.9"/>
+    <ellipse cx="38" cy="51" rx="1.5" ry="1"/>
+  </g>
+
+  <!-- Darker grain shadows to add depth -->
+  <g fill="#6F5435" opacity="0.6">
+    <ellipse cx="19" cy="46" rx="1.2" ry="0.8"/>
+    <ellipse cx="24" cy="43" rx="1.1" ry="0.8"/>
+    <ellipse cx="29" cy="40" rx="1.2" ry="0.8"/>
+    <ellipse cx="35" cy="41" rx="1.1" ry="0.8"/>
+    <ellipse cx="40" cy="44" rx="1.2" ry="0.8"/>
+    <ellipse cx="45" cy="47" rx="1.1" ry="0.8"/>
+    <ellipse cx="30" cy="47" rx="1.2" ry="0.8"/>
+    <ellipse cx="36" cy="48" rx="1.1" ry="0.8"/>
+  </g>
+
+  <!-- Loose meal kernels -->
+  <g fill="#C79A58" stroke="#8A6B43" stroke-width="0.5">
+    <ellipse cx="8" cy="55" rx="1.5" ry="1"/>
+    <ellipse cx="12" cy="57" rx="1.3" ry="0.9"/>
+    <ellipse cx="52" cy="56" rx="1.5" ry="1"/>
+    <ellipse cx="56" cy="53" rx="1.3" ry="0.9"/>
+  </g>
+</svg>
+
+
+    "name": "Salt Pork",
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="meat" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#F3C6A8"/>
+      <stop offset="0.28" stop-color="#D99483"/>
+      <stop offset="0.65" stop-color="#BA6F6C"/>
+      <stop offset="1" stop-color="#824B50"/>
+    </linearGradient>
+    <linearGradient id="fat" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#FFF0D2"/>
+      <stop offset="0.45" stop-color="#EBD4B5"/>
+      <stop offset="1" stop-color="#C7A58C"/>
+    </linearGradient>
+    <linearGradient id="rind" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#9A625A"/>
+      <stop offset="0.5" stop-color="#71464B"/>
+      <stop offset="1" stop-color="#49343D"/>
+    </linearGradient>
+    <linearGradient id="highlight" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#FFE2AE"/>
+      <stop offset="1" stop-color="#E8B04A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cast shadow -->
+  <ellipse cx="32" cy="53" rx="23" ry="5" fill="#49343D" opacity="0.55"/>
+
+  <!-- Rear slab shadow -->
+  <path d="M17 17 L23 12 L38 11 L45 15 L50 23 L49 32
+           L44 38 L29 41 L19 36 L14 29 Z"
+        fill="url(#rind)" stroke="#49343D" stroke-width="1.5"/>
+
+  <!-- Rear pork slab -->
+  <path d="M18 17 L24 14 L38 13 L44 17 L47 23 L46 31
+           L41 36 L29 38 L21 34 L16 28 Z"
+        fill="url(#meat)" stroke="#71464B" stroke-width="1.1"/>
+
+  <!-- Rear fat patches -->
+  <path d="M19 19 L24 16 L30 17 L29 21 L23 24
+           L19 28 L17 25 Z"
+        fill="url(#fat)"/>
+  <path d="M33 15 L39 16 L43 20 L41 24 L35 22 Z"
+        fill="#F4DEC2"/>
+  <path d="M27 31 L32 29 L36 32 L34 35 L29 35 Z"
+        fill="#E8B8A0" opacity="0.75"/>
+
+  <!-- Front slab dark silhouette -->
+  <path d="M9 30 L15 25 L24 23 L32 20 L42 22
+           L48 27 L53 35 L52 43 L47 48 L37 51
+           L24 50 L15 46 L10 40 L8 35 Z"
+        fill="url(#rind)" stroke="#49343D" stroke-width="1.8"/>
+
+  <!-- Main pork face -->
+  <path d="M12 31 L17 27 L25 25 L32 23 L41 24
+           L46 29 L50 35 L49 42 L44 46 L36 49
+           L25 48 L17 44 L12 39 L10 35 Z"
+        fill="url(#meat)" stroke="#824B50" stroke-width="1.1"/>
+
+  <!-- Large marbled fat cap -->
+  <path d="M13 31 L17 28 L24 26 L29 27 L30 30
+           L25 33 L19 35 L14 38 Z"
+        fill="url(#fat)" stroke="#C7A58C" stroke-width="0.6"/>
+
+  <!-- Creamy fat streaks -->
+  <path d="M29 25 L35 24 L40 27 L43 31 L39 33
+           L34 31 L30 29 Z"
+        fill="#F4DEC2"/>
+  <path d="M19 38 L24 35 L29 36 L32 40 L28 44
+           L22 43 Z"
+        fill="#EBD4B5"/>
+  <path d="M36 37 L41 34 L46 36 L47 40 L43 43
+           L38 42 Z"
+        fill="#F3C6A8" opacity="0.8"/>
+  <path d="M29 43 L34 41 L38 44 L36 47 L31 47 Z"
+        fill="#EBD4B5" opacity="0.75"/>
+
+  <!-- Golden light across upper-left edge -->
+  <path d="M12 31 L17 27 L25 25 L32 23 L37 24
+           L32 27 L24 29 L18 33 L14 37 Z"
+        fill="url(#highlight)" opacity="0.42"/>
+
+  <!-- Meat grain and marbling -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#824B50" stroke-width="0.9" opacity="0.7">
+      <path d="M17 34 L22 32 L27 33"/>
+      <path d="M31 29 L36 30 L40 32"/>
+      <path d="M20 40 L25 39 L28 41"/>
+      <path d="M35 43 L40 40 L44 40"/>
+      <path d="M28 45 L33 44"/>
+      <path d="M22 29 L24 30"/>
+    </g>
+    <g stroke="#FFF0D2" stroke-width="1.1" opacity="0.8">
+      <path d="M16 30 L21 28 L25 28"/>
+      <path d="M32 25 L37 26 L39 28"/>
+      <path d="M22 37 L26 36 L29 38"/>
+      <path d="M38 37 L42 36"/>
+    </g>
+    <g stroke="#D99483" stroke-width="1.4" opacity="0.65">
+      <path d="M18 35 L23 34"/>
+      <path d="M33 32 L37 34"/>
+      <path d="M27 40 L31 42"/>
+      <path d="M40 43 L43 41"/>
+    </g>
+  </g>
+
+  <!-- Salt crystals, scattered across cured surface -->
+  <g fill="#FFF0D2" stroke="#C7A58C" stroke-width="0.4">
+    <path d="M17 29 L19 27 L21 29 L19 31 Z"/>
+    <path d="M27 25 L29 23 L31 25 L29 27 Z"/>
+    <path d="M39 26 L41 24 L43 26 L41 28 Z"/>
+    <path d="M44 32 L46 30 L48 32 L46 34 Z"/>
+    <path d="M23 45 L25 43 L27 45 L25 47 Z"/>
+    <path d="M35 46 L37 44 L39 46 L37 48 Z"/>
+    <path d="M13 38 L15 36 L17 38 L15 40 Z"/>
+  </g>
+
+  <!-- Dark cured rind along lower edge -->
+  <path d="M12 39 L17 44 L25 48 L36 49 L44 46
+           L49 42 L47 46 L43 49 L36 51 L24 50
+           L16 47 L11 42 Z"
+        fill="#71464B" opacity="0.72"/>
+
+  <!-- Upper-left cut edge highlight -->
+  <path d="M12 31 L17 27 L25 25 L31 23"
+        fill="none" stroke="#FFE2AE" stroke-width="1.3"
+        stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Tiny aged surface speckles -->
+  <g fill="#824B50" opacity="0.5">
+    <circle cx="21" cy="32" r="0.65"/>
+    <circle cx="34" cy="35" r="0.7"/>
+    <circle cx="27" cy="44" r="0.6"/>
+    <circle cx="43" cy="38" r="0.65"/>
+    <circle cx="19" cy="41" r="0.6"/>
+  </g>
+</svg>
+
+    "name": "Dried Beans",
+ 
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="lima" x1="0" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#f3f0d6"/>
+      <stop offset=".45" stop-color="#d9dcb0"/>
+      <stop offset="1" stop-color="#a7ad7c"/>
+    </linearGradient>
+    <linearGradient id="limaLit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffbe7"/>
+      <stop offset=".5" stop-color="#e5e5c1"/>
+      <stop offset="1" stop-color="#b8bb8e"/>
+    </linearGradient>
+    <linearGradient id="limaShade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dfe2bc"/>
+      <stop offset=".6" stop-color="#c0c49a"/>
+      <stop offset="1" stop-color="#92986b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ground shadow -->
+  <ellipse cx="32" cy="53" rx="24" ry="7" fill="#4c3c26" opacity=".19"/>
+
+  <!-- rear layer -->
+  <g stroke="#9da17b" stroke-width=".7">
+    <!-- rear left bean -->
+    <path d="M6 22
+      C4 16 9 10 16 9
+      C22 8 27 11 27 16
+      C27 20 23 23 18 24
+      C13 25 9 25 6 22Z"
+      fill="url(#lima)"/>
+    <path d="M10 15 Q15 11 20 12 Q23 13 23 16"
+      fill="none" stroke="#fffbe9" stroke-width="1.1" opacity=".75"/>
+
+    <!-- rear top -->
+    <path d="M25 13
+      C22 7 27 3 34 3
+      C40 3 45 7 44 12
+      C43 17 37 19 32 18
+      C28 17 26 16 25 13Z"
+      fill="url(#limaLit)"/>
+    <path d="M29 8 Q35 5 39 8 Q41 10 40 12"
+      fill="none" stroke="#fffdf0" stroke-width="1.2" opacity=".8"/>
+
+    <!-- rear right -->
+    <path d="M43 20
+      C39 14 44 9 51 9
+      C57 9 61 13 60 18
+      C59 23 54 25 49 24
+      C46 23 44 22 43 20Z"
+      fill="url(#limaShade)"/>
+    <path d="M47 14 Q52 11 56 13"
+      fill="none" stroke="#f6f2d9" stroke-width="1.1" opacity=".7"/>
+
+    <!-- middle left -->
+    <path d="M3 37
+      C0 31 5 25 12 24
+      C19 23 24 27 23 32
+      C22 37 17 40 11 40
+      C7 40 4 39 3 37Z"
+      fill="url(#limaLit)"/>
+    <path d="M7 30 Q12 26 17 28 Q19 29 19 31"
+      fill="none" stroke="#fffdf0" stroke-width="1.2" opacity=".7"/>
+
+    <!-- middle right -->
+    <path d="M43 35
+      C39 29 44 24 51 23
+      C57 23 61 27 60 32
+      C59 37 54 39 49 39
+      C46 38 44 37 43 35Z"
+      fill="url(#lima)"/>
+    <path d="M47 28 Q52 25 56 27"
+      fill="none" stroke="#f7f4de" stroke-width="1.1" opacity=".75"/>
+  </g>
+
+  <!-- foreground beans -->
+  <g stroke="#969b73" stroke-width=".8">
+    <!-- broad central bean -->
+    <path d="M13 37
+      C8 31 12 24 20 22
+      C27 20 35 23 37 28
+      C39 33 34 38 27 40
+      C21 42 16 41 13 37Z"
+      fill="url(#limaLit)"/>
+    <path d="M16 31
+      C20 26 26 25 31 27
+      C33 28 34 30 33 32"
+      fill="none" stroke="#fffdf1" stroke-width="1.4" opacity=".8"/>
+    <path d="M15 37 Q21 40 27 38"
+      fill="none" stroke="#b5b68c" stroke-width=".8"/>
+
+    <!-- central upper bean -->
+    <path d="M26 29
+      C22 23 27 18 35 17
+      C42 16 47 20 46 25
+      C45 30 39 33 33 32
+      C29 31 27 30 26 29Z"
+      fill="url(#lima)"/>
+    <path d="M30 23 Q35 19 40 21 Q42 22 42 24"
+      fill="none" stroke="#fffdf0" stroke-width="1.2" opacity=".75"/>
+
+    <!-- front lower left -->
+    <path d="M7 48
+      C3 42 8 36 15 35
+      C22 34 27 38 26 43
+      C25 48 19 51 14 51
+      C10 51 8 50 7 48Z"
+      fill="url(#limaShade)"/>
+    <path d="M11 42 Q15 38 20 40 Q22 41 22 43"
+      fill="none" stroke="#f7f4df" stroke-width="1.1" opacity=".75"/>
+
+    <!-- front middle bean -->
+    <path d="M22 48
+      C17 42 22 36 30 35
+      C37 34 42 38 41 43
+      C40 48 34 51 28 51
+      C25 50 23 49 22 48Z"
+      fill="url(#limaLit)"/>
+    <path d="M26 42 Q31 38 36 40 Q38 41 38 43"
+      fill="none" stroke="#fffdf0" stroke-width="1.3" opacity=".75"/>
+
+    <!-- front right bean -->
+    <path d="M39 48
+      C35 42 40 36 47 35
+      C54 34 59 38 58 43
+      C57 48 52 51 46 51
+      C42 50 40 49 39 48Z"
+      fill="url(#lima)"/>
+    <path d="M43 42 Q48 38 53 40 Q55 41 55 43"
+      fill="none" stroke="#fffdf0" stroke-width="1.1" opacity=".75"/>
+  </g>
+
+  <!-- delicate natural mottling -->
+  <g fill="#b3b78b" opacity=".35">
+    <ellipse cx="20" cy="17" rx="1.5" ry="1"/>
+    <ellipse cx="36" cy="12" rx="1.4" ry=".9"/>
+    <ellipse cx="52" cy="18" rx="1.5" ry="1"/>
+    <ellipse cx="12" cy="32" rx="1.4" ry=".9"/>
+    <ellipse cx="51" cy="31" rx="1.5" ry=".9"/>
+    <ellipse cx="18" cy="45" rx="1.3" ry=".9"/>
+    <ellipse cx="32" cy="45" rx="1.5" ry=".9"/>
+    <ellipse cx="49" cy="45" rx="1.4" ry=".9"/>
+  </g>
+</svg>
+
+
+    "name": "Roasted Coffee",
+ 
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sack" x1="0" y1="0" x2="1" y2=".85">
+      <stop offset="0" stop-color="#c49a65"/>
+      <stop offset=".35" stop-color="#aa7b49"/>
+      <stop offset=".75" stop-color="#8a5e37"/>
+      <stop offset="1" stop-color="#65432b"/>
+    </linearGradient>
+    <linearGradient id="sackLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e1bd87"/>
+      <stop offset="1" stop-color="#a77a4c"/>
+    </linearGradient>
+    <linearGradient id="coffee" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#87512d"/>
+      <stop offset=".4" stop-color="#59331e"/>
+      <stop offset="1" stop-color="#301b11"/>
+    </linearGradient>
+    <linearGradient id="beanLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b77b49"/>
+      <stop offset=".5" stop-color="#774528"/>
+      <stop offset="1" stop-color="#3b2115"/>
+    </linearGradient>
+  </defs>
+
+  <!-- sack silhouette -->
+  <path d="M22 12
+    Q19 8 20 5
+    L44 5
+    Q45 9 42 12
+    Q50 18 54 27
+    Q60 40 56 51
+    Q53 59 44 60
+    L20 60
+    Q11 58 8 50
+    Q5 40 10 28
+    Q14 18 22 12Z"
+    fill="url(#sack)" stroke="#63442b" stroke-width="1.4"/>
+
+  <!-- folded neck and gathered sack -->
+  <path d="M21 7
+    Q24 11 32 11
+    Q40 11 43 7
+    L42 13
+    Q38 17 32 17
+    Q25 17 22 13Z"
+    fill="url(#sackLight)" stroke="#765332" stroke-width="1"/>
+  <path d="M24 11 Q27 14 32 14 Q37 14 40 11"
+    fill="none" stroke="#765332" stroke-width="1.2"/>
+  <path d="M28 5 L28 12 M36 5 L36 12"
+    stroke="#96704b" stroke-width="1" opacity=".65"/>
+
+  <!-- tie cord -->
+  <path d="M22 12 Q32 17 42 12
+    M25 14 Q32 18 39 14"
+    fill="none" stroke="#5d3e25" stroke-width="1.5"/>
+  <path d="M31 14 L28 19 L32 18 L34 22 L35 16"
+    fill="#7c5632" stroke="#5d3e25" stroke-width=".8"/>
+
+  <!-- sack highlights -->
+  <path d="M18 20 Q12 30 11 39 Q10 47 15 51"
+    fill="none" stroke="#d5ad78" stroke-width="2" opacity=".55"/>
+  <path d="M22 18 Q18 25 18 29"
+    fill="none" stroke="#e1bd87" stroke-width="1.2" opacity=".45"/>
+  <path d="M49 22 Q54 34 52 44"
+    fill="none" stroke="#573922" stroke-width="2" opacity=".5"/>
+  <path d="M15 53 Q24 59 42 57"
+    fill="none" stroke="#d2a876" stroke-width="1.3" opacity=".45"/>
+
+  <!-- burlap weave -->
+  <g fill="none" stroke-linecap="round" opacity=".22">
+    <path d="M17 24 L20 54 M22 21 L25 56 M27 19 L30 57
+             M33 19 L35 57 M39 19 L40 56 M45 21 L45 54"
+      stroke="#efd0a0" stroke-width=".65"/>
+    <path d="M12 30 L50 30 M10 36 L53 36 M9 42 L54 42
+             M11 48 L52 48 M15 54 L48 54"
+      stroke="#51351e" stroke-width=".7"/>
+  </g>
+
+  <!-- large roasted coffee bean on sack -->
+  <g transform="rotate(-24 32 38)">
+    <path d="M22 37
+      C18 31 22 25 29 24
+      C36 22 43 27 43 34
+      C43 41 38 47 31 47
+      C26 46 23 42 22 37Z"
+      fill="url(#beanLight)" stroke="#3a2114" stroke-width="1.4"/>
+    <!-- bean crease -->
+    <path d="M25 29
+      C29 33 30 37 31 41
+      C32 44 35 45 37 43
+      C39 41 40 37 39 34
+      C38 30 34 27 31 27"
+      fill="none" stroke="#2e190f" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M24 30 Q27 27 30 27"
+      fill="none" stroke="#c28a55" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M23 35 Q24 40 27 42"
+      fill="none" stroke="#b77b49" stroke-width="1" opacity=".7"/>
+  </g>
+
+  <!-- small stitched details -->
+  <g fill="none" stroke="#65452a" stroke-width=".8" opacity=".8">
+    <path d="M15 25 L17 24 L18 26 L20 25 L21 27"/>
+    <path d="M45 51 L47 50 L48 52 L50 51"/>
+    <path d="M13 47 L15 46 L16 48"/>
+  </g>
+</svg>
+
+
+   "name": "Canned Peaches",
+
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#77776c"/>
+      <stop offset=".13" stop-color="#c5c2b2"/>
+      <stop offset=".3" stop-color="#eee7d7"/>
+      <stop offset=".52" stop-color="#c9c4b5"/>
+      <stop offset=".8" stop-color="#a19c8c"/>
+      <stop offset="1" stop-color="#68685e"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d7bd8b"/>
+      <stop offset=".2" stop-color="#f3e4c2"/>
+      <stop offset=".5" stop-color="#f8ebcf"/>
+      <stop offset=".8" stop-color="#e7d2a8"/>
+      <stop offset="1" stop-color="#c4a475"/>
+    </linearGradient>
+    <linearGradient id="fruit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe3a0"/>
+      <stop offset=".3" stop-color="#f9bf69"/>
+      <stop offset=".65" stop-color="#e98543"/>
+      <stop offset="1" stop-color="#b94b2d"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a0aa6a"/>
+      <stop offset="1" stop-color="#50613a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- cylindrical tin -->
+  <rect x="10" y="7" width="44" height="50" rx="3"
+    fill="url(#metal)" stroke="#716e60" stroke-width="1.2"/>
+
+  <!-- top lid and rolled rim -->
+  <ellipse cx="32" cy="9" rx="22" ry="5"
+    fill="#d1cbbb" stroke="#777467" stroke-width="1.2"/>
+  <ellipse cx="32" cy="9" rx="18" ry="3"
+    fill="#e6dfcf" stroke="#aaa493" stroke-width=".8"/>
+  <path d="M12 9 Q32 4 52 9"
+    fill="none" stroke="#f4eddd" stroke-width="1.1"/>
+
+  <!-- bottom rim -->
+  <path d="M10 53 Q32 57 54 53 L54 56
+           Q32 60 10 56Z"
+    fill="#858273" stroke="#6c695c" stroke-width=".8"/>
+  <path d="M13 55 Q32 58 51 55"
+    fill="none" stroke="#d5cebc" stroke-width="1"/>
+
+  <!-- straight-sided label -->
+  <rect x="11" y="16" width="42" height="35"
+    fill="url(#paper)" stroke="#a68b60" stroke-width=".8"/>
+
+  <!-- vintage label border -->
+  <rect x="14" y="18" width="36" height="31"
+    fill="none" stroke="#987345" stroke-width=".8"/>
+  <rect x="16" y="20" width="32" height="27"
+    fill="none" stroke="#c19b64" stroke-width=".55"/>
+
+  <!-- peach -->
+  <path d="M32 27
+    C28 22 21 24 19 30
+    C16 37 21 43 27 44
+    C30 44 31 42 32 41
+    C34 43 37 45 41 43
+    C47 40 48 33 44 28
+    C40 24 35 24 32 27Z"
+    fill="url(#fruit)" stroke="#a64c2d" stroke-width="1"/>
+
+  <!-- peach cleft -->
+  <path d="M32 27 Q29 32 31 37 Q32 40 32 41 Q34 37 34 32"
+    fill="none" stroke="#bd5934" stroke-width="1.1"/>
+
+  <!-- fruit highlights -->
+  <path d="M22 30 Q23 26 27 27 Q29 28 28 30"
+    fill="none" stroke="#fff0c1" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M39 28 Q42 28 44 31"
+    fill="none" stroke="#f8c77d" stroke-width="1" stroke-linecap="round"/>
+
+  <!-- leaf -->
+  <path d="M31 27
+    C28 22 24 21 21 22
+    C23 26 27 29 31 27Z"
+    fill="url(#leaf)" stroke="#52613b" stroke-width=".8"/>
+  <path d="M23 23 Q27 25 30 27"
+    fill="none" stroke="#c0c58b" stroke-width=".7"/>
+
+  <!-- label embellishments -->
+  <g fill="#987346">
+    <circle cx="18" cy="22" r=".7"/>
+    <circle cx="46" cy="22" r=".7"/>
+    <circle cx="18" cy="45" r=".7"/>
+    <circle cx="46" cy="45" r=".7"/>
+  </g>
+
+  <!-- vertical metal reflections -->
+  <path d="M12 13 L12 50"
+    stroke="#f2e8d6" stroke-width="1.2" opacity=".55"/>
+  <path d="M51 13 L51 50"
+    stroke="#6c685a" stroke-width="1" opacity=".4"/>
+</svg>
+
+    "name": "Trail Mules",
+
+    "name": "Draft Oxen",
+
+    "name": "Range Cattle",
+
+    "name": "Breeding Horses",
+
+    "name": "Iron Ore",
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="ore" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9b8b7c"/>
+      <stop offset="0.25" stop-color="#6c625a"/>
+      <stop offset="0.65" stop-color="#484441"/>
+      <stop offset="1" stop-color="#302c2a"/>
+    </linearGradient>
+    <linearGradient id="rust" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a65b39"/>
+      <stop offset="0.5" stop-color="#783b2b"/>
+      <stop offset="1" stop-color="#492a23"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#f1c66c"/>
+      <stop offset="1" stop-color="#bb843b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="32" cy="52" rx="22" ry="6" fill="#211e1b" opacity="0.38"/>
+
+  <!-- Main ore mass -->
+  <path d="M11 39 L14 25 L23 13 L35 9 L45 15 L53 25
+           L51 38 L45 48 L31 53 L19 49 Z"
+        fill="url(#ore)" stroke="#282624" stroke-width="2"
+        stroke-linejoin="round"/>
+
+  <!-- Upper left illuminated facets -->
+  <path d="M14 25 L23 13 L35 9 L30 21 L22 29 Z"
+        fill="#a89a8b"/>
+  <path d="M23 13 L35 9 L45 15 L39 24 L30 21 Z"
+        fill="#84796e"/>
+  <path d="M14 25 L22 29 L19 39 L11 39 Z"
+        fill="#766d63"/>
+
+  <!-- Central iron faces -->
+  <path d="M22 29 L30 21 L39 24 L43 34 L34 41 L19 39 Z"
+        fill="#5a5550"/>
+  <path d="M30 21 L39 24 L45 15 L53 25 L43 34 L39 24 Z"
+        fill="#6a625b"/>
+  <path d="M19 39 L34 41 L31 53 L19 49 L11 39 Z"
+        fill="#45413d"/>
+  <path d="M34 41 L43 34 L51 38 L45 48 L31 53 Z"
+        fill="#393633"/>
+
+  <!-- Rust colored mineral veins -->
+  <path d="M22 29 L27 26 L30 31 L25 35 L19 39 L18 34 Z"
+        fill="url(#rust)"/>
+  <path d="M39 24 L43 27 L41 33 L34 36 L30 31 Z"
+        fill="#925039"/>
+  <path d="M34 41 L38 38 L43 40 L40 46 L31 49 Z"
+        fill="#8a4930"/>
+  <path d="M44 16 L47 21 L43 25 L39 24 Z"
+        fill="#a65d3b"/>
+
+  <!-- Bright golden upper-left glints -->
+  <path d="M15 25 L23 14 L30 12 L26 19 L22 25 Z"
+        fill="url(#gold)" opacity="0.85"/>
+  <path d="M23 14 L31 11 L34 12 L29 17 Z"
+        fill="#e8b04a"/>
+  <path d="M15 26 L20 28 L18 32 L13 30 Z"
+        fill="#c69a57" opacity="0.75"/>
+
+  <!-- Angular cracks and facet separation -->
+  <path d="M22 29 L30 21 M30 21 L39 24 M22 29 L19 39
+           M39 24 L43 34 M34 41 L31 53"
+        fill="none" stroke="#292725" stroke-width="1.4"
+        stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Small reflective mineral flecks -->
+  <path d="M28 24 L31 22 L33 24 L30 26 Z"
+        fill="#c2b3a0" opacity="0.7"/>
+  <path d="M39 37 L42 35 L44 37 L41 39 Z"
+        fill="#c18a53" opacity="0.75"/>
+  <path d="M22 43 L25 42 L27 44 L24 46 Z"
+        fill="#897b6d" opacity="0.7"/>
+</svg>
+
+
+    "name": "Lead Galena",
+
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="silverFace" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#f8f7ef"/>
+      <stop offset="0.22" stop-color="#d8dce0"/>
+      <stop offset="0.55" stop-color="#969ea5"/>
+      <stop offset="1" stop-color="#535b62"/>
+    </linearGradient>
+    <linearGradient id="silverSide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bdc4c9"/>
+      <stop offset="0.5" stop-color="#727b82"/>
+      <stop offset="1" stop-color="#3d444a"/>
+    </linearGradient>
+    <linearGradient id="glint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffbdc"/>
+      <stop offset="1" stop-color="#e8b85d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="32" cy="53" rx="22" ry="5.5" fill="#171a1c" opacity="0.35"/>
+
+  <!-- Nugget silhouette -->
+  <path d="M9 37 L12 26 L21 15 L33 10 L44 13 L53 22
+           L56 34 L51 45 L43 50 L29 53 L16 48 Z"
+        fill="#42484d" stroke="#282d31" stroke-width="2"
+        stroke-linejoin="round"/>
+
+  <!-- Rear and side facets -->
+  <path d="M12 26 L21 15 L33 10 L31 22 L24 29 L14 34 Z"
+        fill="#a5adb2"/>
+  <path d="M33 10 L44 13 L53 22 L44 27 L31 22 Z"
+        fill="#7c858b"/>
+  <path d="M44 27 L53 22 L56 34 L51 45 L43 50 L39 39 Z"
+        fill="url(#silverSide)"/>
+  <path d="M14 34 L24 29 L29 39 L25 48 L16 48 L9 37 Z"
+        fill="#6c7479"/>
+
+  <!-- Large flattened galena face -->
+  <path d="M24 25 L34 20 L44 27 L45 37 L39 44
+           L26 45 L19 37 Z"
+        fill="url(#silverFace)" stroke="#4d555a" stroke-width="1.4"
+        stroke-linejoin="round"/>
+
+  <!-- Reflective planar divisions -->
+  <path d="M24 25 L34 20 L36 29 L30 34 L19 37 Z"
+        fill="#d9dcde"/>
+  <path d="M34 20 L44 27 L36 29 Z"
+        fill="#f0eee6"/>
+  <path d="M36 29 L44 27 L45 37 L39 44 L35 37 Z"
+        fill="#a6adb1"/>
+  <path d="M19 37 L30 34 L35 37 L26 45 Z"
+        fill="#81898e"/>
+  <path d="M30 34 L36 29 L35 37 Z"
+        fill="#e5e7e5"/>
+
+  <!-- Golden upper-left reflected light -->
+  <path d="M12 26 L21 15 L29 12 L26 20 L21 25 L15 30 Z"
+        fill="url(#glint)" opacity="0.85"/>
+  <path d="M21 15 L29 12 L33 10 L31 16 L26 20 Z"
+        fill="#f0c96f" opacity="0.75"/>
+  <path d="M24 25 L34 20 L36 24 L29 28 Z"
+        fill="#f7e9bd" opacity="0.7"/>
+
+  <!-- Silver glints on the flattened face -->
+  <path d="M27 26 L33 23 L34 26 L29 29 Z"
+        fill="#ffffff" opacity="0.9"/>
+  <path d="M36 31 L41 29 L42 32 L37 34 Z"
+        fill="#f5f4ed" opacity="0.8"/>
+  <path d="M22 38 L27 36 L29 38 L25 40 Z"
+        fill="#d9dfe1" opacity="0.65"/>
+
+  <!-- Facet edges -->
+  <path d="M24 25 L19 37 M34 20 L36 29 M36 29 L45 37
+           M26 45 L39 44"
+        fill="none" stroke="#485056" stroke-width="1.2"
+        stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Sparkles: crisp metallic star glints -->
+  <g fill="#fffce8" stroke="#e8b04a" stroke-width="0.45">
+    <path d="M48 9 L49.4 13.1 L53.5 14.5 L49.4 15.9
+             L48 20 L46.6 15.9 L42.5 14.5 L46.6 13.1 Z"/>
+    <path d="M13 13 L14 15.8 L16.8 16.8 L14 17.8
+             L13 20.6 L12 17.8 L9.2 16.8 L12 15.8 Z"/>
+    <path d="M53 39 L54 41.8 L56.8 42.8 L54 43.8
+             L53 46.6 L52 43.8 L49.2 42.8 L52 41.8 Z"/>
+  </g>
+
+  <!-- Tiny secondary sparkle flecks -->
+  <g fill="#f6df9b">
+    <circle cx="40" cy="8" r="1"/>
+    <circle cx="57" cy="18" r="0.8"/>
+    <circle cx="8" cy="30" r="0.8"/>
+    <circle cx="47" cy="53" r="0.8"/>
+  </g>
+</svg>
+
+
+    "name": "Copper Ingots",
+
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="copper" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#f6c27a"/>
+      <stop offset="0.22" stop-color="#e99548"/>
+      <stop offset="0.55" stop-color="#b96232"/>
+      <stop offset="1" stop-color="#713b27"/>
+    </linearGradient>
+    <linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe0a0"/>
+      <stop offset="0.5" stop-color="#f5b968"/>
+      <stop offset="1" stop-color="#c46a3b"/>
+    </linearGradient>
+    <linearGradient id="darkSide" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b96939"/>
+      <stop offset="1" stop-color="#713b29"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow -->
+  <ellipse cx="32" cy="53" rx="23" ry="5" fill="#241b16" opacity="0.35"/>
+
+  <!-- Rear ingot -->
+  <path d="M14 24 L21 18 L40 18 L47 23 L44 35 L39 39
+           L18 39 L13 34 Z"
+        fill="#884725" stroke="#63351f" stroke-width="1.5"
+        stroke-linejoin="round"/>
+  <path d="M14 24 L21 18 L40 18 L47 23 L42 27 L18 27 Z"
+        fill="url(#topGlow)"/>
+  <path d="M18 27 L42 27 L44 35 L39 39 L18 39 L13 34 Z"
+        fill="url(#copper)"/>
+  <path d="M42 27 L47 23 L44 35 L39 39 L39 31 Z"
+        fill="#7f4229"/>
+
+  <!-- Front ingot -->
+  <path d="M8 36 L15 29 L35 29 L43 34 L40 47 L35 51
+           L12 51 L7 46 Z"
+        fill="#8e4928" stroke="#5d321f" stroke-width="1.6"
+        stroke-linejoin="round"/>
+  <path d="M8 36 L15 29 L35 29 L43 34 L38 38 L13 38 Z"
+        fill="url(#topGlow)"/>
+  <path d="M13 38 L38 38 L40 47 L35 51 L12 51 L7 46 Z"
+        fill="url(#copper)"/>
+  <path d="M38 38 L43 34 L40 47 L35 51 L35 43 Z"
+        fill="url(#darkSide)"/>
+
+  <!-- Bright upper-left highlights -->
+  <path d="M10 36 L15 30 L24 30 L19 35 L13 38 Z"
+        fill="#ffe2a4" opacity="0.9"/>
+  <path d="M15 29 L35 29 L39 32 L20 32 Z"
+        fill="#f8d08a" opacity="0.8"/>
+  <path d="M16 39 L28 39 L26 41 L15 41 Z"
+        fill="#f8c77c" opacity="0.75"/>
+
+  <!-- Cast metal surface marks -->
+  <path d="M21 34 L31 34 L33 35 L22 35 Z"
+        fill="#c87943" opacity="0.65"/>
+  <path d="M19 44 L29 44 L27 46 L18 46 Z"
+        fill="#a85a33" opacity="0.55"/>
+  <path d="M34 40 L36 40 L35 44 L33 44 Z"
+        fill="#f0a45b" opacity="0.6"/>
+
+  <!-- Metallic sparkle glints -->
+  <g fill="#fff2cf" stroke="#e8b04a" stroke-width="0.4">
+    <path d="M47 12 L48.2 15.4 L51.6 16.6 L48.2 17.8
+             L47 21.2 L45.8 17.8 L42.4 16.6 L45.8 15.4 Z"/>
+    <path d="M11 17 L12 19.7 L14.7 20.7 L12 21.7
+             L11 24.4 L10 21.7 L7.3 20.7 L10 19.7 Z"/>
+  </g>
+  <g fill="#f4d58f">
+    <circle cx="52" cy="27" r="0.8"/>
+    <circle cx="49" cy="45" r="0.9"/>
+    <circle cx="5" cy="30" r="0.7"/>
+  </g>
+</svg>
+
+
+    "name": "Silver Bullion",
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="silver" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#f2f1ed"/>
+      <stop offset="0.35" stop-color="#d7d8d6"/>
+      <stop offset="1" stop-color="#a5a9ad"/>
+    </linearGradient>
+    <linearGradient id="highlight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rear bar, clipped corners -->
+  <polygon points="16,17 40,17 46,23 46,35 22,35 16,29"
+           fill="#e8e8e5" stroke="#777d83" stroke-width="1"/>
+  <polygon points="16,17 22,23 22,35 16,29"
+           fill="#a6abb0" stroke="#777d83" stroke-width="1"/>
+  <polygon points="22,23 46,23 46,35 22,35"
+           fill="url(#silver)" stroke="#777d83" stroke-width="1"/>
+
+  <!-- Front bar, clipped corners -->
+  <polygon points="12,32 36,32 42,38 42,49 18,49 12,43"
+           fill="#f0f0ec" stroke="#737980" stroke-width="1"/>
+  <polygon points="12,32 18,38 18,49 12,43"
+           fill="#a6abb0" stroke="#737980" stroke-width="1"/>
+  <polygon points="18,38 42,38 42,49 18,49"
+           fill="url(#silver)" stroke="#737980" stroke-width="1"/>
+
+  <!-- Upper-left highlights -->
+  <polygon points="16,17 40,17 43,19 19,19"
+           fill="url(#highlight)"/>
+  <polygon points="12,32 36,32 39,34 15,34"
+           fill="url(#highlight)"/>
+</svg>
+
+    "name": "Placer Gold",
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="goldDust" cx="30%" cy="25%" r="80%">
+      <stop offset="0" stop-color="#fbe58a"/>
+      <stop offset="0.55" stop-color="#e6b83f"/>
+      <stop offset="1" stop-color="#b47a1d"/>
+    </radialGradient>
+    <linearGradient id="goldenLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff6bd"/>
+      <stop offset="1" stop-color="#e8b448" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Low mound of fine placer gold -->
+  <path d="M9 46
+           L13 41 L17 39 L20 35 L24 33
+           L27 29 L31 27 L35 29
+           L39 32 L42 35 L47 37
+           L51 41 L55 45
+           L53 49 L48 51 L42 52
+           L34 53 L25 52 L17 51 L11 49 Z"
+        fill="url(#goldDust)"/>
+
+  <!-- Irregular grain clusters -->
+  <path d="M16 43 L20 39 L24 40 L25 44 L21 46 Z"
+        fill="#f1cc5a"/>
+  <path d="M24 36 L28 32 L32 34 L31 38 L27 40 Z"
+        fill="#f5d46a"/>
+  <path d="M33 34 L37 31 L40 35 L38 38 L34 38 Z"
+        fill="#dba52e"/>
+  <path d="M40 39 L44 37 L47 41 L45 44 L41 43 Z"
+        fill="#f4d36a"/>
+  <path d="M28 43 L33 40 L37 43 L35 47 L30 47 Z"
+        fill="#e6b53b"/>
+  <path d="M18 47 L22 45 L25 48 L22 50 Z"
+        fill="#c78d25"/>
+  <path d="M38 47 L42 45 L45 48 L43 50 Z"
+        fill="#c78d25"/>
+
+  <!-- Dust grains -->
+  <g fill="#f7df83">
+    <circle cx="14" cy="42" r="1.4"/>
+    <circle cx="19" cy="36" r="1.2"/>
+    <circle cx="25" cy="31" r="1.3"/>
+    <circle cx="31" cy="28" r="1.5"/>
+    <circle cx="36" cy="31" r="1.2"/>
+    <circle cx="43" cy="34" r="1.3"/>
+    <circle cx="49" cy="39" r="1.4"/>
+    <circle cx="46" cy="47" r="1.1"/>
+    <circle cx="29" cy="50" r="1.1"/>
+    <circle cx="16" cy="48" r="1.1"/>
+  </g>
+
+  <!-- Sparkles -->
+  <g fill="#fff4bc" stroke="#e8b04a" stroke-width="0.45">
+    <path d="M13 26 L15 31 L20 33 L15 35 L13 40 L11 35 L6 33 L11 31 Z"/>
+    <path d="M43 18 L45 23 L50 25 L45 27 L43 32 L41 27 L36 25 L41 23 Z"/>
+    <path d="M53 30 L54.5 34 L58.5 35.5 L54.5 37 L53 41 L51.5 37 L47.5 35.5 L51.5 34 Z"/>
+    <path d="M27 17 L28.5 21 L32.5 22.5 L28.5 24 L27 28 L25.5 24 L21.5 22.5 L25.5 21 Z"/>
+  </g>
+
+  <!-- Tiny glints -->
+  <g fill="#fff9dc">
+    <circle cx="8" cy="20" r="1"/>
+    <circle cx="35" cy="15" r="1"/>
+    <circle cx="57" cy="22" r="1"/>
+    <circle cx="49" cy="14" r="0.8"/>
+    <circle cx="20" cy="25" r="0.8"/>
+  </g>
+</svg>
+    "name": "Pine Timber",
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a87542"/>
+      <stop offset="0.45" stop-color="#80532f"/>
+      <stop offset="1" stop-color="#593820"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0bd83"/>
+      <stop offset="0.55" stop-color="#c4975d"/>
+      <stop offset="1" stop-color="#92643b"/>
+    </linearGradient>
+    <linearGradient id="goldLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4d69b"/>
+      <stop offset="1" stop-color="#f4d69b" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Short timber body -->
+  <path d="M13 17
+           L43 17
+           Q49 18 52 23
+           L52 41
+           Q49 46 43 47
+           L13 47
+           Z"
+        fill="url(#bark)" stroke="#4d3321" stroke-width="1.2"/>
+
+  <!-- Bark texture -->
+  <path d="M17 19 L20 23 L18 29 L21 34 L18 39 L20 45"
+        fill="none" stroke="#694329" stroke-width="1.5"/>
+  <path d="M27 18 L25 24 L28 30 L26 36 L29 43"
+        fill="none" stroke="#b17b49" stroke-width="1.2"/>
+  <path d="M36 18 L34 24 L37 29 L35 35 L38 42"
+        fill="none" stroke="#694329" stroke-width="1.4"/>
+  <path d="M44 20 L42 26 L45 31 L43 37 L46 43"
+        fill="none" stroke="#a87542" stroke-width="1.2"/>
+
+  <!-- Cut end -->
+  <ellipse cx="14" cy="32" rx="10" ry="15"
+           fill="url(#wood)" stroke="#593820" stroke-width="1.5"/>
+
+  <!-- Concentric growth rings -->
+  <ellipse cx="14" cy="32" rx="7.4" ry="11.6"
+           fill="none" stroke="#93653b" stroke-width="1.2"/>
+  <ellipse cx="14" cy="32" rx="5.2" ry="8.3"
+           fill="none" stroke="#a27646" stroke-width="1.1"/>
+  <ellipse cx="14" cy="32" rx="3.1" ry="5"
+           fill="none" stroke="#80552f" stroke-width="1.1"/>
+  <ellipse cx="14" cy="32" rx="1.2" ry="2"
+           fill="#80552f"/>
+
+  <!-- Golden upper-left highlight -->
+  <path d="M8 22 Q11 17 15 17 Q19 18 21 22"
+        fill="none" stroke="#f1d39a" stroke-width="1.5"
+        stroke-linecap="round"/>
+  <path d="M14 18 L43 18 L47 20 L18 20 Z"
+        fill="url(#goldLight)" opacity="0.65"/>
+</svg>
+    "name": "Cedar Shingles",
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="cedar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bd7650"/>
+      <stop offset="0.55" stop-color="#985337"/>
+      <stop offset="1" stop-color="#713b28"/>
+    </linearGradient>
+    <linearGradient id="cedarLight" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#d99a6d"/>
+      <stop offset="1" stop-color="#a65d3c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Thin bottom shingles -->
+  <g stroke="#633622" stroke-width="0.9" stroke-linejoin="round">
+    <path d="M12 39 L30 32 L48 39 L30 46 Z" fill="#8a4a30"/>
+    <path d="M12 39 L30 46 L30 49 L12 42 Z" fill="#78412d"/>
+    <path d="M30 46 L48 39 L48 42 L30 49 Z" fill="#693a28"/>
+
+    <path d="M16 31 L34 24 L52 31 L34 38 Z" fill="url(#cedarLight)"/>
+    <path d="M16 31 L34 38 L34 41 L16 34 Z" fill="#945334"/>
+    <path d="M34 38 L52 31 L52 34 L34 41 Z" fill="#743e29"/>
+
+    <path d="M10 23 L28 16 L46 23 L28 30 Z" fill="#bd7951"/>
+    <path d="M10 23 L28 30 L28 33 L10 26 Z" fill="#965738"/>
+    <path d="M28 30 L46 23 L46 26 L28 33 Z" fill="#75422d"/>
+  </g>
+
+  <!-- Subtle wood grain -->
+  <g fill="none" stroke="#d69a6c" stroke-width="0.6" opacity="0.7">
+    <path d="M14 24 L26 28"/>
+    <path d="M18 32 L30 36"/>
+    <path d="M14 40 L26 44"/>
+  </g>
+
+  <!-- Thin loose shingle at upper right -->
+  <g stroke="#633622" stroke-width="0.9" stroke-linejoin="round">
+    <path d="M44 15 L53 12 L59 19 L50 23 Z" fill="#c37c51"/>
+    <path d="M44 15 L50 23 L49 26 L43 18 Z" fill="#945334"/>
+    <path d="M50 23 L59 19 L58 22 L49 26 Z" fill="#743e29"/>
+  </g>
+
+  <!-- Thin loose foreground shingle -->
+  <g stroke="#633622" stroke-width="0.9" stroke-linejoin="round">
+    <path d="M37 46 L49 41 L57 47 L45 52 Z" fill="#c27b50"/>
+    <path d="M37 46 L45 52 L45 55 L37 49 Z" fill="#945334"/>
+    <path d="M45 52 L57 47 L57 50 L45 55 Z" fill="#743e29"/>
+  </g>
+
+  <!-- Warm highlights -->
+  <g fill="none" stroke="#e8b04a" stroke-width="0.9" stroke-linecap="round">
+    <path d="M12 23 L27 17"/>
+    <path d="M18 31 L33 25"/>
+    <path d="M14 39 L29 33"/>
+    <path d="M45 15 L52 13"/>
+    <path d="M38 46 L48 42"/>
+  </g>
+</svg>
+    "name": "Hickory Spokes",
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d5a46a"/>
+      <stop offset="0.5" stop-color="#a87542"/>
+      <stop offset="1" stop-color="#704629"/>
+    </linearGradient>
+    <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#777b7c"/>
+      <stop offset="0.5" stop-color="#45494c"/>
+      <stop offset="1" stop-color="#292d30"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Wagon wheel iron rim -->
+  <circle cx="31" cy="32" r="24" fill="none"
+          stroke="#393a37" stroke-width="4.5"/>
+  <circle cx="31" cy="32" r="22.5" fill="none"
+          stroke="#77736a" stroke-width="1.2"/>
+
+  <!-- Wooden rim segments -->
+  <circle cx="31" cy="32" r="21" fill="none"
+          stroke="#a87542" stroke-width="3.5"/>
+
+  <!-- Spokes -->
+  <g stroke="#79502f" stroke-width="3.6" stroke-linecap="round">
+    <path d="M31 32 L31 11"/>
+    <path d="M31 32 L46 17"/>
+    <path d="M31 32 L52 32"/>
+    <path d="M31 32 L46 47"/>
+    <path d="M31 32 L31 53"/>
+    <path d="M31 32 L16 47"/>
+    <path d="M31 32 L10 32"/>
+    <path d="M31 32 L16 17"/>
+  </g>
+
+  <!-- Spoke highlights -->
+  <g stroke="#d5a46a" stroke-width="1.1" stroke-linecap="round">
+    <path d="M31 30 L31 12"/>
+    <path d="M29 30 L16 18"/>
+    <path d="M29 32 L11 32"/>
+    <path d="M29 34 L17 46"/>
+    <path d="M31 34 L31 52"/>
+  </g>
+
+  <!-- Hub -->
+  <circle cx="31" cy="32" r="6.5" fill="url(#wood)"
+          stroke="#543821" stroke-width="1.5"/>
+  <circle cx="31" cy="32" r="3.2" fill="#bc8a53"
+          stroke="#704629" stroke-width="1"/>
+  <circle cx="31" cy="32" r="1.5" fill="#4b3625"/>
+
+  <!-- Upper-left golden rim light -->
+  <path d="M15 14 A24 24 0 0 1 30 8"
+        fill="none" stroke="#e8b04a" stroke-width="2"
+        stroke-linecap="round"/>
+  <path d="M31 11 L31 27"
+        fill="none" stroke="#e8b04a" stroke-width="1.2"
+        stroke-linecap="round"/>
+</svg>
+
+
+    "name": "Redwood Planks",
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#e6c995"/>
+      <stop offset="0.5" stop-color="#d0ad77"/>
+      <stop offset="1" stop-color="#b28a58"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Flat board resting on the ground, viewed at an angle -->
+  <path d="M13 25 L44 20 L52 25 L21 31 Z"
+        fill="#ebd5a9" stroke="#82613d" stroke-width="1.2"
+        stroke-linejoin="round"/>
+  <path d="M13 25 L21 31 L21 37 L13 31 Z"
+        fill="#b18b5b" stroke="#82613d" stroke-width="1"
+        stroke-linejoin="round"/>
+  <path d="M21 31 L52 25 L52 31 L21 37 Z"
+        fill="#c5a16e" stroke="#82613d" stroke-width="1"
+        stroke-linejoin="round"/>
+
+  <!-- Flat top surface -->
+  <path d="M13 25 L44 20 L52 25 L21 31 Z"
+        fill="url(#wood)" stroke="#82613d" stroke-width="1.1"
+        stroke-linejoin="round"/>
+
+  <!-- Subtle wood grain -->
+  <g fill="none" stroke="#b18b5b" stroke-width="0.8"
+     stroke-linecap="round" opacity="0.8">
+    <path d="M17 25.5 L43 21.5"/>
+    <path d="M19 27.5 L45 23.5"/>
+    <path d="M23 29 L47 25"/>
+  </g>
+
+  <!-- Golden upper-left edge light -->
+  <path d="M13 25 L44 20 L47 22 L16 27"
+        fill="#f5e1b8" opacity="0.8"/>
+</svg>
+    "name": "Heavy Canvas",
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="canvas" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#f0eadb"/>
+      <stop offset="0.5" stop-color="#ded6c4"/>
+      <stop offset="1" stop-color="#bcb29e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Bottom folded fabric -->
+  <path d="M12 39 L27 33 L49 39 L36 47 L17 46 Z"
+        fill="#c7beac" stroke="#786d5e" stroke-width="1.2"
+        stroke-linejoin="round"/>
+
+  <!-- Main canvas bundle -->
+  <path d="M10 31 L26 23 L51 30 L37 39 L16 38 Z"
+        fill="url(#canvas)" stroke="#786d5e" stroke-width="1.3"
+        stroke-linejoin="round"/>
+  <path d="M10 31 L16 38 L16 45 L10 38 Z"
+        fill="#b5aa97" stroke="#786d5e" stroke-width="1.2"/>
+  <path d="M16 38 L37 39 L37 46 L16 45 Z"
+        fill="#c5baa7" stroke="#786d5e" stroke-width="1.2"/>
+
+  <!-- Top folded sheet -->
+  <path d="M16 23 L31 17 L54 24 L39 32 L17 30 Z"
+        fill="#f0eadb" stroke="#786d5e" stroke-width="1.3"
+        stroke-linejoin="round"/>
+  <path d="M17 30 L39 32 L39 38 L17 36 Z"
+        fill="#c2b8a5" stroke="#786d5e" stroke-width="1.2"/>
+  <path d="M39 32 L54 24 L54 30 L39 38 Z"
+        fill="#aaa08e" stroke="#786d5e" stroke-width="1.2"/>
+
+  <!-- Loose folded corner -->
+  <path d="M31 17 L40 14 L55 20 L54 24 L39 32 L34 27 Z"
+        fill="#ded6c4" stroke="#786d5e" stroke-width="1.3"
+        stroke-linejoin="round"/>
+  <path d="M40 14 L55 20 L49 25 L39 22 Z"
+        fill="#f0eadb" stroke="#786d5e" stroke-width="1.2"/>
+
+  <!-- Fabric creases -->
+  <g fill="none" stroke="#a69b88" stroke-width="0.9"
+     stroke-linecap="round">
+    <path d="M19 26 L34 22 L46 25"/>
+    <path d="M19 33 L30 35"/>
+    <path d="M24 39 L34 42"/>
+    <path d="M42 29 L48 26"/>
+  </g>
+</svg>
+    "name": "Indigo Denim",
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="denim" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#55518a"/>
+      <stop offset="0.5" stop-color="#393c70"/>
+      <stop offset="1" stop-color="#292b50"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Bottom folded fabric -->
+  <path d="M12 39 L27 33 L49 39 L36 47 L17 46 Z"
+        fill="#34365e" stroke="#252641" stroke-width="1.2"
+        stroke-linejoin="round"/>
+
+  <!-- Main denim bundle -->
+  <path d="M10 31 L26 23 L51 30 L37 39 L16 38 Z"
+        fill="url(#denim)" stroke="#252641" stroke-width="1.3"
+        stroke-linejoin="round"/>
+  <path d="M10 31 L16 38 L16 45 L10 38 Z"
+        fill="#33345c" stroke="#252641" stroke-width="1.2"/>
+  <path d="M16 38 L37 39 L37 46 L16 45 Z"
+        fill="#414477" stroke="#252641" stroke-width="1.2"/>
+
+  <!-- Top folded sheet -->
+  <path d="M16 23 L31 17 L54 24 L39 32 L17 30 Z"
+        fill="#57558d" stroke="#252641" stroke-width="1.3"
+        stroke-linejoin="round"/>
+  <path d="M17 30 L39 32 L39 38 L17 36 Z"
+        fill="#3b3c6b" stroke="#252641" stroke-width="1.2"/>
+  <path d="M39 32 L54 24 L54 30 L39 38 Z"
+        fill="#2e3057" stroke="#252641" stroke-width="1.2"/>
+
+  <!-- Loose folded corner -->
+  <path d="M31 17 L40 14 L55 20 L54 24 L39 32 L34 27 Z"
+        fill="#494779" stroke="#252641" stroke-width="1.3"
+        stroke-linejoin="round"/>
+  <path d="M40 14 L55 20 L49 25 L39 22 Z"
+        fill="#68639c" stroke="#252641" stroke-width="1.2"/>
+
+  <!-- Fabric creases -->
+  <g fill="none" stroke="#7775a9" stroke-width="0.9"
+     stroke-linecap="round" opacity="0.8">
+    <path d="M19 26 L34 22 L46 25"/>
+    <path d="M19 33 L30 35"/>
+    <path d="M24 39 L34 42"/>
+    <path d="M42 29 L48 26"/>
+  </g>
+</svg>
+    "name": "Wool Blankets",
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="blanket" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#e9e5e1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Main flat blanket -->
+  <path d="M9 14 L47 9 L56 17 L54 48 L16 55 L7 47 Z"
+        fill="url(#blanket)" stroke="#713b32" stroke-width="2.2"
+        stroke-linejoin="round"/>
+
+  <!-- Red decorative border -->
+  <path d="M13 18 L46 13 L51 19 L49 44 L17 50 L12 45 Z"
+        fill="none" stroke="#a33c35" stroke-width="2"
+        stroke-linejoin="round"/>
+
+  <!-- Abstract woven design -->
+  <path d="M22 23 L31 19 L40 22 L44 29 L39 36 L31 40 L23 36 L18 29 Z"
+        fill="none" stroke="#8b4338" stroke-width="2"
+        stroke-linejoin="round"/>
+  <path d="M27 26 L31 24 L35 26 L38 29 L35 33 L31 35 L27 33 L24 29 Z"
+        fill="#fff" stroke="#a33c35" stroke-width="1.5"
+        stroke-linejoin="round"/>
+
+  <!-- Small geometric motifs -->
+  <path d="M17 23 L20 25 L17 27 L14 25 Z
+           M44 20 L47 22 L44 24 L41 22 Z
+           M20 40 L23 42 L20 44 L17 42 Z
+           M43 38 L46 40 L43 42 L40 40 Z"
+        fill="#a33c35" stroke="#713b32" stroke-width="1"/>
+
+  <!-- Red accent lines -->
+  <path d="M16 30 L13 31 M47 30 L50 29
+           M28 43 L30 45 M36 42 L38 44"
+        fill="none" stroke="#a33c35" stroke-width="1.5"
+        stroke-linecap="round"/>
+</svg>
+    "name": "Silk Dry Goods",
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb9d5"/>
+      <stop offset="0.48" stop-color="#e979a8"/>
+      <stop offset="1" stop-color="#b94f7d"/>
+    </linearGradient>
+    <linearGradient id="ribbonLight" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#ffe0ee"/>
+      <stop offset="1" stop-color="#e78ab4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left bow loop -->
+  <path d="M29 30
+           C23 23 10 10 6 15
+           C1 22 11 35 26 39
+           L31 34 Z"
+        fill="url(#ribbonLight)" stroke="#853c5d" stroke-width="2"
+        stroke-linejoin="round"/>
+
+  <!-- Right bow loop -->
+  <path d="M35 30
+           C42 22 53 11 58 17
+           C62 24 51 36 37 40
+           L33 34 Z"
+        fill="url(#ribbon)" stroke="#853c5d" stroke-width="2"
+        stroke-linejoin="round"/>
+
+  <!-- Left ribbon tail -->
+  <path d="M27 35
+           L23 45 L13 56 L22 54 L28 59
+           L32 39 Z"
+        fill="url(#ribbonLight)" stroke="#853c5d" stroke-width="2"
+        stroke-linejoin="round"/>
+
+  <!-- Right ribbon tail -->
+  <path d="M36 35
+           L40 45 L51 55 L43 54 L37 59
+           L32 39 Z"
+        fill="url(#ribbon)" stroke="#853c5d" stroke-width="2"
+        stroke-linejoin="round"/>
+
+  <!-- Bow center knot -->
+  <ellipse cx="32" cy="32" rx="6" ry="7"
+           fill="#f6a8ca" stroke="#853c5d" stroke-width="2"/>
+
+  <!-- Silk highlights -->
+  <path d="M10 18 C14 19 20 26 23 30"
+        fill="none" stroke="#fff0f7" stroke-width="2"
+        stroke-linecap="round"/>
+  <path d="M53 19 C49 21 43 27 40 30"
+        fill="none" stroke="#f9cde1" stroke-width="2"
+        stroke-linecap="round"/>
+  <path d="M17 48 L23 53"
+        fill="none" stroke="#fff0f7" stroke-width="1.5"
+        stroke-linecap="round"/>
+  <path d="M47 48 L41 53"
+        fill="none" stroke="#f4b5d1" stroke-width="1.5"
+        stroke-linecap="round"/>
+</svg>
+    "name": "Picks & Shovels",
+
+    "name": "Barbed Wire Spools",
+
+    "name": "Smith Anvils",
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="iron" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#aeb4b4"/>
+      <stop offset="0.4" stop-color="#737b7d"/>
+      <stop offset="1" stop-color="#42494b"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2e3df"/>
+      <stop offset="0.5" stop-color="#b8bdbc"/>
+      <stop offset="1" stop-color="#858c8d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Horn -->
+  <path d="M5 20 L15 16 L23 16 L28 19 L28 25 L20 27 L9 25 Z"
+        fill="url(#iron)" stroke="#343a3b" stroke-width="2"
+        stroke-linejoin="round"/>
+
+  <!-- Anvil body -->
+  <path d="M15 25 L48 25 L52 30 L45 36
+           L41 44 L44 51 L49 54 L49 57
+           L14 57 L14 54 L20 50 L24 43
+           L21 36 L15 31 Z"
+        fill="url(#iron)" stroke="#343a3b" stroke-width="2"
+        stroke-linejoin="round"/>
+
+  <!-- Flat striking surface -->
+  <path d="M7 18 L49 18 L57 20 L57 24
+           L49 26 L15 26 L7 23 Z"
+        fill="url(#face)" stroke="#343a3b" stroke-width="2"
+        stroke-linejoin="round"/>
+
+  <!-- Flat face highlight -->
+  <path d="M10 19 L47 19 L52 20 L48 22 L15 22 L10 21 Z"
+        fill="#f0f1ed" opacity="0.85"/>
+
+  <!-- Hardy hole -->
+  <rect x="45" y="20" width="3.5" height="2.5" rx="0.4"
+        fill="#454c4d"/>
+
+  <!-- Waist -->
+  <path d="M24 36 L42 36"
+        fill="none" stroke="#b8bdbc" stroke-width="1.3"
+        opacity="0.65"/>
+
+  <!-- Base -->
+  <path d="M20 50 L44 50 L49 54 L49 57
+           L14 57 L14 54 Z"
+        fill="#555d5e" stroke="#343a3b" stroke-width="2"
+        stroke-linejoin="round"/>
+
+  <!-- Base highlight -->
+  <path d="M19 52 L43 52 L46 54 L18 54 Z"
+        fill="#aeb4b4"/>
+</svg>
+    "name": "Assay Balances",
+
+    "name": "Service Revolvers",
+
+    "name": "Lever Rifles",
+
+    "name": "Cartridge Crates",
+
+    "name": "Frontier Whiskey",
+
+    "name": "Imported Cigars",
+
+    "name": "Parlor Melodeons",
+
+    "name": "Railroad Watches",
+
+    "name": "Bituminous Coal",
+
+    "name": "Smelter Charcoal",
+
+    "name": "Lamp Kerosene",
+
+    "name": "Quinine Tincture",
+
+    "name": "Laudanum Vials",
+
+    "name": "Field Surgeon Kits",
