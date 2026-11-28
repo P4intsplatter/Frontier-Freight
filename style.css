@@ -1,0 +1,78 @@
+/* Fonts: bundle .woff2 (latin subset) in /fonts. File names are assumed; adjust to match yours. */
+@font-face{font-family:Rye;src:local('Rye'),url(fonts/Rye-Regular.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Alegreya Sans';font-weight:400;src:local('Alegreya Sans'),url(fonts/AlegreyaSans-Regular.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Alegreya Sans';font-weight:700;src:local('Alegreya Sans Bold'),url(fonts/AlegreyaSans-Bold.woff2) format('woff2');font-display:swap}
+
+:root{--parch:#E9D8B0;--leather:#5A3A22;--ink:#2A1C12;--accent:#B5532A;--pos:#5E7F3A;--neg:#9C2F2F;--gold:#E8B04A;--shade:#2F3E55}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;background:var(--leather);color:var(--ink);font:17px/1.35 'Alegreya Sans',system-ui,sans-serif;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+small{font-size:14px;opacity:.8}
+
+#app{position:relative;height:100dvh;max-width:480px;margin:0 auto;display:grid;grid-template-rows:auto 1fr auto;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+
+#hud{display:flex;align-items:center;gap:12px;padding:6px 12px;background:var(--leather);color:var(--parch)}
+#hud .cash{font:20px Rye,Georgia,serif;color:var(--gold)}
+#hud .lvl{font-size:15px}
+.wag{margin-left:auto;min-height:48px;min-width:48px;padding:2px 10px;border:2px solid var(--gold);border-radius:6px;background:transparent;color:var(--parch);text-align:right;display:flex;flex-direction:column;justify-content:center;max-width:55%}
+.wag b,.wag span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.15}
+.wag span{font-size:14px;opacity:.85}
+
+#stage{position:relative;overflow:hidden;background:var(--parch)}
+[data-panel]{position:absolute;inset:0;overflow:auto}
+#p-map{overflow:hidden;background:#1C3550}
+#p-map canvas{display:block;width:100%;height:100%;touch-action:none}
+.empty{padding:32px 24px;text-align:center}
+
+#tabs{display:grid;grid-template-columns:repeat(5,1fr);background:var(--leather);border-top:2px solid var(--gold);padding-bottom:env(safe-area-inset-bottom)}
+#tabs button{min-height:56px;border:0;background:none;color:var(--parch);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:11px Rye,Georgia,serif;border-bottom:3px solid transparent}
+#tabs button[aria-current]{color:var(--gold);border-bottom-color:var(--accent)}
+@media (max-width:339px){#tabs button{font-size:10px}.row>img{display:none}}
+
+.btn{min-height:48px;padding:0 16px;border:0;border-radius:6px;background:var(--accent);color:var(--parch);font-weight:700}
+.btn[disabled],.px[disabled]{opacity:.45;cursor:default}
+.note{min-height:1.35em;font-weight:700}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+
+.sheet{position:absolute;left:0;right:0;bottom:0;padding:16px;background:var(--parch);border-top:4px solid var(--leather);border-radius:12px 12px 0 0;box-shadow:0 -4px 14px rgba(47,62,85,.45);display:flex;flex-direction:column;gap:6px}
+.sheet h3{font:22px Rye,Georgia,serif;padding-right:48px}
+.sheet .sub{font-size:15px;opacity:.85}
+.sheet .x{position:absolute;top:4px;right:4px;width:48px;height:48px;border:0;background:none;font-size:28px}
+
+.mk-top{padding:12px 12px 4px}
+.mk-top h2{font:22px Rye,Georgia,serif;margin-bottom:6px}
+.cap{height:10px;border-radius:5px;background:rgba(42,28,18,.18);overflow:hidden;margin-bottom:2px}
+.cap i{display:block;height:100%;background:var(--accent)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 12px;scrollbar-width:none}
+.chip{flex:none;min-height:44px;padding:0 14px;border:2px solid var(--leather);border-radius:22px;background:transparent}
+.chip[aria-pressed=true]{background:var(--leather);color:var(--parch)}
+.mk-list{padding-bottom:12px}
+.mk-list .note,.mk-list .empty{padding:12px}
+#p-market>.note{padding:4px 12px}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr) 64px 64px;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid rgba(42,28,18,.18)}
+@media (max-width:339px){.row{grid-template-columns:minmax(0,1fr) 64px 64px}}
+.nm{display:flex;flex-direction:column;min-width:0}
+.nm b{line-height:1.15}
+.px{min-height:48px;border:2px solid var(--leather);border-radius:6px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.px span{font-size:13px}
+.px[data-act=buy]{background:var(--leather);color:var(--parch)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* inventory / contracts / combat */
+.sec{font:18px Rye,Georgia,serif;padding:12px 12px 4px}
+.card{margin:8px 12px;padding:10px;border:2px solid var(--leather);border-radius:8px;display:flex;flex-direction:column;gap:4px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card-h h3{font:18px Rye,Georgia,serif}
+.inv-cargo,.card .row{padding:6px 0}
+.inv-shop{grid-template-columns:minmax(0,1fr) 72px}
+.ct-row{grid-template-columns:40px minmax(0,1fr) 88px}
+.modal{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:20px;background:rgba(28,53,80,.88);color:var(--parch)}
+.modal h3{font:24px Rye,Georgia,serif;color:var(--gold)}
+.modal .cap.foe i{background:var(--neg)}.modal .cap.me i{background:var(--pos)}
+.modal .cap{height:14px;background:rgba(233,216,176,.25)}
+.clog{list-style:none;padding:0;min-height:5.4em;font-size:15px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}

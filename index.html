@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5A3A22">
+<link rel="manifest" href="manifest.json">
+<title>Frontier Freight</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud"></header>
+  <main id="stage">
+    <section data-panel="map" id="p-map"></section>
+    <section data-panel="market" id="p-market" hidden></section>
+    <section data-panel="wagons" id="p-wagons" hidden></section>
+    <section data-panel="contracts" id="p-contracts" hidden></section>
+    <section data-panel="skills" id="p-skills" hidden><p class="empty">Your skills and experience will appear here.</p></section>
+  </main>
+  <nav id="tabs" aria-label="Main"></nav>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
