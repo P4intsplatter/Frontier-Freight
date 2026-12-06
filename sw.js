@@ -1,6 +1,6 @@
 // sw.js: precache the app shell and game data, then serve cache-first.
 // Bump VERSION on every release so players pick up new files.
-const VERSION = "ff-v9";
+const VERSION = "ff-v10";
 
 // mock.js and dev_main.js are dev-only and stay out of the cache.
 // The fonts may not exist yet; a missing file is skipped, not fatal.
@@ -138,22 +138,47 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+// Code (html, js, css, json) is network-first so editing one file never leaves old and new files mixed;
+// the cache is only the offline fallback. Art, fonts and audio are cache-first.
+const CODE = /\.(html|js|css|json|webmanifest)$/;
+
+function fallback(req) {
+  return caches.match(req, { ignoreSearch: true }).then(
+    (hit) => hit || (req.mode === "navigate" ? caches.match("index.html") : Response.error())
+  );
+}
+
+function networkFirst(req) {
+  const net = fetch(req, { cache: "no-cache" }).then((res) => {
+    if (res.ok) {
+      const copy = res.clone();
+      caches.open(VERSION).then((c) => c.put(req, copy));
+    }
+    return res;
+  });
+  const slow = new Promise((_, reject) => setTimeout(() => reject(new Error("slow network")), 4000));
+  return Promise.race([net, slow]).catch(() => fallback(req));
+}
+
+function cacheFirst(req) {
+  return caches.match(req, { ignoreSearch: true }).then((hit) => {
+    if (hit) return hit;
+    return fetch(req)
+      .then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(VERSION).then((c) => c.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() => fallback(req));
+  });
+}
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
-
-  event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((hit) => {
-      if (hit) return hit;
-      return fetch(req)
-        .then((res) => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(VERSION).then((c) => c.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => (req.mode === "navigate" ? caches.match("index.html") : Response.error()));
-    })
-  );
+  const url = new URL(req.url);
+  if (req.method !== "GET" || url.origin !== self.location.origin) return;
+  const code = req.mode === "navigate" || url.pathname.endsWith("/") || CODE.test(url.pathname);
+  event.respondWith(code ? networkFirst(req) : cacheFirst(req));
 });
