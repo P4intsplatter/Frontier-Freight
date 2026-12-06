@@ -371,10 +371,12 @@ economy.TUNING.marketStepMs = STEP_MS;
     };
   };
   const normal = settle(null), boom = settle("boom"), bust = settle("bust");
+  // average price ratio over everyday goods (luxuries follow their own rule, checked below)
   const avgRatio = (a, b) => {
-    const r = Object.keys(a).filter((g) => b[g] > 0).map((g) => a[g] / b[g]);
+    const r = Object.keys(a).filter((g) => b[g] > 0 && goodsData.find((x) => x.id === g)?.category !== "luxury").map((g) => a[g] / b[g]);
     return r.reduce((s, x) => s + x, 0) / r.length;
   };
+
 
   const bb = avgRatio(boom.buy, normal.buy), bs = avgRatio(boom.sell, normal.sell);
   assert.ok(bb > 1.12 && bb < 1.45, `boom buy prices should run about 25% high, got x${bb.toFixed(2)}`);
@@ -385,7 +387,16 @@ economy.TUNING.marketStepMs = STEP_MS;
 
   // shelves: a bust holds a fraction of normal stock; a boom fills what the town produces
   const sum = (o) => Object.values(o).reduce((s, x) => s + x, 0);
-  assert.ok(sum(bust.stock) < sum(normal.stock) * 0.45, `bust shelves should be nearly bare (${sum(bust.stock).toFixed(0)} vs ${sum(normal.stock).toFixed(0)})`);
+  const isLux = (g) => goodsData.find((x) => x.id === g)?.category === "luxury";
+  const plain = (o) => Object.fromEntries(Object.entries(o).filter(([g]) => !isLux(g)));
+  const luxGoods = Object.keys(economyData[TOWN]).filter(isLux);
+  assert.ok(sum(plain(bust.stock)) < sum(plain(normal.stock)) * 0.45, `bust shelves should be nearly bare (${sum(plain(bust.stock)).toFixed(0)} vs ${sum(plain(normal.stock)).toFixed(0)})`);
+  // distress sales: luxuries the town deals in pile up in a bust, and the glut makes them cheap
+  assert.ok(luxGoods.length >= 2, "test town trades luxuries");
+  for (const g of luxGoods) {
+    assert.ok(bust.stock[g] >= normal.stock[g] * 1.5 && bust.stock[g] >= 3, `bust luxury stock for ${g}: ${bust.stock[g]} vs ${normal.stock[g]}`);
+    assert.ok(bust.buy[g] < normal.buy[g] * 0.75, `bust luxury is cheap: ${g} ${bust.buy[g]} vs ${normal.buy[g]}`);
+  }
   const producers = Object.keys(economyData[TOWN]).filter((g) => economyData[TOWN][g].prod > 0);
   const prodNormal = producers.reduce((s, g) => s + normal.stock[g], 0);
   assert.ok(producers.reduce((s, g) => s + boom.stock[g], 0) > prodNormal * 1.3, "a boom fills producers' shelves");
@@ -435,4 +446,21 @@ economy.TUNING.marketStepMs = STEP_MS;
   Object.assign(economy.TUNING, saved);
   economy.TUNING.marketStepMs = 0;
   console.log(`moods OK: boom x${bb.toFixed(2)}/x${bs.toFixed(2)}, bust x${ub.toFixed(2)}/x${us.toFixed(2)}, start rate ${rate.toFixed(3)}`);
+}
+
+
+// ---- the last unit: what the screen calls "for sale" is exactly what trade() will sell ----
+{
+  const st = makeState({ cash: 5000 });
+  const w = st.wagons[0]; w.location = "deadwood"; w.trip = null;
+  st.towns.deadwood.stock.iron_ore = 1.0;
+  assert.equal(economy.trade(st, "w1", "deadwood", "iron_ore", 1).ok, true, "exactly one unit can be bought");
+  st.towns.deadwood.stock.iron_ore = 0.6;
+  assert.equal(economy.trade(st, "w1", "deadwood", "iron_ore", 1).error, "INSUFFICIENT_STOCK", "0.6 is not a whole unit");
+  st.towns.deadwood.stock.iron_ore = 1.7;
+  assert.equal(economy.trade(st, "w1", "deadwood", "iron_ore", 1).ok, true, "1.7 sells one");
+  assert.equal(economy.trade(st, "w1", "deadwood", "iron_ore", 1).error, "INSUFFICIENT_STOCK", "and 0.7 is left");
+  const { units } = await import("../src/ui/fmt.js");
+  for (const q of [0, 0.4, 0.6, 0.99, 1, 1.7, 5.5]) assert.equal(units(q), Math.floor(q), `screen shows ${q} as ${Math.floor(q)}`);
+  console.log("whole units OK");
 }

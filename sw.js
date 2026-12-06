@@ -1,6 +1,6 @@
 // sw.js: precache the app shell and game data, then serve cache-first.
 // Bump VERSION on every release so players pick up new files.
-const VERSION = "ff-v13";
+const VERSION = "ff-v14";
 
 // mock.js and dev_main.js are dev-only and stay out of the cache.
 // The fonts may not exist yet; a missing file is skipped, not fatal.

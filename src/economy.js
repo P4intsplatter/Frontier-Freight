@@ -58,10 +58,13 @@ export const TUNING = {
   bustStock: 0.3,              // bust: every good stocks up to only this share of the normal level
   boomOnset: 1.4,              // when a boom begins, producers' shelves jump by this much at once
   bustOnset: 0.4,              // when a bust begins, every shelf drops to this share at once
+  bustLuxury: 2.0,             // bust: luxury goods the town deals in pile up to this many times the normal shelf (families sell what they can to eat) ...
+  bustLuxuryOnset: 1.5,        // ... and a bust brings at least this many times the normal shelf at once. The glut makes them cheap.
 };
 
 /** Price level and shelf size for a town's current status: { price, stock(prodUnits) }. */
-function moodEffects(status, prod) {
+function moodEffects(status, prod, luxury = false) {
+  if (status === "bust" && luxury) return { price: TUNING.bustPrice, stock: 1 }; // not scarce: the glut is what makes them cheap
   if (status === "boom") return { price: TUNING.boomPrice, stock: prod > 0 ? TUNING.boomStock : 1 };
   if (status === "bust") return { price: TUNING.bustPrice, stock: TUNING.bustStock };
   return { price: 1, stock: 1 };
@@ -77,7 +80,8 @@ function getStockAndDemand(state, townId, goodId) {
   const cons = (Number(rates.cons) || 0) * TUNING.volume;
   const normalBaseline = Math.max(TUNING.depthFloor, (prod + cons) * 4);
   // the mood scales the shelves, so the price ratio below stays neutral and the mood sets the price level
-  const baselineStock = normalBaseline * moodEffects(townStatus(state, townId, state?.lastTick_ms), prod).stock;
+  const lux = goodsById.get(goodId)?.category === "luxury";
+  const baselineStock = normalBaseline * moodEffects(townStatus(state, townId, state?.lastTick_ms), prod, lux).stock;
   const demandPressure = cons > prod ? 1 + Math.min(TUNING.demandCap, (cons - prod) / Math.max(1, normalBaseline)) : 1;
   return { stock, prod, cons, baselineStock, demandPressure };
 }
@@ -165,8 +169,14 @@ function maybeStartMood(townId, townState, now, rng, days) {
   townState.mood = { kind, until_ms: now + span * MS_PER_GAME_DAY };
   for (const [goodId, rates] of Object.entries(economyByTown[townId] || {})) {
     const prod = Number(rates?.prod) || 0;
+    if (!townState.stock) continue;
+    if (kind === "bust" && goodsById.get(goodId)?.category === "luxury") {
+      const depth = Math.max(TUNING.depthFloor, (prod + (Number(rates?.cons) || 0) * 1) * 4);
+      townState.stock[goodId] = Math.max(Number(townState.stock[goodId]) || 0, Math.round(depth * TUNING.bustLuxuryOnset * 100) / 100);
+      continue;
+    }
     const f = kind === "bust" ? TUNING.bustOnset : (prod > 0 ? TUNING.boomOnset : 1);
-    if (f !== 1 && townState.stock && Number(townState.stock[goodId]) > 0) {
+    if (f !== 1 && Number(townState.stock[goodId]) > 0) {
       townState.stock[goodId] = Math.round(Number(townState.stock[goodId]) * f * 100) / 100;
     }
   }
@@ -256,11 +266,17 @@ export function tick(state, now, rng) {
       // Bounded stock model: net production plus regional trade pulling stock
       // toward a baseline. Exact solution of dq/dt = (prod-cons) + K*(base-q),
       // so any elapsed time (including offline) stays stable.
-      const shelf = moodEffects(status, prod).stock; // a bust empties the shelves, a boom fills producers'
-      const baseline = Math.max(TUNING.depthFloor, (prod + cons) * 4) * shelf;
-      const cap = Math.max(baseline * 2, prod * 20 * shelf);
+      const lux = good?.category === "luxury";
+      const shelf = moodEffects(status, prod, lux).stock; // a bust empties the shelves, a boom fills producers'
+      const depth = Math.max(TUNING.depthFloor, (prod + cons) * 4);
+      const baseline = depth * shelf;
+      let cap = Math.max(baseline * 2, prod * 20 * shelf);
       const consShelf = status === "bust" ? TUNING.bustStock : 1; // in a bust people also buy much less
-      const qEq = baseline + (prod * shelf - cons * consShelf) / TUNING.driftK;
+      let qEq = baseline + (prod * shelf - cons * consShelf) / TUNING.driftK;
+      if (status === "bust" && lux) { // distress sales: luxuries pile up whatever the town normally produces
+        qEq = depth * TUNING.bustLuxury;
+        cap = qEq * 2;
+      }
       qty = qEq + (qty - qEq) * Math.exp(-TUNING.driftK * marketDays);
       qty = Math.min(cap, Math.max(0, qty));
 

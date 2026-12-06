@@ -1,4 +1,4 @@
-import { money, lbs, num, dur, pretty, ART } from './fmt.js';
+import { money, lbs, num, units, dur, pretty, ART } from './fmt.js';
 
 const CATS = ['all', 'food', 'livestock', 'ore', 'lumber', 'textile', 'tool', 'weapon', 'luxury', 'fuel', 'medicine'];
 const LOTS = [1, 5, 10, 25];
@@ -55,9 +55,11 @@ function render() {
     const stock = S.towns[w.location].stock;
     list = api.data.goods.filter(g => cat === 'all' || g.category === cat).map(g => {
       const own = w.cargo[g.id] || 0;
+      const avail = units(stock[g.id]);
+      const paid = own ? ` <span class="paid">(bought at ${Number(w.cost && w.cost[g.id]) > 0 ? '$' + num(w.cost[g.id]) : '?'})</span>` : '';
       return `<div class="row"><img src="${ART.good(g.id)}" alt="" width="40" height="40" onerror="this.style.visibility='hidden'">
-        <div class="nm"><b>${g.name}</b><small>For sale: ${num(stock[g.id] || 0)}</small><small>On wagon: ${num(own)}</small></div>
-        <button class="px" data-act="buy" data-good="${g.id}"><span>Buy</span><b>${money(api.getPrice(w.location, g.id, 'buy'))}</b></button>
+        <div class="nm"><b>${g.name}</b><small>For sale: ${num(avail)}</small><small>On wagon: ${num(own)}${paid}</small></div>
+        <button class="px" data-act="buy" data-good="${g.id}" ${avail ? '' : 'disabled'}><span>Buy</span><b>${money(api.getPrice(w.location, g.id, 'buy'))}</b></button>
         <button class="px" data-act="sell" data-good="${g.id}" ${own ? '' : 'disabled'}><span>Sell</span><b>${money(api.getPrice(w.location, g.id, 'sell'))}</b></button></div>`;
     }).join('') || '<p class="empty">No goods in this category.</p>';
   }

@@ -14,7 +14,7 @@ export function snapshot(state, townId, now, goodIds, priceFn, opts = {}) {
   const g = {};
   for (const id of goodIds) {
     const flag = typeof opts.flag === "function" ? opts.flag(townId, id) : 0;
-    g[id] = [priceFn(townId, id, "buy"), priceFn(townId, id, "sell"), Math.max(0, Math.round(Number(stock[id]) || 0)), flag === 1 || flag === 2 ? flag : 0];
+    g[id] = [priceFn(townId, id, "buy"), priceFn(townId, id, "sell"), Math.max(0, Math.floor(Number(stock[id]) || 0)), flag === 1 || flag === 2 ? flag : 0];
   }
   const st = typeof opts.status === "function" ? opts.status(townId) : "normal";
   state.seen[townId] = { at_ms: Number(now) || 0, st: ST.has(st) ? st : "normal", g };

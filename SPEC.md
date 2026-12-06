@@ -61,6 +61,8 @@ flavor.json: {towns:{id:{desc<=140}}, events:{message_id:text}}
 - **Boom:** every price, what the town charges and what it pays, is x`boomPrice` (1.25). Goods the town produces stock up to x`boomStock` (1.6) of normal, and jump x`boomOnset` (1.4) when the boom starts. Other goods are unchanged.
 - **Bust:** every price is x`bustPrice` (0.7) (measured at about 0.62 once shelves settle), shelves settle at `bustStock` (0.3) of normal and drop to `bustOnset` (0.4) at once, and the town buys less, so consumed goods do not drain to zero.
 - Prices are computed against the mood-scaled shelf, so the mood sets the price level and scarcity still moves prices within it. The Market tab shows a one-line explanation under the town name.
+- **Luxuries in a bust** (distress sales): a bust town's luxury goods (whiskey, cigars, pocket watches, parlor organs) pile up to `bustLuxury` (2x) of the normal shelf instead of draining, and at least `bustLuxuryOnset` (1.5x) of it arrives at once. They are not scarce, so the glut makes them cheap (price floor 0.6 of base, times the bust level). Only luxuries a town already deals in are affected.
+- **Whole units:** a town sells `floor(stock)`, and the Market tab, the ledger snapshot and `ui/fmt.units` all use the same rule. The Buy button is disabled at zero.
 - Single-good shocks are separate and no longer mean boom or bust.
 
 ## Geography (v1.10)

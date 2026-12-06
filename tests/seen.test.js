@@ -68,3 +68,14 @@ assert.equal(clean.omaha.st, 'normal');
 assert.equal(clean.x.st, 'normal');
 assert.equal(clean.x.g[goodIds[0]][3], 0, 'unknown flag values become 0');
 console.log('seen v1.7 OK');
+
+// whole units only: a stock of 0.6 is not for sale, so it must not be recorded as 1
+{
+  const s3 = stateMod.newGame(11);
+  s3.towns.omaha.stock[goodIds[0]] = 0.6;
+  s3.towns.omaha.stock[goodIds[1]] = 2.9;
+  seen.snapshot(s3, 'omaha', 1, goodIds, (t, g, side) => economy.getPrice(s3, t, g, side));
+  assert.equal(seen.get(s3, 'omaha').g[goodIds[0]][2], 0);
+  assert.equal(seen.get(s3, 'omaha').g[goodIds[1]][2], 2);
+}
+console.log('seen units OK');
