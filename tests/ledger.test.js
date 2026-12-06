@@ -1,45 +1,47 @@
 import assert from 'node:assert/strict';
 import { build, recentTowns, holdings, ageClass, FRESH_MS, STALE_MS, LIVE_MS } from '../src/ledger.js';
-import * as status from '../src/status.js';
 
-const goods = [{ id: 'a', name: 'A', category: 'food' }, { id: 'b', name: 'B', category: 'ore' }];
+const goods = [{ id: 'a', name: 'A', category: 'food' }, { id: 'b', name: 'B', category: 'ore' }, { id: 'c', name: 'C', category: 'food' }];
 const names = (id) => id.toUpperCase();
-// [buy, sell, stock, flag]
+// seen tuple = [buy, sell, stock, reserved]
 const state = { seen: {
-  x: { at_ms: 1000, st: 'normal', g: { a: [10, 6, 5, 0], b: [30, 20, 0, 0] } },
-  y: { at_ms: 900000, st: 'boom', g: { a: [8, 9, 5, 1], b: [25, 22, 3, 0] } },
-  z: { at_ms: 900000, st: 'bust', g: { a: [8, 7, 0, 2] } },
+  x: { at_ms: 1000, st: 'normal', g: { a: [10, 6, 5, 0], b: [30, 20, 0, 0], c: [99, 52, 7, 0] } },
+  y: { at_ms: 900000, st: 'boom', g: { a: [8, 9, 5, 0], b: [25, 22, 3, 0], c: [120, 60, 4, 0] } },
+  z: { at_ms: 900000, st: 'bust', g: { a: [8, 7, 0, 0] } },
 } };
 const L = build(state, goods, names, 1000000, 'all');
 
 assert.deepEqual(L.cols.map((c) => c.id), ['x', 'y', 'z'], 'columns keep the order towns were first visited');
 assert.deepEqual(L.cols.map((c) => c.ageClass), ['stale', 'fresh', 'fresh']);
 assert.equal(L.cols[1].st, 'boom');
-const a = L.rows[0].cells, b = L.rows[1].cells;
+const a = L.rows[0].cells, b = L.rows[1].cells, c = L.rows[2].cells;
 
-// best buy: lowest price among towns with stock. z has 8 too but nothing for sale, so only y is marked.
-assert.equal(a.y.bestBuy, true);
-assert.equal(a.z.bestBuy, false, 'a town with no stock cannot be the best place to buy');
-assert.equal(a.x.bestBuy, false);
-// best sell: highest sell price seen
-assert.equal(a.y.bestSell, true);
-assert.equal(a.x.bestSell, false);
+// good buy: the lowest buy seen (towns with stock only) AND some seen sell price is higher than it
+assert.equal(a.y.goodBuy, true, 'lowest buy of a is 8 at y, and a sells for 9 at y');
+assert.equal(a.z.goodBuy, false, 'z has none to sell, so it cannot be the good place to buy');
+assert.equal(a.x.goodBuy, false);
+// good sell: the highest sell seen, with a cheaper buy somewhere
+assert.equal(a.y.goodSell, true);
+assert.equal(a.x.goodSell, false);
+
+// THE BUG REPORT: a buy that nothing you have seen pays more for is not a good buy, however low it is.
+// c: lowest buy is 99, the best sell anywhere is 60, so there is no profit and nothing is marked.
+assert.ok(!c.x.goodBuy && !c.y.goodBuy && !c.x.goodSell && !c.y.goodSell, 'no profit seen: no marks at all');
+
+// b: x has none in stock, y is the only buy (25) and the best sell is 22 < 25, so still nothing
+assert.ok(!b.x.goodBuy && !b.y.goodBuy && !b.y.goodSell);
+
+// a profit can exist with a single town selling it, so one buy candidate can be marked
+const solo = build({ seen: { p: { at_ms: 0, g: { a: [5, 3, 4, 0] } }, q: { at_ms: 0, g: { a: [90, 40, 0, 0] } } } }, goods, names, 0);
+assert.equal(solo.rows[0].cells.p.goodBuy, true, 'buy 5 here, sells for 40 where you have seen it');
+assert.equal(solo.rows[0].cells.q.goodSell, true, 'sell 40 at q beats the 5 you can buy it for at p');
+assert.equal(solo.rows[0].cells.q.goodBuy, false, 'q has none for sale');
+
 // ties are all marked
 const tie = build({ seen: { p: { at_ms: 0, g: { a: [5, 9, 3, 0] } }, q: { at_ms: 0, g: { a: [5, 9, 3, 0] } } } }, goods, names, 0);
-assert.ok(tie.rows[0].cells.p.bestBuy && tie.rows[0].cells.q.bestBuy && tie.rows[0].cells.p.bestSell && tie.rows[0].cells.q.bestSell);
-// good b: x has none in stock, so y is the only buy candidate: no comparison, no mark
-assert.equal(b.y.bestBuy, false, 'one candidate is not a comparison');
-assert.equal(b.y.bestSell, true);
+assert.ok(tie.rows[0].cells.p.goodBuy && tie.rows[0].cells.q.goodBuy && tie.rows[0].cells.p.goodSell && tie.rows[0].cells.q.goodSell);
 // a good a town has no entry for is null, not a mark
 assert.equal(b.z, null);
-// flags
-assert.equal(a.y.flag, 'boom');
-assert.equal(a.z.flag, 'bust');
-assert.equal(a.x.flag, null);
-
-// a single seen town never gets "best" marks
-const one = build({ seen: { x: state.seen.x } }, goods, names, 2000);
-assert.ok(one.rows.every((r) => !r.cells.x.bestBuy && !r.cells.x.bestSell));
 
 // category filter and empty state
 assert.deepEqual(build(state, goods, names, 0, 'ore').rows.map((r) => r.good.id), ['b']);
@@ -50,12 +52,9 @@ assert.equal(build({}, goods, names, 0).cols.length, 0);
 const pair = build(state, goods, names, 1000000, 'all', ['z', 'x']);
 assert.deepEqual(pair.cols.map((c) => c.id), ['z', 'x']);
 assert.deepEqual(pair.visited.map((c) => c.id), ['x', 'y', 'z'], 'the pickers can offer every visited town');
-assert.equal(pair.rows[0].cells.x.bestBuy, false);
 assert.equal(pair.rows[0].cells.y, undefined, 'only chosen towns get cells');
-const pair2 = build(state, goods, names, 1000000, 'all', ['x', 'nowhere']);
-assert.deepEqual(pair2.cols.map((c) => c.id), ['x'], 'unknown towns are ignored');
-// y holds the best buy and best sell for good a but is not shown: x and z show no ring, which is the only hint
-assert.ok(pair.rows[0].cells.z.bestBuy === false && pair.rows[0].cells.x.bestSell === false);
+assert.ok(pair.rows[0].cells.z.goodBuy === false && pair.rows[0].cells.x.goodSell === false);
+assert.deepEqual(build(state, goods, names, 1000000, 'all', ['x', 'nowhere']).cols.map((c) => c.id), ['x'], 'unknown towns are ignored');
 
 // last two visited = the two most recently seen towns
 assert.deepEqual(recentTowns(state, 2), ['z', 'y'], 'tie on time goes to the later entry');
@@ -90,12 +89,4 @@ assert.equal(build(held, goods, names, 1000000, 'all').rows.find((r) => r.good.i
 // age classes
 assert.equal(ageClass(0), 'live'); assert.equal(ageClass(LIVE_MS), 'fresh');
 assert.equal(ageClass(FRESH_MS), 'aging'); assert.equal(ageClass(STALE_MS), 'stale');
-
-// status.goodFlag mirrors the town rules, per good
-status.init({ towns: [{ id: 't', tags: [] }], goods: [{ id: 'ore1', category: 'ore' }, { id: 'f', category: 'food' }] });
-const st = { lastTick_ms: 10, towns: { t: { shock: { ore1: { mult: 0.6, until_ms: 99 }, f: { mult: 1.6, until_ms: 99 } } } } };
-assert.equal(status.goodFlag(st, 't', 'ore1', 10), 'boom');
-assert.equal(status.goodFlag(st, 't', 'f', 10), 'bust');
-assert.equal(status.goodFlag(st, 't', 'f', 100), null, 'expired shocks do not flag');
-assert.equal(status.goodFlag(st, 't', 'other', 10), null);
 console.log('ledger.test.js OK');

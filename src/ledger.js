@@ -1,10 +1,10 @@
 // ledger.js: the Mercantile Ledger's data. Pure: builds a table from state.seen, no DOM, no clock.
 // Columns are the towns the player has visited, in the order first visited. Rows are goods.
 // Marks, all judged only against what the player has seen so far (never against the whole map):
-//   bestBuy   lowest buy price among seen towns that had the good in stock
-//   bestSell  highest sell price among seen towns
+//   goodBuy   a buy price that is the lowest seen (among towns that had stock) AND lower than the best sell price
+//             seen anywhere for that good, so there is a profit to be had somewhere in the ledger
+//   goodSell  a sell price that is the highest seen AND higher than the lowest buy price seen, same idea
 //   age       live | fresh | aging | stale, from how long ago the town was last seen (real time)
-//   flag      boom | bust price, when a market shock was active on that good at the time
 //   st        the town's boom/bust status when it was last seen
 export const LIVE_MS = 2500;
 export const FRESH_MS = 2 * 60 * 1000;   // about 0.7 game days: prices have barely moved
@@ -13,8 +13,6 @@ export const STALE_MS = 6 * 60 * 1000;   // about 2 game days: treat with suspic
 export function ageClass(ageMs) {
   return ageMs < LIVE_MS ? 'live' : ageMs < FRESH_MS ? 'fresh' : ageMs < STALE_MS ? 'aging' : 'stale';
 }
-
-const FLAGS = [null, 'boom', 'bust'];
 
 /**
  * What the player is carrying across all wagons: { goodId: { qty, avg } }. avg is the quantity-weighted average
@@ -48,9 +46,8 @@ export function recentTowns(state, n = 2) {
 }
 
 /**
- * show: optional list of town ids to include as columns (in that order). The best-price marks are still judged
- * against every town in the ledger, so a plain cell next to a ringed one elsewhere means "something better is
- * in your ledger", without saying where. visited lists every town with an entry, for the pickers.
+ * show: optional list of town ids to include as columns (in that order). The good-price marks are still judged
+ * against every town in the ledger, so a plain cell means nothing better is known here, without saying where. visited lists every town with an entry, for the pickers.
  */
 export function build(state, goods, nameOf, now, category = 'all', show = null, opts = {}) {
   const held = holdings(state);
@@ -71,10 +68,10 @@ export function build(state, goods, nameOf, now, category = 'all', show = null, 
       sells.push(t[1]);
       if (t[2] > 0) buys.push(t[0]); // a town with none to sell cannot be the best place to buy
     }
-    return {
-      buy: buys.length >= 2 ? Math.min(...buys) : null,
-      sell: sells.length >= 2 ? Math.max(...sells) : null,
-    };
+    const minBuy = buys.length ? Math.min(...buys) : null;
+    const maxSell = sells.length ? Math.max(...sells) : null;
+    const profit = minBuy !== null && maxSell !== null && maxSell > minBuy; // a bad buy is never "good", however low it is
+    return { buy: profit ? minBuy : null, sell: profit ? maxSell : null };
   };
   const rows = [];
   for (const g of goods) {
@@ -85,9 +82,9 @@ export function build(state, goods, nameOf, now, category = 'all', show = null, 
     for (const c of cols) {
       const t = seen[c.id].g[g.id];
       cells[c.id] = !t ? null : {
-        buy: t[0], sell: t[1], stock: t[2], flag: FLAGS[t[3]] || null,
-        bestBuy: b.buy !== null && t[2] > 0 && t[0] === b.buy,
-        bestSell: b.sell !== null && t[1] === b.sell,
+        buy: t[0], sell: t[1], stock: t[2],
+        goodBuy: b.buy !== null && t[2] > 0 && t[0] === b.buy,
+        goodSell: b.sell !== null && t[1] === b.sell,
       };
     }
     rows.push({ good: g, cells, held: held[g.id] || null });

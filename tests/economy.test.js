@@ -343,3 +343,96 @@ economy.TUNING.marketStepMs = STEP_MS;
   assert.ok(w.cost.iron_ore < 500, "a stale price never blends into a new purchase");
   console.log("cost basis OK");
 }
+
+// ---- town moods: boom pays more and fills producers' shelves, bust is cheap and nearly bare ----
+{
+  const townsData = JSON.parse(fs.readFileSync(path.join(dataDir, "towns.json"), "utf8"));
+  const statusMod = await import("../src/status.js");
+  statusMod.init({ towns: townsData });
+  const saved = { ...economy.TUNING };
+  economy.TUNING.marketStepMs = 0;
+  economy.TUNING.moodPerDay = 0; // moods are set by hand in the equilibrium checks below
+  economy.TUNING.shockPerDay = 0;
+  const TOWN = "yankton"; // an ordinary town (no boomtown tag)
+
+  // settle a town's market for 80 game-days under a given mood and read the result
+  const settle = (kind) => {
+    const st = makeState({ lastTick_ms: 10_000_000 });
+    if (kind) st.towns[TOWN].mood = { kind, until_ms: 1e15 };
+    let t = st.lastTick_ms;
+    const rng = mulberry32(3);
+    for (let d = 0; d < 80; d++) { t += MS_PER_GAME_DAY; economy.tick(st, t, rng); }
+    const goods = Object.keys(economyData[TOWN]);
+    return {
+      st,
+      buy: Object.fromEntries(goods.map((g) => [g, economy.getPrice(st, TOWN, g, "buy")])),
+      sell: Object.fromEntries(goods.map((g) => [g, economy.getPrice(st, TOWN, g, "sell")])),
+      stock: Object.fromEntries(goods.map((g) => [g, st.towns[TOWN].stock[g] || 0])),
+    };
+  };
+  const normal = settle(null), boom = settle("boom"), bust = settle("bust");
+  const avgRatio = (a, b) => {
+    const r = Object.keys(a).filter((g) => b[g] > 0).map((g) => a[g] / b[g]);
+    return r.reduce((s, x) => s + x, 0) / r.length;
+  };
+
+  const bb = avgRatio(boom.buy, normal.buy), bs = avgRatio(boom.sell, normal.sell);
+  assert.ok(bb > 1.12 && bb < 1.45, `boom buy prices should run about 25% high, got x${bb.toFixed(2)}`);
+  assert.ok(bs > 1.12 && bs < 1.45, `boom towns pay more: sell prices about 25% high, got x${bs.toFixed(2)}`);
+  const ub = avgRatio(bust.buy, normal.buy), us = avgRatio(bust.sell, normal.sell);
+  assert.ok(ub > 0.55 && ub < 0.85, `bust buy prices should be about 30% low, got x${ub.toFixed(2)}`);
+  assert.ok(us > 0.55 && us < 0.85, `bust sell prices should be about 30% low, got x${us.toFixed(2)}`);
+
+  // shelves: a bust holds a fraction of normal stock; a boom fills what the town produces
+  const sum = (o) => Object.values(o).reduce((s, x) => s + x, 0);
+  assert.ok(sum(bust.stock) < sum(normal.stock) * 0.45, `bust shelves should be nearly bare (${sum(bust.stock).toFixed(0)} vs ${sum(normal.stock).toFixed(0)})`);
+  const producers = Object.keys(economyData[TOWN]).filter((g) => economyData[TOWN][g].prod > 0);
+  const prodNormal = producers.reduce((s, g) => s + normal.stock[g], 0);
+  assert.ok(producers.reduce((s, g) => s + boom.stock[g], 0) > prodNormal * 1.3, "a boom fills producers' shelves");
+  const consumers = Object.keys(economyData[TOWN]).filter((g) => !(economyData[TOWN][g].prod > 0));
+  assert.ok(consumers.every((g) => Math.abs(boom.stock[g] - normal.stock[g]) < 0.6 + normal.stock[g] * 0.25), "goods the town only consumes are not inflated by a boom");
+  assert.ok(Object.values(bust.stock).every((q) => q >= 0), "no negative stock");
+
+  // mood starts: the stated rate, boomtowns only go bust, and the shelves change at once
+  economy.TUNING.moodPerDay = saved.moodPerDay;
+  const days = STEP_MS / MS_PER_GAME_DAY;
+  let starts = 0, eligible = 0, boomtownKinds = new Set(), kinds = new Set();
+  for (let run = 0; run < 60; run++) {
+    const st = makeState({ lastTick_ms: 10_000_000, market_ms: 10_000_000 });
+    const r = mulberry32(run + 500);
+    let t = 10_000_000;
+    for (let step = 0; step < 6; step++) {
+      const free = Object.keys(st.towns).filter((id) => !(st.towns[id].mood && st.towns[id].mood.until_ms > t + STEP_MS));
+      t += STEP_MS; economy.tick(st, t, r);
+      for (const id of free) {
+        if (statusMod.isBoomtown(id)) { if (st.towns[id].mood) boomtownKinds.add(st.towns[id].mood.kind); continue; }
+        eligible += 1;
+        const m = st.towns[id].mood;
+        if (m && m.until_ms > t) { starts += 1; kinds.add(m.kind); assert.ok(m.until_ms - t >= economy.TUNING.moodMinDays * MS_PER_GAME_DAY - 1 && m.until_ms - t <= economy.TUNING.moodMaxDays * MS_PER_GAME_DAY + 1, "duration within range"); }
+      }
+    }
+  }
+  const rate = starts / (eligible * days);
+  assert.ok(rate > 0.02 && rate < 0.04, `mood start rate per town-game-day should be near ${saved.moodPerDay}, got ${rate.toFixed(4)}`);
+  assert.deepEqual([...kinds].sort(), ["boom", "bust"], "both kinds happen");
+  assert.ok([...boomtownKinds].every((k) => k === "bust"), "a boomtown can only go bust");
+
+  // onset, with a random source that always rolls "yes", the lowest kind roll and the shortest length:
+  // ordinary towns boom for 4 game-days, boomtowns can only go bust, and a bust empties the shelves at once
+  economy.TUNING.moodPerDay = 0.03;
+  const calm = makeState({ lastTick_ms: 10_000_000, market_ms: 10_000_000 });
+  const control = makeState({ lastTick_ms: 10_000_000, market_ms: 10_000_000 });
+  const T1 = 10_000_000 + STEP_MS;
+  economy.tick(calm, T1, () => 0);
+  economy.tick(control, T1, () => 0.999);
+  assert.equal(calm.towns[TOWN].mood.kind, "boom");
+  assert.equal(calm.towns[TOWN].mood.until_ms, T1 + economy.TUNING.moodMinDays * MS_PER_GAME_DAY);
+  assert.equal(calm.towns.deadwood.mood.kind, "bust", "a boomtown can only go bust");
+  assert.equal(control.towns[TOWN].mood, undefined, "no roll, no mood");
+  assert.ok(sum(calm.towns.deadwood.stock) < sum(control.towns.deadwood.stock) * 0.6, "bust onset: the shelves drop at once");
+  assert.equal(statusMod.townStatus(calm, "deadwood", T1), "bust");
+
+  Object.assign(economy.TUNING, saved);
+  economy.TUNING.marketStepMs = 0;
+  console.log(`moods OK: boom x${bb.toFixed(2)}/x${bs.toFixed(2)}, bust x${ub.toFixed(2)}/x${us.toFixed(2)}, start rate ${rate.toFixed(3)}`);
+}

@@ -1,5 +1,6 @@
 import { GAME_MIN_PER_REAL_SEC } from "./config.js";
 import { skillBonus } from "./progression.js";
+import { townStatus, isBoomtown } from "./status.js";
 
 const MS_PER_GAME_DAY = (24 * 60 * 1000) / GAME_MIN_PER_REAL_SEC;
 
@@ -47,7 +48,24 @@ export const TUNING = {
   driftK: 0.3,      // per game-day pull of stock toward its baseline (regional trade refilling shelves)
   marketStepMs: 5 * 60 * 1000, // town stock, spoilage and shocks change in one step per this many REAL ms (0 = every tick)
   shockPerDay: 0.08,           // chance per town per game-day of a market shock
+  // Town moods (see status.js). A mood changes the whole town's price level and how full its shelves are.
+  moodPerDay: 0.03,            // chance per town per game-day that a boom or bust begins (half of that for boomtowns, which can only go bust)
+  moodMinDays: 4,              // a mood lasts this many game-days at least ...
+  moodMaxDays: 8,              // ... and at most
+  boomPrice: 1.25,             // boom: every price (what you pay and what you are paid) is this much higher
+  bustPrice: 0.7,              // bust: every price is this much lower
+  boomStock: 1.6,              // boom: goods the town produces stock up to this many times the normal level
+  bustStock: 0.3,              // bust: every good stocks up to only this share of the normal level
+  boomOnset: 1.4,              // when a boom begins, producers' shelves jump by this much at once
+  bustOnset: 0.4,              // when a bust begins, every shelf drops to this share at once
 };
+
+/** Price level and shelf size for a town's current status: { price, stock(prodUnits) }. */
+function moodEffects(status, prod) {
+  if (status === "boom") return { price: TUNING.boomPrice, stock: prod > 0 ? TUNING.boomStock : 1 };
+  if (status === "bust") return { price: TUNING.bustPrice, stock: TUNING.bustStock };
+  return { price: 1, stock: 1 };
+}
 
 function getStockAndDemand(state, townId, goodId) {
   const townState = state?.towns?.[townId];
@@ -57,8 +75,10 @@ function getStockAndDemand(state, townId, goodId) {
   const rates = economyByTown?.[townId]?.[goodId] || {};
   const prod = (Number(rates.prod) || 0) * TUNING.volume;
   const cons = (Number(rates.cons) || 0) * TUNING.volume;
-  const baselineStock = Math.max(TUNING.depthFloor, (prod + cons) * 4);
-  const demandPressure = cons > prod ? 1 + Math.min(TUNING.demandCap, (cons - prod) / Math.max(1, baselineStock)) : 1;
+  const normalBaseline = Math.max(TUNING.depthFloor, (prod + cons) * 4);
+  // the mood scales the shelves, so the price ratio below stays neutral and the mood sets the price level
+  const baselineStock = normalBaseline * moodEffects(townStatus(state, townId, state?.lastTick_ms), prod).stock;
+  const demandPressure = cons > prod ? 1 + Math.min(TUNING.demandCap, (cons - prod) / Math.max(1, normalBaseline)) : 1;
   return { stock, prod, cons, baselineStock, demandPressure };
 }
 
@@ -90,7 +110,8 @@ export function getPrice(state, townId, goodId, side = "buy") {
   const skillAdj = getBargainingDiscountOrBonus(state);
   const sideMult = side === "sell" ? Math.max(0.4, TUNING.sellMult + skillAdj) : Math.max(0.75, 1.0 - skillAdj * 0.5);
 
-  const rawPrice = basePrice * clampedRatio * demandPressure * shockMult * sideMult;
+  const moodMult = moodEffects(townStatus(state, townId, state?.lastTick_ms), 0).price;
+  const rawPrice = basePrice * clampedRatio * demandPressure * shockMult * moodMult * sideMult;
   return Math.max(1, Math.round(rawPrice));
 }
 
@@ -117,6 +138,7 @@ function getActiveSpoilMult(state, now) {
 }
 
 function pruneExpiredShocks(townState, now) {
+  if (townState.mood && !(Number(townState.mood.until_ms) > now)) delete townState.mood;
   if (!townState.shock || typeof townState.shock !== "object") {
     townState.shock = {};
     return;
@@ -125,6 +147,27 @@ function pruneExpiredShocks(townState, now) {
     const untilMs = Number(shock?.until_ms) || 0;
     if (untilMs <= now) {
       delete townState.shock[goodId];
+    }
+  }
+}
+
+// Maybe start a boom or bust. Chance is scaled to the game time since the last market step. Boomtowns are
+// already booming, so for them it can only be a bust, at half the rate. The shelves change at once.
+function maybeStartMood(townId, townState, now, rng, days) {
+  if (!rng) return;
+  const cur = townState.mood;
+  if (cur && Number(cur.until_ms) > now) return;
+  const tagged = isBoomtown(townId);
+  const p = (1 - Math.pow(1 - TUNING.moodPerDay, days)) * (tagged ? 0.5 : 1);
+  if (rng() >= p) return;
+  const kind = tagged ? "bust" : (rng() < 0.5 ? "boom" : "bust");
+  const span = TUNING.moodMinDays + rng() * (TUNING.moodMaxDays - TUNING.moodMinDays);
+  townState.mood = { kind, until_ms: now + span * MS_PER_GAME_DAY };
+  for (const [goodId, rates] of Object.entries(economyByTown[townId] || {})) {
+    const prod = Number(rates?.prod) || 0;
+    const f = kind === "bust" ? TUNING.bustOnset : (prod > 0 ? TUNING.boomOnset : 1);
+    if (f !== 1 && townState.stock && Number(townState.stock[goodId]) > 0) {
+      townState.stock[goodId] = Math.round(Number(townState.stock[goodId]) * f * 100) / 100;
     }
   }
 }
@@ -200,6 +243,8 @@ export function tick(state, now, rng) {
     }
     pruneExpiredShocks(townState, currentNow);
     if (!marketDue) continue;
+    maybeStartMood(townId, townState, currentNow, rng, marketDays);
+    const status = townStatus(state, townId, currentNow);
 
     for (const [goodId, rates] of Object.entries(econ || {})) {
       const good = goodsById.get(goodId);
@@ -211,9 +256,11 @@ export function tick(state, now, rng) {
       // Bounded stock model: net production plus regional trade pulling stock
       // toward a baseline. Exact solution of dq/dt = (prod-cons) + K*(base-q),
       // so any elapsed time (including offline) stays stable.
-      const baseline = Math.max(TUNING.depthFloor, (prod + cons) * 4);
-      const cap = Math.max(baseline * 2, prod * 20);
-      const qEq = baseline + (prod - cons) / TUNING.driftK;
+      const shelf = moodEffects(status, prod).stock; // a bust empties the shelves, a boom fills producers'
+      const baseline = Math.max(TUNING.depthFloor, (prod + cons) * 4) * shelf;
+      const cap = Math.max(baseline * 2, prod * 20 * shelf);
+      const consShelf = status === "bust" ? TUNING.bustStock : 1; // in a bust people also buy much less
+      const qEq = baseline + (prod * shelf - cons * consShelf) / TUNING.driftK;
       qty = qEq + (qty - qEq) * Math.exp(-TUNING.driftK * marketDays);
       qty = Math.min(cap, Math.max(0, qty));
 

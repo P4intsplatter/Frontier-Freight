@@ -25,7 +25,7 @@
       "cons": 1.44
     },
     "trail_mules": {
-      "prod": 0.84,
+      "prod": 0.72,
       "cons": 0.84
     },
     "iron_ore": {
@@ -65,7 +65,7 @@
       "cons": 1.56
     },
     "wool_blankets": {
-      "prod": 0.72,
+      "prod": 0.6,
       "cons": 0.84
     },
     "silk_ribbons": {
@@ -119,7 +119,7 @@
   },
   "yankton": {
     "cornmeal": {
-      "prod": 0.96,
+      "prod": 0.72,
       "cons": 1.8
     },
     "salt_pork": {
@@ -253,7 +253,7 @@
       "cons": 1.68
     },
     "cornmeal": {
-      "prod": 0.72,
+      "prod": 0.24,
       "cons": 2.28
     },
     "salt_pork": {
@@ -367,11 +367,11 @@
   },
   "fargo": {
     "hard_tack": {
-      "prod": 1.08,
+      "prod": 0.24,
       "cons": 0
     },
     "cornmeal": {
-      "prod": 1.56,
+      "prod": 0.36,
       "cons": 0.24
     },
     "salt_pork": {
@@ -379,11 +379,11 @@
       "cons": 0.12
     },
     "dried_beans": {
-      "prod": 1.44,
+      "prod": 0.36,
       "cons": 0.24
     },
     "canned_peaches": {
-      "prod": 0.48,
+      "prod": 0.12,
       "cons": 0
     },
     "draft_oxen": {
@@ -447,7 +447,7 @@
       "cons": 0.12
     },
     "bituminous_coal": {
-      "prod": 0.84,
+      "prod": 1.08,
       "cons": 1.32
     },
     "kerosene_drums": {
@@ -551,19 +551,19 @@
       "cons": 0.96
     },
     "trail_mules": {
-      "prod": 1.08,
+      "prod": 1.2,
       "cons": 0.36
     },
     "draft_oxen": {
-      "prod": 1.08,
+      "prod": 1.2,
       "cons": 0.24
     },
     "range_cattle": {
-      "prod": 3,
+      "prod": 3.48,
       "cons": 2.16
     },
     "breeding_horses": {
-      "prod": 0.72,
+      "prod": 0.84,
       "cons": 0.24
     },
     "iron_ore": {
@@ -603,7 +603,7 @@
       "cons": 1.32
     },
     "wool_blankets": {
-      "prod": 0.84,
+      "prod": 0.96,
       "cons": 0.36
     },
     "silk_ribbons": {
@@ -685,19 +685,19 @@
       "cons": 0.48
     },
     "trail_mules": {
-      "prod": 0.96,
+      "prod": 1.08,
       "cons": 0.36
     },
     "draft_oxen": {
-      "prod": 0.96,
+      "prod": 1.08,
       "cons": 0.24
     },
     "range_cattle": {
-      "prod": 2.52,
+      "prod": 2.88,
       "cons": 1.8
     },
     "breeding_horses": {
-      "prod": 0.6,
+      "prod": 0.72,
       "cons": 0.12
     },
     "iron_ore": {
@@ -713,19 +713,19 @@
       "cons": 0.72
     },
     "pine_timber": {
-      "prod": 3.12,
+      "prod": 1.92,
       "cons": 1.32
     },
     "cedar_shingles": {
-      "prod": 2.04,
+      "prod": 1.2,
       "cons": 0
     },
     "wagon_spokes": {
-      "prod": 0.96,
+      "prod": 0.6,
       "cons": 0.72
     },
     "redwood_planks": {
-      "prod": 0.84,
+      "prod": 0.12,
       "cons": 0
     },
     "denim_bolts": {
@@ -765,7 +765,7 @@
       "cons": 2.52
     },
     "charcoal_sacks": {
-      "prod": 1.8,
+      "prod": 1.08,
       "cons": 0
     },
     "kerosene_drums": {
@@ -893,7 +893,7 @@
       "cons": 0.48
     },
     "trail_mules": {
-      "prod": 0.48,
+      "prod": 0.36,
       "cons": 0.48
     },
     "iron_ore": {
@@ -999,7 +999,7 @@
       "cons": 0.96
     },
     "trail_mules": {
-      "prod": 0.72,
+      "prod": 0.6,
       "cons": 0.72
     },
     "iron_ore": {
@@ -1087,7 +1087,7 @@
       "cons": 0.48
     },
     "bituminous_coal": {
-      "prod": 1.08,
+      "prod": 0.84,
       "cons": 1.44
     },
     "charcoal_sacks": {
@@ -1113,7 +1113,7 @@
       "cons": 1.44
     },
     "cornmeal": {
-      "prod": 0.72,
+      "prod": 0.12,
       "cons": 2.04
     },
     "salt_pork": {
@@ -1199,11 +1199,11 @@
   },
   "boise": {
     "hard_tack": {
-      "prod": 1.8,
+      "prod": 1.2,
       "cons": 3
     },
     "cornmeal": {
-      "prod": 2.64,
+      "prod": 1.68,
       "cons": 1.44
     },
     "salt_pork": {
@@ -1211,7 +1211,7 @@
       "cons": 2.76
     },
     "dried_beans": {
-      "prod": 2.4,
+      "prod": 1.56,
       "cons": 2.64
     },
     "coffee_beans": {
@@ -1219,7 +1219,7 @@
       "cons": 0.72
     },
     "canned_peaches": {
-      "prod": 0.72,
+      "prod": 0.48,
       "cons": 0.72
     },
     "trail_mules": {
@@ -1227,7 +1227,7 @@
       "cons": 0.6
     },
     "draft_oxen": {
-      "prod": 0.6,
+      "prod": 0.72,
       "cons": 0.36
     },
     "breeding_horses": {
@@ -1331,7 +1331,7 @@
       "cons": 0.36
     },
     "bituminous_coal": {
-      "prod": 0.84,
+      "prod": 0.6,
       "cons": 0.96
     },
     "charcoal_sacks": {
@@ -1445,7 +1445,7 @@
       "cons": 0.72
     },
     "bituminous_coal": {
-      "prod": 0.72,
+      "prod": 0.48,
       "cons": 0.96
     },
     "charcoal_sacks": {
@@ -1487,11 +1487,11 @@
       "cons": 2.16
     },
     "trail_mules": {
-      "prod": 1.56,
+      "prod": 1.8,
       "cons": 1.56
     },
     "draft_oxen": {
-      "prod": 1.92,
+      "prod": 2.28,
       "cons": 1.32
     },
     "range_cattle": {
@@ -1543,7 +1543,7 @@
       "cons": 5.16
     },
     "wool_blankets": {
-      "prod": 1.44,
+      "prod": 1.68,
       "cons": 1.68
     },
     "silk_ribbons": {
@@ -1609,11 +1609,11 @@
   },
   "ogden": {
     "hard_tack": {
-      "prod": 3.12,
+      "prod": 3,
       "cons": 0
     },
     "cornmeal": {
-      "prod": 4.44,
+      "prod": 4.32,
       "cons": 0.72
     },
     "salt_pork": {
@@ -1621,7 +1621,7 @@
       "cons": 0.48
     },
     "dried_beans": {
-      "prod": 4.2,
+      "prod": 4.08,
       "cons": 0.72
     },
     "coffee_beans": {
@@ -1629,15 +1629,15 @@
       "cons": 1.08
     },
     "canned_peaches": {
-      "prod": 1.32,
+      "prod": 1.2,
       "cons": 0
     },
     "trail_mules": {
-      "prod": 0.84,
+      "prod": 0.96,
       "cons": 0.84
     },
     "draft_oxen": {
-      "prod": 1.08,
+      "prod": 1.2,
       "cons": 0.72
     },
     "range_cattle": {
@@ -1677,7 +1677,7 @@
       "cons": 2.76
     },
     "wool_blankets": {
-      "prod": 0.72,
+      "prod": 0.84,
       "cons": 0.96
     },
     "picks_shovels": {
@@ -1747,7 +1747,7 @@
       "cons": 2.4
     },
     "trail_mules": {
-      "prod": 1.8,
+      "prod": 2.04,
       "cons": 1.8
     },
     "range_cattle": {
@@ -1795,7 +1795,7 @@
       "cons": 3.24
     },
     "wool_blankets": {
-      "prod": 1.56,
+      "prod": 1.8,
       "cons": 1.92
     },
     "silk_ribbons": {
@@ -1991,19 +1991,19 @@
       "cons": 0.84
     },
     "trail_mules": {
-      "prod": 1.8,
+      "prod": 2.04,
       "cons": 1.08
     },
     "draft_oxen": {
-      "prod": 1.08,
+      "prod": 1.32,
       "cons": 0.24
     },
     "range_cattle": {
-      "prod": 3.12,
+      "prod": 3.6,
       "cons": 2.28
     },
     "breeding_horses": {
-      "prod": 0.72,
+      "prod": 0.84,
       "cons": 0.24
     },
     "iron_ore": {
@@ -2035,7 +2035,7 @@
       "cons": 2.4
     },
     "wool_blankets": {
-      "prod": 1.44,
+      "prod": 1.68,
       "cons": 1.08
     },
     "picks_shovels": {
@@ -2085,7 +2085,7 @@
   },
   "omaha": {
     "cornmeal": {
-      "prod": 3,
+      "prod": 2.88,
       "cons": 5.16
     },
     "salt_pork": {
@@ -2177,7 +2177,7 @@
       "cons": 0.96
     },
     "bituminous_coal": {
-      "prod": 5.16,
+      "prod": 6.72,
       "cons": 12.6
     },
     "kerosene_drums": {
@@ -2211,19 +2211,19 @@
       "cons": 0.6
     },
     "trail_mules": {
-      "prod": 0.6,
+      "prod": 0.72,
       "cons": 0.72
     },
     "draft_oxen": {
-      "prod": 0.6,
+      "prod": 0.72,
       "cons": 0.12
     },
     "range_cattle": {
-      "prod": 1.8,
+      "prod": 2.04,
       "cons": 1.32
     },
     "breeding_horses": {
-      "prod": 0.36,
+      "prod": 0.48,
       "cons": 0.48
     },
     "iron_ore": {
@@ -2255,7 +2255,7 @@
       "cons": 0.84
     },
     "wool_blankets": {
-      "prod": 0.48,
+      "prod": 0.6,
       "cons": 0.72
     },
     "picks_shovels": {
@@ -2337,7 +2337,7 @@
       "cons": 0.12
     },
     "range_cattle": {
-      "prod": 1.8,
+      "prod": 2.16,
       "cons": 1.32
     },
     "breeding_horses": {
@@ -2377,7 +2377,7 @@
       "cons": 0.84
     },
     "wool_blankets": {
-      "prod": 0.48,
+      "prod": 0.6,
       "cons": 0.72
     },
     "silk_ribbons": {
@@ -2463,19 +2463,19 @@
       "cons": 0
     },
     "trail_mules": {
-      "prod": 1.32,
+      "prod": 1.44,
       "cons": 0.48
     },
     "draft_oxen": {
-      "prod": 2.28,
+      "prod": 2.64,
       "cons": 0.96
     },
     "range_cattle": {
-      "prod": 3.6,
+      "prod": 4.08,
       "cons": 2.52
     },
     "breeding_horses": {
-      "prod": 0.84,
+      "prod": 0.96,
       "cons": 0.24
     },
     "iron_ore": {
@@ -2511,7 +2511,7 @@
       "cons": 2.76
     },
     "wool_blankets": {
-      "prod": 0.96,
+      "prod": 1.08,
       "cons": 0.36
     },
     "picks_shovels": {
@@ -2565,19 +2565,19 @@
       "cons": 0.96
     },
     "trail_mules": {
-      "prod": 2.04,
+      "prod": 2.28,
       "cons": 1.2
     },
     "draft_oxen": {
-      "prod": 1.2,
+      "prod": 1.44,
       "cons": 0.36
     },
     "range_cattle": {
-      "prod": 3.48,
+      "prod": 3.96,
       "cons": 2.52
     },
     "breeding_horses": {
-      "prod": 0.84,
+      "prod": 0.96,
       "cons": 0.24
     },
     "iron_ore": {
@@ -2609,7 +2609,7 @@
       "cons": 2.64
     },
     "wool_blankets": {
-      "prod": 1.68,
+      "prod": 1.92,
       "cons": 1.2
     },
     "picks_shovels": {
@@ -2679,19 +2679,19 @@
       "cons": 4.2
     },
     "trail_mules": {
-      "prod": 3.96,
+      "prod": 4.56,
       "cons": 4.32
     },
     "draft_oxen": {
-      "prod": 2.52,
+      "prod": 2.88,
       "cons": 0.6
     },
     "range_cattle": {
-      "prod": 6.84,
+      "prod": 7.8,
       "cons": 0
     },
     "breeding_horses": {
-      "prod": 1.56,
+      "prod": 1.92,
       "cons": 1.8
     },
     "lead_galena": {
@@ -2707,7 +2707,7 @@
       "cons": 5.28
     },
     "wool_blankets": {
-      "prod": 3.24,
+      "prod": 3.72,
       "cons": 4.44
     },
     "barbed_wire": {
@@ -2749,11 +2749,11 @@
   },
   "el_paso": {
     "hard_tack": {
-      "prod": 1.2,
+      "prod": 0.6,
       "cons": 1.2
     },
     "cornmeal": {
-      "prod": 1.8,
+      "prod": 0.84,
       "cons": 0.96
     },
     "salt_pork": {
@@ -2761,7 +2761,7 @@
       "cons": 1.2
     },
     "dried_beans": {
-      "prod": 1.68,
+      "prod": 0.84,
       "cons": 1.08
     },
     "coffee_beans": {
@@ -2769,11 +2769,11 @@
       "cons": 0.96
     },
     "canned_peaches": {
-      "prod": 0.48,
+      "prod": 0.24,
       "cons": 0
     },
     "trail_mules": {
-      "prod": 0.36,
+      "prod": 0.24,
       "cons": 0.72
     },
     "draft_oxen": {
@@ -2805,7 +2805,7 @@
       "cons": 1.08
     },
     "wool_blankets": {
-      "prod": 0.36,
+      "prod": 0.24,
       "cons": 0.84
     },
     "picks_shovels": {
@@ -2907,7 +2907,7 @@
       "cons": 2.04
     },
     "redwood_planks": {
-      "prod": 1.44,
+      "prod": 0.24,
       "cons": 2.52
     },
     "canvas_bolt": {
@@ -2967,7 +2967,7 @@
       "cons": 1.32
     },
     "bituminous_coal": {
-      "prod": 4.68,
+      "prod": 6,
       "cons": 7.32
     },
     "kerosene_drums": {
@@ -3013,7 +3013,7 @@
       "cons": 1.2
     },
     "trail_mules": {
-      "prod": 0.96,
+      "prod": 0.72,
       "cons": 2.04
     },
     "breeding_horses": {
@@ -3049,7 +3049,7 @@
       "cons": 1.68
     },
     "wool_blankets": {
-      "prod": 0.84,
+      "prod": 0.6,
       "cons": 2.16
     },
     "silk_ribbons": {
@@ -3103,11 +3103,11 @@
   },
   "albuquerque": {
     "hard_tack": {
-      "prod": 1.92,
+      "prod": 0.96,
       "cons": 0
     },
     "cornmeal": {
-      "prod": 2.76,
+      "prod": 1.32,
       "cons": 1.68
     },
     "salt_pork": {
@@ -3115,7 +3115,7 @@
       "cons": 0.36
     },
     "dried_beans": {
-      "prod": 2.52,
+      "prod": 1.2,
       "cons": 1.44
     },
     "coffee_beans": {
@@ -3123,23 +3123,23 @@
       "cons": 0.6
     },
     "canned_peaches": {
-      "prod": 0.84,
+      "prod": 0.36,
       "cons": 0
     },
     "trail_mules": {
-      "prod": 1.32,
+      "prod": 1.08,
       "cons": 0.84
     },
     "draft_oxen": {
-      "prod": 1.44,
+      "prod": 1.2,
       "cons": 0.6
     },
     "range_cattle": {
-      "prod": 2.28,
+      "prod": 1.8,
       "cons": 0
     },
     "breeding_horses": {
-      "prod": 0.6,
+      "prod": 0.48,
       "cons": 0.12
     },
     "cedar_shingles": {
@@ -3159,7 +3159,7 @@
       "cons": 2.52
     },
     "wool_blankets": {
-      "prod": 1.08,
+      "prod": 0.84,
       "cons": 0.84
     },
     "picks_shovels": {
@@ -3221,19 +3221,19 @@
       "cons": 0.72
     },
     "trail_mules": {
-      "prod": 0.72,
+      "prod": 0.6,
       "cons": 0.24
     },
     "draft_oxen": {
-      "prod": 0.72,
+      "prod": 0.6,
       "cons": 0.12
     },
     "range_cattle": {
-      "prod": 1.92,
+      "prod": 1.56,
       "cons": 0
     },
     "breeding_horses": {
-      "prod": 0.48,
+      "prod": 0.36,
       "cons": 0.12
     },
     "iron_ore": {
@@ -3355,7 +3355,7 @@
       "cons": 1.2
     },
     "trail_mules": {
-      "prod": 0.84,
+      "prod": 0.72,
       "cons": 1.92
     },
     "breeding_horses": {
@@ -3399,7 +3399,7 @@
       "cons": 1.56
     },
     "wool_blankets": {
-      "prod": 0.84,
+      "prod": 0.6,
       "cons": 2.16
     },
     "silk_ribbons": {
@@ -3521,19 +3521,19 @@
       "cons": 0
     },
     "pine_timber": {
-      "prod": 2.64,
+      "prod": 2.88,
       "cons": 1.32
     },
     "cedar_shingles": {
-      "prod": 1.68,
+      "prod": 1.8,
       "cons": 0
     },
     "wagon_spokes": {
-      "prod": 0.84,
+      "prod": 0.96,
       "cons": 0
     },
     "redwood_planks": {
-      "prod": 0.72,
+      "prod": 0.12,
       "cons": 0
     },
     "canvas_bolt": {
@@ -3577,11 +3577,11 @@
       "cons": 0.6
     },
     "bituminous_coal": {
-      "prod": 0.72,
+      "prod": 0.48,
       "cons": 0.96
     },
     "charcoal_sacks": {
-      "prod": 1.44,
+      "prod": 1.68,
       "cons": 1.32
     },
     "kerosene_drums": {
@@ -3607,7 +3607,7 @@
       "cons": 1.44
     },
     "cornmeal": {
-      "prod": 0.6,
+      "prod": 0.36,
       "cons": 1.92
     },
     "salt_pork": {
@@ -3651,7 +3651,7 @@
       "cons": 0.72
     },
     "wool_blankets": {
-      "prod": 0.36,
+      "prod": 0.24,
       "cons": 0.96
     },
     "assay_scales": {
@@ -3797,7 +3797,7 @@
       "cons": 0.84
     },
     "bituminous_coal": {
-      "prod": 7.32,
+      "prod": 5.16,
       "cons": 10.68
     },
     "charcoal_sacks": {
@@ -3863,19 +3863,19 @@
       "cons": 0.24
     },
     "pine_timber": {
-      "prod": 4.2,
+      "prod": 4.56,
       "cons": 1.8
     },
     "cedar_shingles": {
-      "prod": 2.64,
+      "prod": 2.88,
       "cons": 0
     },
     "wagon_spokes": {
-      "prod": 1.32,
+      "prod": 1.44,
       "cons": 0.84
     },
     "redwood_planks": {
-      "prod": 1.08,
+      "prod": 1.68,
       "cons": 0.84
     },
     "denim_bolts": {
@@ -3927,11 +3927,11 @@
       "cons": 0.84
     },
     "bituminous_coal": {
-      "prod": 2.04,
+      "prod": 1.44,
       "cons": 3.24
     },
     "charcoal_sacks": {
-      "prod": 2.4,
+      "prod": 2.64,
       "cons": 0
     },
     "kerosene_drums": {
@@ -3961,15 +3961,15 @@
       "cons": 1.8
     },
     "trail_mules": {
-      "prod": 0.6,
+      "prod": 0.48,
       "cons": 0.24
     },
     "draft_oxen": {
-      "prod": 0.6,
+      "prod": 0.48,
       "cons": 0.12
     },
     "range_cattle": {
-      "prod": 1.68,
+      "prod": 1.32,
       "cons": 1.2
     },
     "breeding_horses": {
@@ -4009,7 +4009,7 @@
       "cons": 0.72
     },
     "wool_blankets": {
-      "prod": 0.48,
+      "prod": 0.36,
       "cons": 0.12
     },
     "picks_shovels": {
@@ -4045,7 +4045,7 @@
       "cons": 0.24
     },
     "bituminous_coal": {
-      "prod": 1.68,
+      "prod": 1.08,
       "cons": 2.4
     },
     "charcoal_sacks": {
@@ -4183,7 +4183,7 @@
       "cons": 2.04
     },
     "bituminous_coal": {
-      "prod": 4.8,
+      "prod": 3.36,
       "cons": 11.64
     },
     "kerosene_drums": {
@@ -4257,7 +4257,7 @@
       "cons": 3.24
     },
     "redwood_planks": {
-      "prod": 2.4,
+      "prod": 3.6,
       "cons": 4.08
     },
     "canvas_bolt": {
@@ -4317,7 +4317,7 @@
       "cons": 2.16
     },
     "bituminous_coal": {
-      "prod": 7.56,
+      "prod": 5.28,
       "cons": 11.76
     },
     "kerosene_drums": {
@@ -4363,19 +4363,19 @@
       "cons": 0.72
     },
     "trail_mules": {
-      "prod": 1.92,
+      "prod": 2.16,
       "cons": 0.72
     },
     "draft_oxen": {
-      "prod": 3.24,
+      "prod": 3.72,
       "cons": 1.44
     },
     "range_cattle": {
-      "prod": 5.16,
+      "prod": 5.88,
       "cons": 3.72
     },
     "breeding_horses": {
-      "prod": 1.2,
+      "prod": 1.44,
       "cons": 0.36
     },
     "iron_ore": {
@@ -4411,7 +4411,7 @@
       "cons": 2.28
     },
     "redwood_planks": {
-      "prod": 1.08,
+      "prod": 0.24,
       "cons": 1.8
     },
     "canvas_bolt": {
@@ -4423,7 +4423,7 @@
       "cons": 3.96
     },
     "wool_blankets": {
-      "prod": 1.44,
+      "prod": 1.56,
       "cons": 0.48
     },
     "silk_ribbons": {
@@ -4463,7 +4463,7 @@
       "cons": 0.96
     },
     "bituminous_coal": {
-      "prod": 3.24,
+      "prod": 2.28,
       "cons": 5.16
     },
     "kerosene_drums": {
@@ -4529,19 +4529,19 @@
       "cons": 0
     },
     "pine_timber": {
-      "prod": 1.68,
+      "prod": 2.4,
       "cons": 1.56
     },
     "cedar_shingles": {
-      "prod": 1.08,
+      "prod": 1.56,
       "cons": 0
     },
     "wagon_spokes": {
-      "prod": 0.6,
+      "prod": 0.72,
       "cons": 0.36
     },
     "redwood_planks": {
-      "prod": 0.48,
+      "prod": 0.72,
       "cons": 0
     },
     "denim_bolts": {
@@ -4577,11 +4577,11 @@
       "cons": 0.12
     },
     "bituminous_coal": {
-      "prod": 1.32,
+      "prod": 0.96,
       "cons": 1.92
     },
     "charcoal_sacks": {
-      "prod": 0.96,
+      "prod": 1.32,
       "cons": 0.84
     },
     "kerosene_drums": {
@@ -4599,7 +4599,7 @@
       "cons": 2.88
     },
     "cornmeal": {
-      "prod": 2.28,
+      "prod": 1.8,
       "cons": 4.08
     },
     "salt_pork": {
@@ -4615,7 +4615,7 @@
       "cons": 3.96
     },
     "canned_peaches": {
-      "prod": 2.64,
+      "prod": 2.04,
       "cons": 0.84
     },
     "trail_mules": {
@@ -4643,7 +4643,7 @@
       "cons": 0
     },
     "redwood_planks": {
-      "prod": 3.48,
+      "prod": 0.72,
       "cons": 2.16
     },
     "canvas_bolt": {
@@ -4725,7 +4725,7 @@
   },
   "the_dalles": {
     "cornmeal": {
-      "prod": 0.84,
+      "prod": 0.72,
       "cons": 2.76
     },
     "salt_pork": {
@@ -4835,15 +4835,15 @@
       "cons": 0.36
     },
     "trail_mules": {
-      "prod": 0.6,
+      "prod": 0.48,
       "cons": 0.24
     },
     "draft_oxen": {
-      "prod": 0.6,
+      "prod": 0.48,
       "cons": 0.12
     },
     "range_cattle": {
-      "prod": 1.56,
+      "prod": 1.32,
       "cons": 0
     },
     "breeding_horses": {
@@ -4871,19 +4871,19 @@
       "cons": 0
     },
     "pine_timber": {
-      "prod": 1.92,
+      "prod": 2.16,
       "cons": 0.96
     },
     "cedar_shingles": {
-      "prod": 1.2,
+      "prod": 1.44,
       "cons": 0
     },
     "wagon_spokes": {
-      "prod": 0.6,
+      "prod": 0.72,
       "cons": 0
     },
     "redwood_planks": {
-      "prod": 0.48,
+      "prod": 0.12,
       "cons": 0
     },
     "denim_bolts": {
@@ -4923,11 +4923,11 @@
       "cons": 0.48
     },
     "bituminous_coal": {
-      "prod": 0.6,
+      "prod": 0.36,
       "cons": 0.72
     },
     "charcoal_sacks": {
-      "prod": 1.08,
+      "prod": 1.2,
       "cons": 0.96
     },
     "kerosene_drums": {
@@ -4961,11 +4961,11 @@
       "cons": 1.68
     },
     "canned_peaches": {
-      "prod": 1.08,
+      "prod": 0.84,
       "cons": 0.36
     },
     "trail_mules": {
-      "prod": 0.6,
+      "prod": 0.36,
       "cons": 0.6
     },
     "silver_bullion": {
@@ -4977,19 +4977,19 @@
       "cons": 0.36
     },
     "pine_timber": {
-      "prod": 3.48,
+      "prod": 4.8,
       "cons": 0
     },
     "cedar_shingles": {
-      "prod": 2.16,
+      "prod": 3.12,
       "cons": 0
     },
     "wagon_spokes": {
-      "prod": 1.08,
+      "prod": 1.56,
       "cons": 0
     },
     "redwood_planks": {
-      "prod": 1.44,
+      "prod": 0.24,
       "cons": 0.96
     },
     "canvas_bolt": {
@@ -5001,7 +5001,7 @@
       "cons": 1.08
     },
     "wool_blankets": {
-      "prod": 0.6,
+      "prod": 0.24,
       "cons": 0.6
     },
     "silk_ribbons": {
@@ -5045,7 +5045,7 @@
       "cons": 0.24
     },
     "charcoal_sacks": {
-      "prod": 1.92,
+      "prod": 2.76,
       "cons": 0
     },
     "kerosene_drums": {
@@ -5067,11 +5067,11 @@
   },
   "walla_walla": {
     "hard_tack": {
-      "prod": 2.28,
+      "prod": 0.72,
       "cons": 2.28
     },
     "cornmeal": {
-      "prod": 3.36,
+      "prod": 0.96,
       "cons": 1.8
     },
     "salt_pork": {
@@ -5079,7 +5079,7 @@
       "cons": 2.16
     },
     "dried_beans": {
-      "prod": 3.12,
+      "prod": 0.96,
       "cons": 2.04
     },
     "coffee_beans": {
@@ -5087,15 +5087,15 @@
       "cons": 1.8
     },
     "canned_peaches": {
-      "prod": 0.96,
+      "prod": 0.24,
       "cons": 0
     },
     "trail_mules": {
-      "prod": 0.6,
+      "prod": 0.72,
       "cons": 1.44
     },
     "draft_oxen": {
-      "prod": 0.72,
+      "prod": 0.84,
       "cons": 0.48
     },
     "breeding_horses": {
@@ -5123,7 +5123,7 @@
       "cons": 2.04
     },
     "wool_blankets": {
-      "prod": 0.6,
+      "prod": 0.72,
       "cons": 1.56
     },
     "picks_shovels": {
@@ -5189,7 +5189,7 @@
       "cons": 0.6
     },
     "canned_peaches": {
-      "prod": 0.72,
+      "prod": 0.6,
       "cons": 0.84
     },
     "copper_ingots": {
@@ -5205,19 +5205,19 @@
       "cons": 0.36
     },
     "pine_timber": {
-      "prod": 2.28,
+      "prod": 3.24,
       "cons": 0
     },
     "cedar_shingles": {
-      "prod": 1.44,
+      "prod": 2.04,
       "cons": 0
     },
     "wagon_spokes": {
-      "prod": 0.72,
+      "prod": 1.08,
       "cons": 0
     },
     "redwood_planks": {
-      "prod": 0.96,
+      "prod": 0.24,
       "cons": 1.08
     },
     "denim_bolts": {
@@ -5261,7 +5261,7 @@
       "cons": 0.36
     },
     "charcoal_sacks": {
-      "prod": 1.32,
+      "prod": 1.92,
       "cons": 0
     },
     "kerosene_drums": {

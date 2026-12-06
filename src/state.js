@@ -148,6 +148,9 @@ export function migrate(state) {
           tData?.shock && typeof tData.shock === "object"
             ? { ...tData.shock }
             : {},
+        ...((tData?.mood?.kind === "boom" || tData?.mood?.kind === "bust") && Number.isFinite(Number(tData.mood.until_ms))
+          ? { mood: { kind: tData.mood.kind, until_ms: Number(tData.mood.until_ms) } }
+          : {}),
       };
     }
   }

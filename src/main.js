@@ -475,11 +475,9 @@ function updateUi() {
 
 // Last-seen prices (D2): refresh the snapshot of every town that has a wagon in it.
 function priceFn(t, g, side) { return economy.getPrice(state, t, g, side); }
-const FLAG = { boom: 1, bust: 2 };
 function observe(t) {
   seen.observeWagonTowns(state, t, data.goods.map((g) => g.id), priceFn, {
     status: (town) => status.townStatus(state, town, t),
-    flag: (town, good) => FLAG[status.goodFlag(state, town, good, t)] || 0,
   });
 }
 

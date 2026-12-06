@@ -23,17 +23,23 @@ const mk = (over = {}) => ({
   assert.equal(status.townStatus(mk(), CALM, NOW), 'normal');
   assert.equal(status.townStatus(mk(), 'nowhere', NOW), 'normal');
 
+  // moods drive status; single-good shocks no longer do
   const s = mk();
-  s.towns[CALM] = { stock: {}, shock: { gold_dust: { mult: 0.7, until_ms: NOW + 1000 } } };
-  assert.equal(status.townStatus(s, CALM, NOW), 'boom', 'active ore strike');
-  assert.equal(status.townStatus(s, CALM, NOW + 2000), 'normal', 'expired shock');
+  s.towns[CALM] = { stock: {}, shock: { hard_tack: { mult: 1.45, until_ms: NOW + 1000 }, gold_dust: { mult: 0.7, until_ms: NOW + 1000 } } };
+  assert.equal(status.townStatus(s, CALM, NOW), 'normal', 'shocks alone are not a boom or a bust');
 
-  s.towns[CALM].shock = { hard_tack: { mult: 1.45, until_ms: NOW + 1000 } };
-  assert.equal(status.townStatus(s, CALM, NOW), 'bust', 'shortage');
-  s.towns[CALM].shock = { hard_tack: { mult: 0.75, until_ms: NOW + 1000 } };
-  assert.equal(status.townStatus(s, CALM, NOW), 'normal', 'plain surplus is not a boom');
-  s.towns[CALM].shock = { hard_tack: { mult: 1.45, until_ms: NOW + 1000 }, gold_dust: { mult: 0.7, until_ms: NOW + 1000 } };
-  assert.equal(status.townStatus(s, CALM, NOW), 'boom', 'boom beats bust');
+  s.towns[CALM].mood = { kind: 'boom', until_ms: NOW + 1000 };
+  assert.equal(status.townStatus(s, CALM, NOW), 'boom', 'active boom mood');
+  assert.equal(status.townStatus(s, CALM, NOW + 2000), 'normal', 'expired mood');
+  s.towns[CALM].mood = { kind: 'bust', until_ms: NOW + 1000 };
+  assert.equal(status.townStatus(s, CALM, NOW), 'bust', 'active bust mood');
+
+  // a boomtown is booming all the time, except while it is going bust
+  s.towns[BOOM] = { stock: {}, shock: {}, mood: { kind: 'bust', until_ms: NOW + 1000 } };
+  assert.equal(status.townStatus(s, BOOM, NOW), 'bust');
+  assert.equal(status.townStatus(s, BOOM, NOW + 2000), 'boom', 'back to its boomtown self');
+  assert.equal(status.isBoomtown(BOOM), true);
+  assert.equal(status.isBoomtown(CALM), false);
 }
 
 // ---- hiring
@@ -88,10 +94,13 @@ const mk = (over = {}) => ({
   assert.equal(none.wagons[0].guards, 2);
   assert.equal(none.log.length, 0);
 
-  // an active ore strike counts as a boom town too
+  // a town that is booming right now counts too, but a bust boomtown does not
   const strike = mk({ guards: 1 });
-  strike.towns[CALM] = { stock: {}, shock: { silver_bullion: { mult: 0.7, until_ms: NOW + 1000 } } };
+  strike.towns[CALM] = { stock: {}, shock: {}, mood: { kind: 'boom', until_ms: NOW + 1000 } };
   assert.equal(guards.rollDesertion(strike, 'w1', CALM, () => 0, NOW), 1);
+  const busted = mk({ guards: 1 });
+  busted.towns[BOOM] = { stock: {}, shock: {}, mood: { kind: 'bust', until_ms: NOW + 1000 } };
+  assert.equal(guards.rollDesertion(busted, 'w1', BOOM, () => 0, NOW), 0);
 
   // rate is DESERT_CHANCE per guard
   const rng = mulberry32(7);

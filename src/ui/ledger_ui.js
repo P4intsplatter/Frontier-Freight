@@ -1,5 +1,6 @@
 // Mercantile Ledger: full-screen overlay comparing the prices you have seen in two towns (see src/ledger.js).
 // A toggle limits the rows to goods in your wagons, and carried goods show what you paid.
+// A circled buy means you have seen that good sell for more elsewhere; a double-underlined sell means you have seen it for less elsewhere.
 // Defaults to the two most recently visited towns; two dropdowns choose any pair of visited towns.
 // api needs: data.goods, townName(id), openLedger is provided by main.js and calls open() below.
 // Art hooks for later: set --ledger-art on :root (see style.css), or restyle the .lg-* classes.
@@ -27,7 +28,7 @@ export function mount(rootEl, state, a) {
   parts = { pick: el.querySelectorAll('.lg-pick select'), legend: el.querySelector('.lg-legend'), cats: el.querySelector('.lg-cats'),
             note: el.querySelector('.lg-note'), scroll: el.querySelector('.lg-scroll'), table: el.querySelector('.lg-table') };
   parts.cats.innerHTML = '<button class="chip toggle" data-held>In my wagons</button>' + CATS.map(c => `<button class="chip" data-cat="${c}">${pretty(c)}</button>`).join('');
-  parts.legend.innerHTML = `<span><i class="mk ring"></i> best buy seen</span><span><i class="mk dbl"></i> best sell seen</span>
+  parts.legend.innerHTML = `<span><i class="mk ring"></i> good buy</span><span><i class="mk dbl"></i> good sell</span>
     <span><i class="fl boom"></i> boom</span><span><i class="fl bust"></i> bust</span><span><i class="mk stamp">stale</i> old</span>`;
   el.onclick = e => {
     if (e.target.closest('[data-close]') || e.target === el) return close();
@@ -86,10 +87,9 @@ function paidLine(h) {
 function cell(c, x) {
   const base = `age-${c.ageClass}`;
   if (!x) return `<td class="${base} none">\u2013</td><td class="${base} none">\u2013</td><td class="${base} none">\u2013</td>`;
-  const fl = x.flag ? `<i class="fl ${x.flag}" title="${x.flag} price"></i><span class="sr">${x.flag} price</span>` : '';
-  const buy = `<span class="v${x.bestBuy ? ' ring' : ''}">${num(x.buy)}</span>${x.bestBuy ? '<span class="sr">best buy seen</span>' : ''}`;
-  const sell = `<span class="v${x.bestSell ? ' dbl' : ''}">${num(x.sell)}</span>${x.bestSell ? '<span class="sr">best sell seen</span>' : ''}`;
-  return `<td class="buy ${base}">${buy}${fl}</td><td class="sell ${base}">${sell}</td><td class="qty ${base}${x.stock ? '' : ' zero'}">${num(x.stock)}</td>`;
+  const buy = `<span class="v${x.goodBuy ? ' ring' : ''}">${num(x.buy)}</span>${x.goodBuy ? '<span class="sr">good buy: sells for more somewhere you have seen</span>' : ''}`;
+  const sell = `<span class="v${x.goodSell ? ' dbl' : ''}">${num(x.sell)}</span>${x.goodSell ? '<span class="sr">good sell: costs less somewhere you have seen</span>' : ''}`;
+  return `<td class="buy ${base}">${buy}</td><td class="sell ${base}">${sell}</td><td class="qty ${base}${x.stock ? '' : ' zero'}">${num(x.stock)}</td>`;
 }
 
 // the two pickers: rebuilt only when the list of visited towns changes, so an open dropdown is never disturbed

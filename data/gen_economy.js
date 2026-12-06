@@ -199,6 +199,43 @@ const BASE_CIVIC_CONS = {
   denim_bolts: 2
 };
 
+/**
+ * Geography. Scales PRODUCTION only (consumption is unchanged), so a region short of a good has to import it,
+ * which makes it dear there. Facts it encodes: short growing seasons up north (little cornmeal in the Dakotas,
+ * Montana, Washington), thin farming in desert and mountain country, metal ore in the Rockies and Great Basin
+ * far more than in the Midwest (Missouri lead excepted), timber where it is forested, redwood only on the
+ * California coast, and coal east of the Rockies.
+ */
+const FARM_GOODS = new Set(['cornmeal', 'dried_beans', 'hard_tack', 'canned_peaches']);
+const ORE_GOODS = new Set(['iron_ore', 'copper_ingots', 'silver_bullion', 'gold_dust']);
+const TIMBER_GOODS = new Set(['pine_timber', 'cedar_shingles', 'charcoal_sacks', 'wagon_spokes']);
+const HERD_GOODS = new Set(['range_cattle', 'trail_mules', 'draft_oxen', 'breeding_horses', 'wool_blankets']);
+
+function geoMult(town, goodId) {
+  const lat = Number(town.lat), lon = Number(town.lon), terrain = town.terrain;
+  let m = 1;
+  if (FARM_GOODS.has(goodId)) {
+    if (lat > 41) m *= Math.max(0.25, 1 - 0.14 * (lat - 41));      // Dakotas about 0.5, Montana about 0.3
+    if (lon < -119 && lat < 49) m = Math.max(m, 0.8);               // the mild Pacific coast
+    if (terrain === 'desert') m *= 0.5;
+    if (terrain === 'mountain') m *= 0.6;
+  } else if (ORE_GOODS.has(goodId)) {
+    if (lon > -95) m *= 0.3;                                         // Midwest
+    else if (lon > -100) m *= 0.6;                                   // eastern plains
+  } else if (goodId === 'lead_galena') {
+    if (lon > -95) m *= 0.8;                                         // Missouri lead belt keeps most of its output
+  } else if (TIMBER_GOODS.has(goodId)) {
+    m *= { forest: 1.4, mountain: 1.1, river: 1, plains: 0.6, desert: 0.4 }[terrain] ?? 1;
+  } else if (goodId === 'redwood_planks') {
+    m *= lon < -119 && lat < 43 ? 1.5 : 0.2;
+  } else if (HERD_GOODS.has(goodId)) {
+    m *= { plains: 1.15, river: 1, mountain: 0.85, desert: 0.8, forest: 0.5 }[terrain] ?? 1;
+  } else if (goodId === 'bituminous_coal') {
+    m *= lon > -97 ? 1.3 : lon < -112 ? 0.7 : 1;
+  }
+  return m;
+}
+
 // Tier dampening so high-value Tier 3 goods remain scarce and high-margin
 const TIER_MULT = {
   1: 1.0,
@@ -246,7 +283,7 @@ for (const town of towns) {
         console.warn(`Warning: Unknown good "${goodId}" in rule for tag "${tag}"`);
         continue;
       }
-      accum[goodId].prod += (delta.prod || 0) * scale;
+      accum[goodId].prod += (delta.prod || 0) * scale * geoMult(town, goodId);
       accum[goodId].cons += (delta.cons || 0) * scale;
     }
   }

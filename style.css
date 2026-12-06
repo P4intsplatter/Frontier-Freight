@@ -173,3 +173,7 @@ small{font-size:14px;opacity:.8}
 .sp-main{font-weight:700}
 .sp-sum{margin:-4px 0 6px;font-size:16px;opacity:.9}
 .sp-ver{opacity:.6;margin-top:8px}
+
+.mood{margin:4px 0 2px;font-size:15px;padding:4px 8px;border-radius:6px;border-left:4px solid}
+.mood.boom{border-color:var(--pos);background:rgba(94,127,58,.14)}
+.mood.bust{border-color:var(--neg);background:rgba(156,47,47,.12)}

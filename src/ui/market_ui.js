@@ -4,6 +4,12 @@ const CATS = ['all', 'food', 'livestock', 'ore', 'lumber', 'textile', 'tool', 'w
 const LOTS = [1, 5, 10, 25];
 let root, api, S, N = 0, cat = 'all', lot = 1, note = { text: '', good: true }, last = '', parts = {};
 
+// A line under the town name when it is booming or busting, so the unusual prices make sense.
+const MOOD = {
+  boom: '<p class="mood boom"><b>Boom town.</b> Money is flowing: prices run high, and producers have plenty on the shelves.</p>',
+  bust: '<p class="mood bust"><b>Bust town.</b> Nobody can afford much: prices are low, but the shelves are nearly bare.</p>',
+};
+
 export function mount(rootEl, state, a) {
   root = rootEl; api = a; S = state;
   root.innerHTML = `<div class="mk-top"></div>
@@ -45,7 +51,7 @@ function render() {
     const cap = api.capacityFor(w.uid), load = api.cargoWeight(w.uid);
     top = `<h2>${api.townName(w.location)}</h2>
       <div class="cap" role="img" aria-label="Load ${lbs(load)} of ${lbs(cap)}"><i style="width:${Math.min(100, load / cap * 100)}%"></i></div>
-      <small>Load ${lbs(load)} of ${lbs(cap)}</small>`;
+      <small>Load ${lbs(load)} of ${lbs(cap)}</small>${MOOD[api.townStatus(w.location)] || ''}`;
     const stock = S.towns[w.location].stock;
     list = api.data.goods.filter(g => cat === 'all' || g.category === cat).map(g => {
       const own = w.cargo[g.id] || 0;
