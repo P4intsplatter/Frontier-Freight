@@ -1,6 +1,6 @@
 // sw.js: precache the app shell and game data, then serve cache-first.
 // Bump VERSION on every release so players pick up new files.
-const VERSION = "ff-v10";
+const VERSION = "ff-v12";
 
 // mock.js and dev_main.js are dev-only and stay out of the cache.
 // The fonts may not exist yet; a missing file is skipped, not fatal.
@@ -36,6 +36,7 @@ const PRECACHE = [
   "src/ui/map_view.js",
   "src/ui/market_ui.js",
   "src/ui/settings_ui.js",
+  "src/ui/splash_ui.js",
   "src/ui/skills_ui.js",
   "data/towns.json",
   "data/goods.json",

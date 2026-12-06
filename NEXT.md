@@ -28,6 +28,11 @@ Rules (unchanged): keep engine modules pure, one file plus one test per task, ru
 
 ### v1.6 and v1.7
 - [x] Price visibility (D2) as a **Mercantile Ledger** (v1.7): everything the player has seen, one page per visited town, with marks for stale entries, best buy / best sell so far, and boom / bust prices. Opens from the Market tab ("Open Mercantile Ledger") and the town sheet ("Open ledger", which scrolls to that town). Tests: `seen.test.js`, `ledger.test.js`.
+- [x] v1.8: market changes once per 5 real minutes (`TUNING.marketStepMs` in economy.js); shock rate fixed to the stated 8% per game-day (it was being rolled every tick); ledger shows two towns with pickers and smaller type so it fits without sideways scrolling.
+- [x] v1.9: ledger "bought at" (average price paid, per wagon and good) and an "In my wagons" toggle; title screen (Continue / New Game / Load Game) and Settings with Save Game, Load Game, Reset Game, Main menu.
+- [ ] Not done: "bought at" on the Market tab and Wagons tab (the data is there: `wagon.cost`); profit per unit against the current sell price; title-screen art (`--splash-art`); audio starts on first tap, so no title music yet.
+- [ ] Ideas not done: a "market updates in M:SS" line on the Market tab; a "best seen" column or footnote in the ledger saying which visited town has the best price.
+- [ ] `docs/PLAYTEST.md` figures predate the market step; rerun `npm run playtest` when you next retune.
 - [ ] Ledger art: set `--ledger-art` (style.css) or restyle `.lg-*`. Handwriting font is Caveat (OFL, in fonts/).
 - [ ] Ideas not done: profit hint between two towns, sort columns by distance, a back-button/swipe to close, per-good "price history" over several visits.
 - [ ] Pre-existing: page scrolls sideways by 16 px at 320 px wide (checked on v1.4 too).
@@ -55,7 +60,7 @@ Rules (unchanged): keep engine modules pure, one file plus one test per task, ru
 - Run everything: `npm test`. Balance runs: `npm run playtest -- --hours 12 --seeds 5 --strategy trader` (strategies: trader, cautious, fighter, casual). Try numbers without editing files with `--tune`.
 - Market size lives in `MARKET_SIZE` in `data/gen_economy.js`; change it and run `node data/gen_economy.js` rather than editing economy.json by hand. (`data/` also holds a few scratch `.txt` files from earlier work; they are not used by the game and can be deleted.)
 - If you change how main.js drives the engine (events, landing, XP, desertion), mirror it in `processTrips()` in tools/playtest.js.
-- **Bump `VERSION` in sw.js on every release** (now `ff-v10`) or players keep the cached old game.
+- **Bump `VERSION` in sw.js on every release** (now `ff-v12`) or players keep the cached old game.
 - Add a test with every new module; `validate.js` must stay clean; keep images under 300 KB and sounds under 200 KB.
 - Save format changes need a `migrate()` update in state.js and a test.
 

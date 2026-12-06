@@ -1,0 +1,5 @@
+-add tea to tradable goods
+
+-"Where in the world is Carmen Sandiego" style hunts for npcs, clues left around map.
+
+- hunting?

@@ -95,6 +95,7 @@ export function newGame(seed) {
     towns,
     contracts: { active: [], available: [] },
     seen: {},
+    market_ms: 0,
     lastTick_ms: 0,
     log: [],
   };
@@ -122,6 +123,12 @@ export function migrate(state) {
         cargo: w?.cargo && typeof w.cargo === "object" ? { ...w.cargo } : {},
         ...(w?.spoil && typeof w.spoil === "object" && Object.keys(w.spoil).length
           ? { spoil: Object.fromEntries(Object.entries(w.spoil).filter(([, v]) => Number.isFinite(Number(v)) && Number(v) >= 0).map(([k, v]) => [k, Number(v)])) }
+          : {}),
+        ...(w?.cost && typeof w.cost === "object"
+          ? (() => {
+              const c = Object.fromEntries(Object.entries(w.cost).filter(([k, v]) => Number.isFinite(Number(v)) && Number(v) > 0 && Number(w?.cargo?.[k]) > 0).map(([k, v]) => [k, Number(v)]));
+              return Object.keys(c).length ? { cost: c } : {};
+            })()
           : {}),
         location: w?.location ?? null,
         trip: w?.trip && typeof w.trip === "object" ? { ...w.trip } : null,
@@ -175,6 +182,7 @@ export function migrate(state) {
     towns: migratedTowns,
     contracts,
     seen: sanitizeSeen(state.seen),
+    market_ms: Number.isFinite(Number(state.market_ms)) && Number(state.market_ms) > 0 ? Number(state.market_ms) : 0,
     lastTick_ms: Number.isFinite(Number(state.lastTick_ms))
       ? Number(state.lastTick_ms)
       : 0,

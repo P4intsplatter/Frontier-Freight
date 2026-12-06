@@ -16,18 +16,57 @@ export function ageClass(ageMs) {
 
 const FLAGS = [null, 'boom', 'bust'];
 
-export function build(state, goods, nameOf, now, category = 'all') {
-  const seen = (state && state.seen) || {};
-  const cols = [];
-  for (const [id, e] of Object.entries(seen)) {
-    if (!e || !e.g) continue;
-    const age = Math.max(0, now - e.at_ms);
-    cols.push({ id, name: nameOf(id), at_ms: e.at_ms, age, ageClass: ageClass(age), st: e.st || 'normal' });
+/**
+ * What the player is carrying across all wagons: { goodId: { qty, avg } }. avg is the quantity-weighted average
+ * price paid, over the wagons that have a record for that good, or null when none does (cargo from an older save).
+ */
+export function holdings(state) {
+  const out = {};
+  for (const w of (state && state.wagons) || []) {
+    for (const [id, raw] of Object.entries((w && w.cargo) || {})) {
+      const q = Number(raw) || 0;
+      if (q <= 0) continue;
+      const h = out[id] || (out[id] = { qty: 0, paidQty: 0, paid: 0, avg: null });
+      h.qty += q;
+      const c = Number(w.cost && w.cost[id]) || 0;
+      if (c > 0) { h.paidQty += q; h.paid += q * c; }
+    }
   }
+  for (const h of Object.values(out)) { h.avg = h.paidQty > 0 ? h.paid / h.paidQty : null; delete h.paidQty; delete h.paid; }
+  return out;
+}
+
+/** Ids of the n most recently seen towns, newest first. Ties go to the town added to the ledger last. */
+export function recentTowns(state, n = 2) {
+  const seen = (state && state.seen) || {};
+  return Object.entries(seen)
+    .filter(([, e]) => e && e.g)
+    .map(([id, e], i) => ({ id, at: Number(e.at_ms) || 0, i }))
+    .sort((a, b) => b.at - a.at || b.i - a.i)
+    .slice(0, n)
+    .map((x) => x.id);
+}
+
+/**
+ * show: optional list of town ids to include as columns (in that order). The best-price marks are still judged
+ * against every town in the ledger, so a plain cell next to a ringed one elsewhere means "something better is
+ * in your ledger", without saying where. visited lists every town with an entry, for the pickers.
+ */
+export function build(state, goods, nameOf, now, category = 'all', show = null, opts = {}) {
+  const held = holdings(state);
+  const seen = (state && state.seen) || {};
+  const meta = (id) => {
+    const e = seen[id];
+    const age = Math.max(0, now - e.at_ms);
+    return { id, name: nameOf(id), at_ms: e.at_ms, age, ageClass: ageClass(age), st: e.st || 'normal' };
+  };
+  const allIds = Object.keys(seen).filter((id) => seen[id] && seen[id].g);
+  const visited = allIds.map(meta);
+  const cols = (Array.isArray(show) ? show.filter((id) => allIds.includes(id)) : allIds).map(meta);
   const best = (goodId) => {
     const buys = [], sells = [];
-    for (const c of cols) {
-      const t = seen[c.id].g[goodId];
+    for (const id of allIds) {
+      const t = seen[id].g[goodId];
       if (!t) continue;
       sells.push(t[1]);
       if (t[2] > 0) buys.push(t[0]); // a town with none to sell cannot be the best place to buy
@@ -40,6 +79,7 @@ export function build(state, goods, nameOf, now, category = 'all') {
   const rows = [];
   for (const g of goods) {
     if (category !== 'all' && g.category !== category) continue;
+    if (opts.onlyHeld && !held[g.id]) continue;
     const b = best(g.id);
     const cells = {};
     for (const c of cols) {
@@ -50,7 +90,7 @@ export function build(state, goods, nameOf, now, category = 'all') {
         bestSell: b.sell !== null && t[1] === b.sell,
       };
     }
-    rows.push({ good: g, cells });
+    rows.push({ good: g, cells, held: held[g.id] || null });
   }
-  return { cols, rows };
+  return { cols, rows, visited, heldCount: Object.keys(held).length };
 }

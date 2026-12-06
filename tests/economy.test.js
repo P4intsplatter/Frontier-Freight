@@ -26,6 +26,8 @@ economy.init({
 });
 
 const MS_PER_GAME_DAY = (24 * 60 * 1000) / GAME_MIN_PER_REAL_SEC;
+const STEP_MS = economy.TUNING.marketStepMs;
+economy.TUNING.marketStepMs = 0; // the engine tests below assume the market moves on every tick; the step has its own tests at the end
 
 function makeState(overrides = {}) {
   const towns = {};
@@ -248,4 +250,96 @@ function makeState(overrides = {}) {
   for (let i = 0; i < 400 && gone.wagons[0].cargo.hard_tack; i++) economy.tick(gone, gone.lastTick_ms + 100 * MS_PER_GAME_DAY, mulberry32(i));
   assert.equal(gone.wagons[0].cargo.hard_tack, undefined);
   assert.equal(gone.wagons[0].spoil, undefined);
+}
+
+
+// ---- market step: the market changes once per TUNING.marketStepMs of real time ----
+economy.TUNING.marketStepMs = STEP_MS;
+{
+  assert.equal(STEP_MS, 5 * 60 * 1000, "default market step is 5 real minutes");
+  const t0 = 1_000_000;
+  const stock = (st) => JSON.stringify(Object.fromEntries(Object.entries(st.towns).map(([k, v]) => [k, v.stock])));
+  const st = makeState({ lastTick_ms: t0, market_ms: t0 });
+  for (const t of Object.values(st.towns)) { for (const g of Object.keys(t.stock)) t.stock[g] = 0; }
+  const rng = mulberry32(5);
+
+  // once a second for just under 5 minutes: stock and shocks do not move
+  const before = stock(st);
+  for (let t = t0 + 1000; t < t0 + STEP_MS; t += 1000) economy.tick(st, t, rng);
+  assert.equal(stock(st), before, "no market change inside the step");
+  assert.ok(Object.values(st.towns).every((t) => Object.keys(t.shock || {}).length === 0), "no shocks inside the step");
+
+  // at 5 minutes it steps once, and the timer restarts
+  economy.tick(st, t0 + STEP_MS, rng);
+  assert.notEqual(stock(st), before, "market steps at 5 minutes");
+  assert.equal(st.market_ms, t0 + STEP_MS);
+  const after = stock(st);
+  economy.tick(st, t0 + STEP_MS + 1000, rng);
+  assert.equal(stock(st), after, "and holds still again");
+
+  // a long absence is one catch-up step, and market_ms survives a missing/zero value
+  const st2 = makeState({ lastTick_ms: t0, market_ms: t0 });
+  economy.tick(st2, t0 + 30 * MS_PER_GAME_DAY, mulberry32(1));
+  assert.equal(st2.market_ms, t0 + 30 * MS_PER_GAME_DAY);
+  const st3 = makeState({ lastTick_ms: t0 });
+  delete st3.market_ms;
+  economy.tick(st3, t0 + 1000, mulberry32(1));
+  assert.equal(st3.market_ms, t0, "an older save starts its step timer at the last tick");
+
+  // shocks follow the stated rate: about 8% per town per game-day, not per tick
+  let shocks = 0, townDays = 0;
+  const towns = Object.keys(economyData).length;
+  for (let run = 0; run < 40; run++) {
+    const s = makeState({ lastTick_ms: t0, market_ms: t0 });
+    const r = mulberry32(run + 100);
+    let t = t0;
+    for (let step = 0; step < 6; step++) {
+      t += STEP_MS; economy.tick(s, t, r);
+      // count shocks created at this step (each lasts 3 game days, so later ones may have expired)
+      shocks += Object.values(s.towns).reduce((n, tw) => n + Object.values(tw.shock || {}).filter((x) => x.until_ms === t + 3 * MS_PER_GAME_DAY).length, 0);
+    }
+    townDays += towns * (6 * STEP_MS) / MS_PER_GAME_DAY;
+  }
+  const rate = shocks / townDays;
+  assert.ok(rate > 0.04 && rate < 0.12, `shock rate per town-game-day should be near 0.08, got ${rate.toFixed(3)}`);
+
+  // wagon cargo spoilage stays continuous (not stepped)
+  const sp = makeState({ lastTick_ms: t0, market_ms: t0 });
+  sp.wagons[0].cargo = { salt_pork: 400 };
+  for (let t = t0 + 1000; t <= t0 + 60_000; t += 1000) economy.tick(sp, t, mulberry32(2));
+  assert.ok((sp.wagons[0].cargo.salt_pork || 0) < 400 || sp.wagons[0].spoil?.salt_pork > 0, "cargo spoils between market steps");
+  console.log("market step OK, shock rate " + rate.toFixed(3));
+}
+
+// ---- cost basis: the average price paid for cargo, kept per wagon and good ----
+{
+  const st = makeState();
+  const w = st.wagons[0];
+  w.location = "deadwood"; w.trip = null;
+  const p1 = economy.getPrice(st, "deadwood", "iron_ore", "buy");
+  assert.equal(economy.trade(st, "w1", "deadwood", "iron_ore", 2).ok, true);
+  assert.equal(w.cost.iron_ore, Math.round(p1 * 100) / 100, "first purchase sets the price paid");
+
+  // buying more later blends the average by quantity
+  st.towns.deadwood.shock.iron_ore = { mult: 2, until_ms: 1e15 };
+  const p2 = economy.getPrice(st, "deadwood", "iron_ore", "buy");
+  assert.equal(economy.trade(st, "w1", "deadwood", "iron_ore", 2).ok, true);
+  const expect = (2 * Math.round(p1 * 100) / 100 + 2 * p2) / 4;
+  assert.ok(Math.abs(w.cost.iron_ore - expect) < 0.011, `blended ${w.cost.iron_ore} vs ${expect}`);
+
+  // selling some leaves the average alone; selling all clears it
+  const avg = w.cost.iron_ore;
+  assert.equal(economy.trade(st, "w1", "deadwood", "iron_ore", -1).ok, true);
+  assert.equal(w.cost.iron_ore, avg);
+  assert.equal(economy.trade(st, "w1", "deadwood", "iron_ore", -3).ok, true);
+  assert.ok(!w.cost || w.cost.iron_ore === undefined, "sold out clears the price paid");
+
+  // cargo lost or delivered elsewhere leaves a stale entry; the tick prunes it, and a new purchase starts fresh
+  w.cost = { iron_ore: 999 }; w.cargo = {};
+  economy.tick(st, st.lastTick_ms + 1000, mulberry32(1));
+  assert.equal(w.cost, undefined, "tick prunes cost entries with no cargo");
+  w.cost = { iron_ore: 999 }; w.cargo = {};
+  assert.equal(economy.trade(st, "w1", "deadwood", "iron_ore", 1).ok, true);
+  assert.ok(w.cost.iron_ore < 500, "a stale price never blends into a new purchase");
+  console.log("cost basis OK");
 }

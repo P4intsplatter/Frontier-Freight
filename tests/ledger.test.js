@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { build, ageClass, FRESH_MS, STALE_MS, LIVE_MS } from '../src/ledger.js';
+import { build, recentTowns, holdings, ageClass, FRESH_MS, STALE_MS, LIVE_MS } from '../src/ledger.js';
 import * as status from '../src/status.js';
 
 const goods = [{ id: 'a', name: 'A', category: 'food' }, { id: 'b', name: 'B', category: 'ore' }];
@@ -45,6 +45,47 @@ assert.ok(one.rows.every((r) => !r.cells.x.bestBuy && !r.cells.x.bestSell));
 assert.deepEqual(build(state, goods, names, 0, 'ore').rows.map((r) => r.good.id), ['b']);
 assert.equal(build({ seen: {} }, goods, names, 0).cols.length, 0);
 assert.equal(build({}, goods, names, 0).cols.length, 0);
+
+// two-town view: columns are the chosen towns, in the chosen order; marks are still judged against every town
+const pair = build(state, goods, names, 1000000, 'all', ['z', 'x']);
+assert.deepEqual(pair.cols.map((c) => c.id), ['z', 'x']);
+assert.deepEqual(pair.visited.map((c) => c.id), ['x', 'y', 'z'], 'the pickers can offer every visited town');
+assert.equal(pair.rows[0].cells.x.bestBuy, false);
+assert.equal(pair.rows[0].cells.y, undefined, 'only chosen towns get cells');
+const pair2 = build(state, goods, names, 1000000, 'all', ['x', 'nowhere']);
+assert.deepEqual(pair2.cols.map((c) => c.id), ['x'], 'unknown towns are ignored');
+// y holds the best buy and best sell for good a but is not shown: x and z show no ring, which is the only hint
+assert.ok(pair.rows[0].cells.z.bestBuy === false && pair.rows[0].cells.x.bestSell === false);
+
+// last two visited = the two most recently seen towns
+assert.deepEqual(recentTowns(state, 2), ['z', 'y'], 'tie on time goes to the later entry');
+assert.deepEqual(recentTowns({ seen: { a: { at_ms: 5, g: {} }, b: { at_ms: 9, g: {} }, c: { at_ms: 7, g: {} } } }, 2), ['b', 'c']);
+assert.deepEqual(recentTowns({ seen: { a: { at_ms: 5, g: {} } } }, 2), ['a'], 'one town visited');
+assert.deepEqual(recentTowns({}, 2), []);
+
+// holdings: carried goods across wagons with a quantity-weighted average price paid
+const hs = { wagons: [
+  { cargo: { a: 10, b: 4 }, cost: { a: 6 } },
+  { cargo: { a: 30 }, cost: { a: 10 } },
+  { cargo: { b: 2 } },                       // cargo from before purchases were tracked
+  { cargo: { c: 0 } },
+] };
+const h = holdings(hs);
+assert.equal(h.a.qty, 40);
+assert.equal(h.a.avg, (10 * 6 + 30 * 10) / 40);
+assert.equal(h.b.qty, 6);
+assert.equal(h.b.avg, null, 'no record = unknown, not zero');
+assert.equal(h.c, undefined, 'zero quantity is not held');
+assert.deepEqual(holdings({}), {});
+
+// "in my wagons" filter, combined with the category filter
+const held = { ...state, wagons: [{ cargo: { b: 3 }, cost: { b: 12 } }] };
+const only = build(held, goods, names, 1000000, 'all', null, { onlyHeld: true });
+assert.deepEqual(only.rows.map((r) => r.good.id), ['b']);
+assert.equal(only.rows[0].held.avg, 12);
+assert.equal(only.heldCount, 1);
+assert.equal(build(held, goods, names, 1000000, 'food', null, { onlyHeld: true }).rows.length, 0);
+assert.equal(build(held, goods, names, 1000000, 'all').rows.find((r) => r.good.id === 'a').held, null, 'rows carry held only for goods you have');
 
 // age classes
 assert.equal(ageClass(0), 'live'); assert.equal(ageClass(LIVE_MS), 'fresh');

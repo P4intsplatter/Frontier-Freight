@@ -45,6 +45,8 @@ export const TUNING = {
   volume: 1,        // market size: multiplies every town's production and consumption in economy.json
   depthFloor: 3,    // minimum baseline stock (units) for any good a town deals in
   driftK: 0.3,      // per game-day pull of stock toward its baseline (regional trade refilling shelves)
+  marketStepMs: 5 * 60 * 1000, // town stock, spoilage and shocks change in one step per this many REAL ms (0 = every tick)
+  shockPerDay: 0.08,           // chance per town per game-day of a market shock
 };
 
 function getStockAndDemand(state, townId, goodId) {
@@ -127,15 +129,15 @@ function pruneExpiredShocks(townState, now) {
   }
 }
 
-function maybeTriggerTownShock(townId, townState, now, rng) {
+function maybeTriggerTownShock(townId, townState, now, rng, chance) {
   if (!rng) return;
   const econ = economyByTown[townId];
   if (!econ || typeof econ !== "object") return;
   const goodIds = Object.keys(econ);
   if (goodIds.length === 0) return;
 
-  // ~8% chance per game-day per town to generate a market shock (drought, strike, gold strike, etc.)
-  if (rng() >= 0.08) return;
+  // chance is already scaled to the game time since the last market step (drought, strike, gold strike, etc.)
+  if (rng() >= chance) return;
 
   const goodId = goodIds[Math.floor(rng() * goodIds.length)];
   const good = goodsById.get(goodId);
@@ -176,84 +178,96 @@ export function tick(state, now, rng) {
     state.towns = {};
   }
 
+  // Market step: towns change in one step every TUNING.marketStepMs of real time, so prices hold still
+  // long enough to shop around. A long absence is caught up in a single exact step. Trades by the player
+  // still move stock immediately, and wagon cargo spoils continuously (below).
+  const stepMs = Number(TUNING.marketStepMs) || 0;
+  if (!(Number(state.market_ms) > 0)) state.market_ms = prevTick;
+  const marketElapsedMs = Math.max(0, currentNow - state.market_ms);
+  const marketDue = stepMs > 0 ? marketElapsedMs >= stepMs : marketElapsedMs > 0;
+  const marketDays = marketElapsedMs / MS_PER_GAME_DAY;
+  const shockChance = 1 - Math.pow(1 - TUNING.shockPerDay, marketDays);
+
   const spoilMult = getActiveSpoilMult(state, currentNow);
 
-  if (gameDays > 0) {
-    for (const [townId, econ] of Object.entries(economyByTown)) {
-      if (!state.towns[townId]) {
-        state.towns[townId] = { stock: {}, shock: {} };
-      }
-      const townState = state.towns[townId];
-      if (!townState.stock || typeof townState.stock !== "object") {
-        townState.stock = {};
-      }
-      pruneExpiredShocks(townState, currentNow);
+  for (const [townId, econ] of Object.entries(economyByTown)) {
+    if (!state.towns[townId]) {
+      state.towns[townId] = { stock: {}, shock: {} };
+    }
+    const townState = state.towns[townId];
+    if (!townState.stock || typeof townState.stock !== "object") {
+      townState.stock = {};
+    }
+    pruneExpiredShocks(townState, currentNow);
+    if (!marketDue) continue;
 
-      for (const [goodId, rates] of Object.entries(econ || {})) {
-        const good = goodsById.get(goodId);
-        const prod = (Number(rates?.prod) || 0) * TUNING.volume;
-        const cons = (Number(rates?.cons) || 0) * TUNING.volume;
-        const perishRate = Math.max(0, Number(good?.perish) || 0);
+    for (const [goodId, rates] of Object.entries(econ || {})) {
+      const good = goodsById.get(goodId);
+      const prod = (Number(rates?.prod) || 0) * TUNING.volume;
+      const cons = (Number(rates?.cons) || 0) * TUNING.volume;
+      const perishRate = Math.max(0, Number(good?.perish) || 0);
 
-        let qty = Number(townState.stock[goodId]) || 0;
-        // Bounded stock model: net production plus regional trade pulling stock
-        // toward a baseline. Exact solution of dq/dt = (prod-cons) + K*(base-q),
-        // so any elapsed time (including offline) stays stable.
-        const baseline = Math.max(TUNING.depthFloor, (prod + cons) * 4);
-        const cap = Math.max(baseline * 2, prod * 20);
-        const qEq = baseline + (prod - cons) / TUNING.driftK;
-        qty = qEq + (qty - qEq) * Math.exp(-TUNING.driftK * gameDays);
-        qty = Math.min(cap, Math.max(0, qty));
+      let qty = Number(townState.stock[goodId]) || 0;
+      // Bounded stock model: net production plus regional trade pulling stock
+      // toward a baseline. Exact solution of dq/dt = (prod-cons) + K*(base-q),
+      // so any elapsed time (including offline) stays stable.
+      const baseline = Math.max(TUNING.depthFloor, (prod + cons) * 4);
+      const cap = Math.max(baseline * 2, prod * 20);
+      const qEq = baseline + (prod - cons) / TUNING.driftK;
+      qty = qEq + (qty - qEq) * Math.exp(-TUNING.driftK * marketDays);
+      qty = Math.min(cap, Math.max(0, qty));
 
-        if (perishRate > 0 && qty > 0) {
-          const effectivePerish = Math.min(0.95, perishRate * spoilMult * gameDays);
-          qty *= 1 - effectivePerish;
-        }
-
-        townState.stock[goodId] = Math.max(0, Math.round(qty * 100) / 100);
+      if (perishRate > 0 && qty > 0) {
+        const effectivePerish = Math.min(0.95, perishRate * spoilMult * marketDays);
+        qty *= 1 - effectivePerish;
       }
 
-      maybeTriggerTownShock(townId, townState, currentNow, rng);
+      townState.stock[goodId] = Math.max(0, Math.round(qty * 100) / 100);
     }
 
-    // Perishing on wagon cargo as well
-    if (Array.isArray(state.wagons)) {
-      for (const wagon of state.wagons) {
-        if (!wagon?.cargo || typeof wagon.cargo !== "object") continue;
-        // Cargo is whole units, so fractional spoilage is carried in wagon.spoil[goodId] until it adds up
-        // to a unit. (Flooring on every tick used to destroy a unit per tick, however small the rate.)
-        const spoil = wagon.spoil && typeof wagon.spoil === "object" ? wagon.spoil : {};
-        for (const [goodId, rawQty] of Object.entries(wagon.cargo)) {
-          const qty = Number(rawQty) || 0;
-          if (qty <= 0) continue;
-          const good = goodsById.get(goodId);
-          const perishRate = Math.max(0, Number(good?.perish) || 0);
-          if (perishRate > 0) {
-            const effectivePerish = Math.min(0.95, perishRate * spoilMult * gameDays);
-            const owed = qty * effectivePerish + (Number(spoil[goodId]) || 0);
-            const lost = Math.min(qty, Math.floor(owed));
-            const remaining = qty - lost;
-            if (remaining <= 0) {
-              delete wagon.cargo[goodId];
-              delete spoil[goodId];
-            } else {
-              wagon.cargo[goodId] = remaining;
-              spoil[goodId] = owed - lost;
-            }
+    maybeTriggerTownShock(townId, townState, currentNow, rng, shockChance);
+  }
+  if (marketDue) state.market_ms = currentNow;
+
+  for (const wagon of Array.isArray(state.wagons) ? state.wagons : []) {
+    if (!wagon || !wagon.cost || typeof wagon.cost !== "object") continue;
+    for (const goodId of Object.keys(wagon.cost)) {
+      if (!(Number(wagon.cargo && wagon.cargo[goodId]) > 0)) delete wagon.cost[goodId];
+    }
+    if (!Object.keys(wagon.cost).length) delete wagon.cost;
+  }
+
+  // Perishing on wagon cargo is continuous
+  if (gameDays > 0 && Array.isArray(state.wagons)) {
+    for (const wagon of state.wagons) {
+      if (!wagon?.cargo || typeof wagon.cargo !== "object") continue;
+      // Cargo is whole units, so fractional spoilage is carried in wagon.spoil[goodId] until it adds up
+      // to a unit. (Flooring on every tick used to destroy a unit per tick, however small the rate.)
+      const spoil = wagon.spoil && typeof wagon.spoil === "object" ? wagon.spoil : {};
+      for (const [goodId, rawQty] of Object.entries(wagon.cargo)) {
+        const qty = Number(rawQty) || 0;
+        if (qty <= 0) continue;
+        const good = goodsById.get(goodId);
+        const perishRate = Math.max(0, Number(good?.perish) || 0);
+        if (perishRate > 0) {
+          const effectivePerish = Math.min(0.95, perishRate * spoilMult * gameDays);
+          const owed = qty * effectivePerish + (Number(spoil[goodId]) || 0);
+          const lost = Math.min(qty, Math.floor(owed));
+          const remaining = qty - lost;
+          if (remaining <= 0) {
+            delete wagon.cargo[goodId];
+            delete spoil[goodId];
+          } else {
+            wagon.cargo[goodId] = remaining;
+            spoil[goodId] = owed - lost;
           }
         }
-        for (const goodId of Object.keys(spoil)) {
-          if (!(Number(wagon.cargo[goodId]) > 0) || !(spoil[goodId] > 0)) delete spoil[goodId];
-        }
-        if (Object.keys(spoil).length) wagon.spoil = spoil;
-        else delete wagon.spoil;
       }
-    }
-  } else {
-    for (const townState of Object.values(state.towns)) {
-      if (townState && typeof townState === "object") {
-        pruneExpiredShocks(townState, currentNow);
+      for (const goodId of Object.keys(spoil)) {
+        if (!(Number(wagon.cargo[goodId]) > 0) || !(spoil[goodId] > 0)) delete spoil[goodId];
       }
+      if (Object.keys(spoil).length) wagon.spoil = spoil;
+      else delete wagon.spoil;
     }
   }
 
@@ -339,7 +353,16 @@ export function trade(state, wagonUid, townId, goodId, qty) {
 
     state.cash = Math.round(cash - totalCost);
     townState.stock[goodId] = Math.max(0, Math.round((Number(townState.stock[goodId]) - qty) * 100) / 100);
-    wagon.cargo[goodId] = (Number(wagon.cargo[goodId]) || 0) + qty;
+    // Average price paid per unit, kept per wagon and good for the ledger's "bought at". A stale entry for
+    // cargo that was fully sold, lost or spoiled is ignored because the held quantity is zero.
+    const heldBefore = Number(wagon.cargo[goodId]) || 0;
+    const paidBefore = Number(wagon.cost && wagon.cost[goodId]) || 0;
+    const avg = heldBefore > 0 && paidBefore > 0
+      ? (heldBefore * paidBefore + qty * unitPrice) / (heldBefore + qty)
+      : unitPrice;
+    if (!wagon.cost || typeof wagon.cost !== "object") wagon.cost = {};
+    wagon.cost[goodId] = Math.round(avg * 100) / 100;
+    wagon.cargo[goodId] = heldBefore + qty;
 
     return { ok: true, cost: totalCost };
   } else {
@@ -356,6 +379,7 @@ export function trade(state, wagonUid, townId, goodId, qty) {
     const remainingCargo = heldQty - sellQty;
     if (remainingCargo <= 0) {
       delete wagon.cargo[goodId];
+      if (wagon.cost) delete wagon.cost[goodId];
     } else {
       wagon.cargo[goodId] = remainingCargo;
     }

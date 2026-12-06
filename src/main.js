@@ -14,6 +14,7 @@ import * as status from './status.js';
 import * as guards from './guards.js';
 import * as seen from './seen.js';
 import * as ledgerUi from './ui/ledger_ui.js';
+import * as splashUi from './ui/splash_ui.js';
 import * as transfer from './transfer.js';
 import * as settingsUi from './ui/settings_ui.js';
 import * as hud from './ui/hud.js';
@@ -56,7 +57,7 @@ const ERRORS = {
 };
 const friendly = (r) => (r && r.ok === false && ERRORS[r.error] ? { ...r, error: ERRORS[r.error] } : r);
 
-let data, state, rng;
+let data, state, rng, hadSave = false;
 let activeUid = null;
 let combatState = null;
 let combatUid = null;
@@ -252,6 +253,22 @@ function buildApi() {
 
     // settings and save transfer
     openSettings: () => settingsUi.open(),
+    openLoad: () => settingsUi.open('load'),
+    showSplash: () => splashUi.show(),
+    hideSplash: () => splashUi.hide(),
+    hasSave: () => hadSave,
+    summary: () => transfer.summarize(state),
+    lastSavedAt: () => Number(state.meta && state.meta.savedAt_ms) || 0,
+    saveNow() {
+      if (staleTab) return { ok: false, error: 'This game is open in another tab. Reload first.' };
+      try {
+        if (!stateMod.save(state, { now: now(), deviceId: device })) return { ok: false, error: 'Your browser would not let the game save.' };
+      } catch (e) {
+        return { ok: false, error: 'The save failed. Try downloading a save file instead.' };
+      }
+      lastSave = now(); hadSave = true;
+      return { ok: true, savedAt_ms: Number(state.meta && state.meta.savedAt_ms) || 0 };
+    },
     exportCode: () => transfer.encodeSave(state, { compact: true }),
     exportFile: () => ({ filename: 'frontier-freight-save.json', text: transfer.fileText(state) }),
     async previewImport(text) {
@@ -519,7 +536,9 @@ async function boot() {
   guards.init(data);
 
   device = deviceId();
-  state = stateMod.load() || stateMod.newGame(now());
+  const loaded = stateMod.load();
+  hadSave = Boolean(loaded);
+  state = loaded || stateMod.newGame(now());
   rng = mulberry32(state.seed + (state.lastTick_ms || 0)); // new sequence after each reload
   activeUid = state.wagons[0] ? state.wagons[0].uid : null;
 
@@ -547,12 +566,14 @@ async function boot() {
     [settingsUi, appEl],
     [ledgerUi, appEl],
     [combatUi, appEl],
+    [splashUi, appEl],
   ];
   panel('skills').innerHTML = ''; // drop the placeholder text
   for (const [mod, el] of plan) {
     mod.mount(el, state, api);
     modules.push({ mod, el });
   }
+  splashUi.show(); // title screen: Continue, New Game, Load Game
 
   contracts.refresh(state, now(), rng);
   lastContractRefresh = now();

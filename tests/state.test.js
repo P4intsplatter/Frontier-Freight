@@ -108,3 +108,14 @@ const loaded = load();
 assert.deepEqual(loaded, s1);
 
 delete globalThis.localStorage;
+// wagon.cost (price paid) survives a save and drops entries for cargo that is gone
+{
+  const base = newGame(1);
+  base.wagons[0].cargo = { hard_tack: 5, salt_pork: 2 };
+  base.wagons[0].cost = { hard_tack: 7.5, salt_pork: 12, flour: 3, bad: -1 };
+  const m = migrate(JSON.parse(JSON.stringify(base)));
+  assert.deepEqual(m.wagons[0].cost, { hard_tack: 7.5, salt_pork: 12 });
+  base.wagons[0].cost = { flour: 3 };
+  assert.equal(migrate(JSON.parse(JSON.stringify(base))).wagons[0].cost, undefined);
+  console.log('state cost OK');
+}
