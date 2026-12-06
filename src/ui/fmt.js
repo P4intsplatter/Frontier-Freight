@@ -18,3 +18,9 @@ export function dur(ms) {
   const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
   return h ? `${h} h ${m} m` : m ? `${m} m ${s} s` : `${s} s`;
 }
+
+// Coarse age for text that must not change every second: "under a minute", "3 m", "2 h 5 m".
+export function ago(ms) {
+  const m = Math.floor(Math.max(0, ms) / 60000);
+  return m < 1 ? 'under a minute ago' : m < 60 ? `${m} m ago` : `${Math.floor(m / 60)} h ${m % 60} m ago`;
+}

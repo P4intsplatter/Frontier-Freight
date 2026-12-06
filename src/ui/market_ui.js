@@ -16,6 +16,7 @@ export function mount(rootEl, state, a) {
   lots.innerHTML = LOTS.map(n => `<button class="chip" data-lot="${n}">Lot of ${n}</button>`).join('');
   root.onclick = e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if ('ledger' in b.dataset) { const w = api.activeWagon(); api.openLedger(w && w.location); return; }
     if (b.dataset.cat) cat = b.dataset.cat;
     else if (b.dataset.lot) lot = +b.dataset.lot;
     else if (b.dataset.act) {
@@ -54,6 +55,7 @@ function render() {
         <button class="px" data-act="sell" data-good="${g.id}" ${own ? '' : 'disabled'}><span>Sell</span><b>${money(api.getPrice(w.location, g.id, 'sell'))}</b></button></div>`;
     }).join('') || '<p class="empty">No goods in this category.</p>';
   }
+  top += '<button class="btn alt" data-ledger>Open Mercantile Ledger</button>';
   const key = top + list + note.text + note.good;
   if (key === last) return;
   last = key;

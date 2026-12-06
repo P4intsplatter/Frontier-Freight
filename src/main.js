@@ -9,14 +9,27 @@ import * as combat from './combat.js';
 import * as progression from './progression.js';
 import * as contracts from './contracts.js';
 import * as awards from './awards.js';
+import * as repair from './repair.js';
+import * as status from './status.js';
+import * as guards from './guards.js';
+import * as seen from './seen.js';
+import * as ledgerUi from './ui/ledger_ui.js';
+import * as transfer from './transfer.js';
+import * as settingsUi from './ui/settings_ui.js';
 import * as hud from './ui/hud.js';
 import * as mapView from './ui/map_view.js';
 import * as marketUi from './ui/market_ui.js';
 import * as inventoryUi from './ui/inventory_ui.js';
 import * as contractsUi from './ui/contracts_ui.js';
+import * as skillsUi from './ui/skills_ui.js';
+import * as install from './ui/install.js';
+import { createAudio } from './ui/audio.js';
 import * as combatUi from './ui/combat_ui.js';
 
 const DATA_FILES = ['towns', 'goods', 'economy', 'wagons', 'events', 'contracts', 'skills', 'flavor'];
+const SAVE_KEY = 'ff_save_v1'; // same key as state.js
+const BACKUP_KEY = 'ff_save_backup';
+const DEVICE_KEY = 'ff_device_id';
 const SAVE_EVERY_MS = 5000;
 const CONTRACT_REFRESH_MS = 60000;
 
@@ -35,6 +48,11 @@ const ERRORS = {
   INVALID_ORIGIN: 'This wagon is not in a town.',
   INVALID_DESTINATION: 'Unknown destination.',
   SAME_TOWN: 'The wagon is already there.',
+  WAGON_TOO_DAMAGED: 'This wagon is too damaged to travel. Repair it, or wait while it heals.',
+  NOT_IN_TOWN: 'The wagon must be in a town to be repaired.',
+  ALREADY_FULL: 'This wagon needs no repairs.',
+  NO_SLOTS: 'This wagon has no room for guards.',
+  FULL: 'All guard slots are filled.',
 };
 const friendly = (r) => (r && r.ok === false && ERRORS[r.error] ? { ...r, error: ERRORS[r.error] } : r);
 
@@ -46,6 +64,10 @@ const pendingFights = [];
 let lastSave = 0;
 let lastContractRefresh = 0;
 let appEl, toastEl;
+let staleTab = false; // another tab saved this game: stop saving so we do not overwrite it
+let pendingImport = null;
+let device = '';
+const audio = createAudio();
 const modules = []; // [{ mod, el }] updated every second
 
 const list = (x, key) => (Array.isArray(x) ? x : x && Array.isArray(x[key]) ? x[key] : x ? Object.values(x) : []);
@@ -60,11 +82,12 @@ const pixelOf = (id) => {
 };
 const flavorEvent = (msgId) => (data.flavor && data.flavor.events && data.flavor.events[msgId]) || '';
 
+function skillName(id) {
+  const sk = data.skills.find((x) => x.id === id);
+  return sk ? sk.name : id;
+}
+
 function announce(ups) {
-  const skillName = (id) => {
-    const sk = data.skills.find((x) => x.id === id);
-    return sk ? sk.name : id;
-  };
   toast(awards.describe(ups, skillName));
 }
 
@@ -84,14 +107,7 @@ function buildApi() {
     town: townById,
     townName: (id) => (townById(id) ? townById(id).name : id),
     blurb: (id) => (data.flavor && data.flavor.towns && data.flavor.towns[id] ? data.flavor.towns[id].desc : ''),
-    townStatus(id) {
-      const s = state.towns[id] && state.towns[id].shock;
-      if (!s || typeof s !== 'object') return 'normal';
-      const k = s.type || s.kind || s.id || '';
-      if (k === 'strike_rich') return 'boom';
-      if (k === 'drought' || k === 'strike') return 'bust';
-      return 'normal';
-    },
+    townStatus: (id) => status.townStatus(state, id, now()),
 
     activeWagon: () => wagonByUid(activeUid) || state.wagons[0] || null,
     cycleWagon() {
@@ -110,10 +126,15 @@ function buildApi() {
     },
 
     // market and travel (pre-bound to state, like mock.js)
+    seenAt: (townId) => seen.get(state, townId),
+    openLedger: (townId) => ledgerUi.open(townId),
     getPrice: (townId, goodId, side) => economy.getPrice(state, townId, goodId, side),
     trade(uid, townId, goodId, qty) {
       const raw = economy.trade(state, uid, townId, goodId, qty);
-      if (raw.ok && qty < 0) announce(awards.forSale(state, -raw.cost));
+      if (raw.ok && qty < 0) {
+        announce(awards.forSale(state, -raw.cost));
+        audio.play('cash');
+      }
       const r = friendly(raw);
       updateUi();
       return r;
@@ -139,6 +160,7 @@ function buildApi() {
       return { distanceMiles: miles, etaMs: r.ok ? r.etaMs : t };
     },
     startTrip(uid, toId, t = now()) {
+      observe(t); // record the departure town's final prices before the wagon leaves
       const r = travel.startTrip(state, uid, toId, t);
       if (r.ok) events.rollEvents(state, uid, t, rng); // fills trip.events; tick() fires them
       updateUi();
@@ -175,6 +197,7 @@ function buildApi() {
         location: home ? home.location : 'omaha',
         trip: null,
       });
+      audio.play('cash');
       updateUi();
       return { ok: true };
     },
@@ -192,6 +215,7 @@ function buildApi() {
         const r = contracts.deliver(state, w.uid, id, now());
         if (r.ok) {
           announce(awards.forDelivery(state, r.reward));
+          audio.play('cash');
           updateUi();
           return r;
         }
@@ -202,20 +226,124 @@ function buildApi() {
       return last;
     },
 
+    // wagon condition: quote -> {hp,max,full,inTown,canTravel,cost,healsPerMin}
+    repairQuote: (uid) => repair.quote(state, uid),
+    repair(uid) {
+      const r = friendly(repair.repair(state, uid));
+      if (r.ok) {
+        audio.play('cash');
+        save();
+      }
+      updateUi();
+      return r;
+    },
+
+    // guards: quote -> {guards,slots,cost,canHire,reason}
+    guardQuote: (uid) => guards.quote(state, uid),
+    hireGuard(uid) {
+      const r = friendly(guards.hire(state, uid));
+      if (r.ok) {
+        audio.play('cash');
+        save();
+      }
+      updateUi();
+      return r;
+    },
+
+    // settings and save transfer
+    openSettings: () => settingsUi.open(),
+    exportCode: () => transfer.encodeSave(state, { compact: true }),
+    exportFile: () => ({ filename: 'frontier-freight-save.json', text: transfer.fileText(state) }),
+    async previewImport(text) {
+      const r = await transfer.decodeSave(text, { wagonTypes: new Set(data.wagons.map((w) => w.id)) });
+      if (!r.ok) return r;
+      pendingImport = transfer.prepareImport(r.state, now());
+      return {
+        ok: true,
+        compact: r.compact,
+        relation: transfer.compare(state, pendingImport),
+        current: transfer.summarize(state),
+        incoming: transfer.summarize(pendingImport),
+      };
+    },
+    applyImport() {
+      if (!pendingImport) return { ok: false, error: 'Nothing to import.' };
+      writeBackup();
+      const next = pendingImport;
+      pendingImport = null;
+      replaceState(next);
+      return { ok: true };
+    },
+    hasBackup: () => readBackup() !== null,
+    undoImport() {
+      const prev = readBackup();
+      if (!prev) return { ok: false, error: 'Nothing to undo.' };
+      try {
+        localStorage.removeItem(BACKUP_KEY);
+      } catch (e) { /* storage unavailable */ }
+      replaceState(transfer.prepareImport(stateMod.migrate(prev), now()));
+      return { ok: true };
+    },
+    newGame() {
+      writeBackup();
+      replaceState(stateMod.newGame(now()));
+      return { ok: true };
+    },
+    storagePersisted: async () => (navigator.storage && navigator.storage.persisted ? navigator.storage.persisted() : null),
+    requestPersist: async () => (navigator.storage && navigator.storage.persist ? navigator.storage.persist() : false),
+
+    // Skills tab: player level plus one entry per skill, effect sizes straight from data/skills.json
+    skills() {
+      const STAT = {
+        travel_speed_mult: 'travel speed',
+        wagon_speed_mult: 'wagon speed',
+        combat_accuracy: 'shooting accuracy',
+        price_mult: 'better prices',
+      };
+      return {
+        player: progression.playerProgress(state),
+        skills: data.skills.map((def) => {
+          const xp = Number(state.skills[def.id]) || 0;
+          const p = progression.skillProgress(def.id, xp);
+          const per = Math.round((Number(def.effect && def.effect.per_level) || 0) * 1000) / 10;
+          const label = STAT[def.effect && def.effect.stat] || (def.effect && def.effect.stat) || '';
+          return {
+            id: def.id,
+            name: def.name,
+            level: p.level,
+            max: p.max,
+            xp,
+            into: p.into,
+            need: p.need,
+            pct: p.pct,
+            effect: `+${per}% ${label} per level`,
+            now: `+${Math.round(per * p.level * 10) / 10}% now`,
+          };
+        }),
+      };
+    },
+
     // combat_ui calls combatResolve once; it applies the result and clears combat() to null
     combat: () => combatState,
     combatAction(action) {
+      const hadAmmo = combatState.ammo > 0;
       const r = combat.playerAction(combatState, action, rng);
       if (r) combatState = r;
+      if (action === 'shoot' && hadAmmo) audio.play('gunshot');
+      if (action === 'payoff' && combatState.status === 'paid') audio.play('cash');
       return combatState;
     },
     combatResolve() {
-      const res = combat.resolve(state, combatUid, combatState);
-      announce(awards.forCombat(state, combatState.status, combatState.outlawStrength));
+      const cs = combatState;
+      const res = combat.resolve(state, combatUid, cs);
+      const xp = awards.combatXp(cs.status, cs.outlawStrength);
+      const ups = awards.forCombat(state, cs.status, cs.outlawStrength);
       combatState = null;
       combatUid = null;
       save();
-      return res;
+      if (res.lootCash) audio.play('cash');
+      // the result screen shows the XP and any level-ups, so no toast here
+      return { ...res, status: cs.status, xp, xpSkill: skillName('marksmanship'), levelUps: awards.describe(ups, skillName) };
     },
   };
   return api;
@@ -223,6 +351,7 @@ function buildApi() {
 
 // ---------- tick ----------
 function startFight(uid, strength) {
+  audio.play('gunshot'); // the ambush
   combatState = combat.startCombat(state, uid, strength, rng);
   combatUid = uid;
 }
@@ -247,17 +376,79 @@ function processTrips(t) {
       w.location = trip.to;
       w.trip = null;
       announce(awards.forArrival(state, travel.distanceMiles(trip.from, trip.to)));
+      const gone = guards.rollDesertion(state, w.uid, trip.to, rng, t);
+      if (gone > 0) {
+        const town = townById(trip.to);
+        toast(`${gone === 1 ? 'A guard' : gone + ' guards'} deserted for the gold fields at ${town ? town.name : trip.to}.`);
+      }
     }
   }
 }
 
-function save() {
+function deviceId() {
   try {
-    stateMod.save(state);
+    let id = localStorage.getItem(DEVICE_KEY);
+    if (!id) {
+      id = (crypto.randomUUID ? crypto.randomUUID() : `${now()}${Math.random().toString(36).slice(2)}`).slice(0, 36);
+      localStorage.setItem(DEVICE_KEY, id);
+    }
+    return id;
+  } catch (e) {
+    return '';
+  }
+}
+
+function save() {
+  if (staleTab) return;
+  try {
+    stateMod.save(state, { now: now(), deviceId: device });
   } catch (e) {
     console.error('save failed', e);
   }
   lastSave = now();
+}
+
+function blockStaleTab() {
+  if (staleTab) return;
+  staleTab = true;
+  const m = document.createElement('div');
+  m.className = 'modal';
+  m.style.zIndex = 60;
+  m.innerHTML = '<h3>Game open elsewhere</h3><p>This game was saved from another tab or window. Reload to continue with the latest save, so nothing gets overwritten.</p><button class="btn" type="button">Reload</button>';
+  m.querySelector('button').addEventListener('click', () => location.reload());
+  appEl.appendChild(m);
+}
+
+// ----- save transfer: replace the running game in place (UI modules hold a reference to `state`)
+function readBackup() {
+  try {
+    const raw = localStorage.getItem(BACKUP_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function writeBackup() {
+  try {
+    localStorage.setItem(BACKUP_KEY, JSON.stringify(stateMod.migrate(state)));
+  } catch (e) {
+    console.error('backup failed', e);
+  }
+}
+
+function replaceState(next) {
+  for (const k of Object.keys(state)) delete state[k];
+  Object.assign(state, next);
+  combatState = null;
+  combatUid = null;
+  pendingFights.length = 0;
+  rng = mulberry32(state.seed + (state.lastTick_ms || 0));
+  activeUid = state.wagons[0] ? state.wagons[0].uid : null;
+  contracts.refresh(state, now(), rng);
+  lastContractRefresh = now();
+  save();
+  tick();
 }
 
 function updateUi() {
@@ -265,11 +456,23 @@ function updateUi() {
   for (const m of modules) m.mod.update(state, t);
 }
 
+// Last-seen prices (D2): refresh the snapshot of every town that has a wagon in it.
+function priceFn(t, g, side) { return economy.getPrice(state, t, g, side); }
+const FLAG = { boom: 1, bust: 2 };
+function observe(t) {
+  seen.observeWagonTowns(state, t, data.goods.map((g) => g.id), priceFn, {
+    status: (town) => status.townStatus(state, town, t),
+    flag: (town, good) => FLAG[status.goodFlag(state, town, good, t)] || 0,
+  });
+}
+
 function tick() {
   try {
     const t = now();
+    repair.heal(state, state.lastTick_ms, t); // needs the previous tick time, so before economy.tick
     economy.tick(state, t, rng); // also sets state.lastTick_ms
     processTrips(t);
+    observe(t);
     if (!combatState && pendingFights.length) {
       const p = pendingFights.shift();
       startFight(p.uid, p.strength);
@@ -278,8 +481,9 @@ function tick() {
       contracts.refresh(state, t, rng);
       lastContractRefresh = t;
     }
+    audio.setTraveling(state.wagons.some((w) => w.trip) && !combatState);
     if (!wagonByUid(activeUid) && state.wagons.length) activeUid = state.wagons[0].uid;
-    if (t - lastSave > SAVE_EVERY_MS) save();
+    if (t - lastSave > SAVE_EVERY_MS && !document.hidden) save();
     updateUi();
   } catch (e) {
     console.error('tick failed', e);
@@ -301,7 +505,7 @@ async function loadData() {
 
 async function boot() {
   data = await loadData();
-  for (const k of ['towns', 'goods', 'wagons']) data[k] = list(data[k], k);
+  for (const k of ['towns', 'goods', 'wagons', 'skills']) data[k] = list(data[k], k);
 
   stateMod.init(data);
   economy.init(data);
@@ -310,7 +514,11 @@ async function boot() {
   combat.init(data);
   progression.init(data);
   contracts.init(data);
+  repair.init(data);
+  status.init(data);
+  guards.init(data);
 
+  device = deviceId();
   state = stateMod.load() || stateMod.newGame(now());
   rng = mulberry32(state.seed + (state.lastTick_ms || 0)); // new sequence after each reload
   activeUid = state.wagons[0] ? state.wagons[0].uid : null;
@@ -328,7 +536,6 @@ async function boot() {
 
   const api = buildApi();
   const panel = (id) => appEl.querySelector(`[data-panel="${id}"]`);
-  const optional = await import('./ui/skills_ui.js').catch(() => null);
 
   const plan = [
     [hud, appEl], // hud.js builds #tabs and panel switching
@@ -336,12 +543,12 @@ async function boot() {
     [marketUi, panel('market')],
     [inventoryUi, panel('wagons')],
     [contractsUi, panel('contracts')],
+    [skillsUi, panel('skills')],
+    [settingsUi, appEl],
+    [ledgerUi, appEl],
     [combatUi, appEl],
   ];
-  if (optional) {
-    panel('skills').innerHTML = '';
-    plan.push([optional, panel('skills')]);
-  }
+  panel('skills').innerHTML = ''; // drop the placeholder text
   for (const [mod, el] of plan) {
     mod.mount(el, state, api);
     modules.push({ mod, el });
@@ -363,8 +570,18 @@ async function boot() {
     requestAnimationFrame(frame);
   })();
 
+  window.addEventListener('storage', (e) => {
+    if (e.key === SAVE_KEY && e.newValue !== null) blockStaleTab();
+  });
+  try {
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); // ask the browser not to evict the save
+  } catch (e) { /* not supported */ }
+
   document.addEventListener('visibilitychange', () => (document.hidden ? save() : tick()));
   window.addEventListener('pagehide', save);
+
+  install.mount(document.body);
+  audio.mount(document.body);
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }

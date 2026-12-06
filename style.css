@@ -3,6 +3,9 @@
 @font-face{font-family:'Alegreya Sans';font-weight:400;src:local('Alegreya Sans'),url(fonts/AlegreyaSans-Regular.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Alegreya Sans';font-weight:700;src:local('Alegreya Sans Bold'),url(fonts/AlegreyaSans-Bold.woff2) format('woff2');font-display:swap}
 
+@font-face{font-family:Caveat;font-weight:400;src:local('Caveat'),url(fonts/Caveat-Regular.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Caveat;font-weight:700;src:local('Caveat Bold'),url(fonts/Caveat-Bold.woff2) format('woff2');font-display:swap}
+
 :root{--parch:#E9D8B0;--leather:#5A3A22;--ink:#2A1C12;--accent:#B5532A;--pos:#5E7F3A;--neg:#9C2F2F;--gold:#E8B04A;--shade:#2F3E55}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
@@ -17,7 +20,7 @@ small{font-size:14px;opacity:.8}
 #hud{display:flex;align-items:center;gap:12px;padding:6px 12px;background:var(--leather);color:var(--parch)}
 #hud .cash{font:20px Rye,Georgia,serif;color:var(--gold)}
 #hud .lvl{font-size:15px}
-.wag{margin-left:auto;min-height:48px;min-width:48px;padding:2px 10px;border:2px solid var(--gold);border-radius:6px;background:transparent;color:var(--parch);text-align:right;display:flex;flex-direction:column;justify-content:center;max-width:55%}
+.wag{margin-left:auto;min-height:48px;min-width:48px;padding:2px 10px;border:2px solid var(--gold);border-radius:6px;background:transparent;color:var(--parch);text-align:right;display:flex;flex-direction:column;justify-content:center;max-width:48%}
 .wag b,.wag span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.15}
 .wag span{font-size:14px;opacity:.85}
 
@@ -76,3 +79,70 @@ small{font-size:14px;opacity:.8}
 .modal .cap{height:14px;background:rgba(233,216,176,.25)}
 .clog{list-style:none;padding:0;min-height:5.4em;font-size:15px}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* settings and save transfer */
+.gear{min-width:44px;min-height:48px;border:2px solid var(--gold);border-radius:6px;background:transparent;color:var(--gold);font-size:22px;line-height:1}
+.modal.settings{justify-content:flex-start;overflow:auto;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.modal.settings h4{font:18px Rye,Georgia,serif;color:var(--gold);margin-top:8px}
+.modal textarea{width:100%;padding:8px;border:2px solid var(--gold);border-radius:6px;background:rgba(0,0,0,.25);color:var(--parch);font:13px ui-monospace,Menlo,monospace;resize:vertical}
+.modal .row-btns{display:flex;flex-wrap:wrap;gap:8px}
+.modal .btn.alt{background:transparent;border:2px solid var(--gold)}
+.modal .card{background:rgba(0,0,0,.2);border-color:var(--gold)}
+
+/* last-seen prices (D2) */
+.sheet .row-btns{display:flex;flex-wrap:wrap;gap:8px}
+.sheet .row-btns .btn{flex:1 1 140px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--leather)}
+.mk-top .btn{margin-top:6px}
+
+/* ---- Mercantile Ledger (src/ui/ledger_ui.js). Art hook: :root{--ledger-art:url(art/ledger_page.png)} ---- */
+:root{--ledger-paper:#F2E6C6;--ledger-rule:rgba(90,58,34,.28);--ledger-red:#9C2F2F;--ledger-ink:#1F2A44;--ledger-art:none}
+.ledger{position:fixed;inset:0;z-index:45;display:flex;justify-content:center;background:rgba(28,20,12,.82)}
+.lg-book{width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;color:var(--ledger-ink);
+  font-family:Caveat,'Bradley Hand','Segoe Script','Comic Sans MS',cursive;font-size:20px;line-height:1.1;
+  background-color:var(--ledger-paper);background-image:var(--ledger-art);background-size:cover;background-position:center;
+  border-left:6px solid var(--leather);border-right:6px solid var(--leather);
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.lg-head{display:flex;align-items:center;justify-content:space-between;padding:6px 6px 6px 14px;border-bottom:3px double var(--ledger-red)}
+.lg-head h2{font:22px Rye,Georgia,serif;color:var(--leather)}
+.lg-close{width:48px;height:48px;border:0;background:none;font:32px/1 system-ui,sans-serif;color:var(--leather)}
+.lg-legend{display:flex;flex-wrap:wrap;gap:4px 14px;padding:6px 14px;font-size:17px}
+.lg-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.lg-book .chips{padding:2px 10px 6px}
+.lg-book .chip{font-family:Caveat,cursive;font-size:19px}
+.lg-note{padding:0 14px;min-height:0;color:var(--ledger-red);font-size:18px}
+.lg-note:empty{display:none}
+.lg-scroll{flex:1;overflow:auto;border-top:2px solid var(--ledger-red);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.lg-table{border-collapse:separate;border-spacing:0;min-width:100%}
+.lg-table th,.lg-table td{background:var(--ledger-paper);border-bottom:1px solid var(--ledger-rule);padding:2px 5px;text-align:right;font-weight:400;white-space:nowrap}
+.lg-table td{min-width:48px;height:46px;font-size:21px;border-left:1px solid var(--ledger-rule)}
+.lg-table td.qty{min-width:36px;font-size:18px;opacity:.8}
+.lg-table td.qty.zero{color:var(--ledger-red)}
+.lg-table td.none{text-align:center;opacity:.35}
+.lg-table thead th{position:sticky;z-index:3}
+.lg-table thead tr:first-child th{top:0;height:58px;vertical-align:bottom}
+.lg-table thead tr:nth-child(2) th{top:58px;height:26px;font-size:16px;text-align:right;border-bottom:2px solid var(--ledger-red);opacity:1}
+.lg-table .lg-town{text-align:left;border-left:3px double var(--ledger-red);padding:2px 8px;font-weight:700;display:table-cell}
+.lg-town .nm{display:block;font-size:21px;overflow:hidden;text-overflow:ellipsis}
+.lg-town .age,.lg-town .stat{display:inline-flex;align-items:center;gap:4px;font-size:16px;font-weight:400;margin-right:8px}
+.lg-town .stat.boom{color:var(--pos)}.lg-town .stat.bust{color:var(--neg)}
+.lg-table th.sub{border-left:1px solid var(--ledger-rule)}
+.lg-table td.buy{border-left:3px double var(--ledger-red)}
+.lg-corner{left:0;z-index:5!important;top:0;text-align:left!important;font:16px Rye,Georgia,serif;color:var(--leather);border-bottom:2px solid var(--ledger-red)!important;min-width:112px}
+.lg-table .lg-good{position:sticky;left:0;z-index:2;min-width:112px;max-width:112px;white-space:normal;text-align:left;font-size:19px;font-weight:700;line-height:1;border-right:2px solid var(--ledger-red);cursor:pointer}
+.lg-table tr.hl th,.lg-table tr.hl td{background:#EBD79A}
+.lg-table .focus{background:#F6EBC4}
+/* age marks: fresh is plain ink, aging fades, stale is faded, slanted and stamped */
+.lg-table td.age-aging{opacity:.8}
+.lg-table td.age-stale{opacity:.55;font-style:italic}
+.lg-table th.age-stale .nm{opacity:.7}
+.mk,.fl{display:inline-block;vertical-align:middle}
+.mk.stamp{font:700 13px Caveat,cursive;text-transform:uppercase;letter-spacing:.06em;color:var(--ledger-red);border:2px solid var(--ledger-red);border-radius:3px;padding:0 3px;transform:rotate(-6deg);opacity:.9}
+.mk.ring:not(.v){width:22px;height:16px;border:2px solid var(--pos);border-radius:50%}
+.mk.dbl:not(.v){width:22px;height:16px;border-bottom:4px double var(--accent)}
+.v.ring{border:2px solid var(--pos);border-radius:50%;padding:0 6px}
+.v.dbl{border-bottom:4px double var(--accent);padding:0 2px}
+.fl{width:0;height:0;margin-left:3px;border-left:5px solid transparent;border-right:5px solid transparent}
+.fl.boom{border-bottom:9px solid var(--pos)}
+.fl.bust{border-top:9px solid var(--neg)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

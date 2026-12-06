@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { GAME_MIN_PER_REAL_SEC } from '../src/config.js';
+import { GAME_MIN_PER_REAL_SEC, TRAVEL_SPEEDUP } from '../src/config.js';
 import * as travel from '../src/travel.js';
 
 const load = (n) => JSON.parse(fs.readFileSync(new URL(`../data/${n}.json`, import.meta.url), 'utf8'));
@@ -90,6 +90,14 @@ const dest = data.towns.find((t) => t.id !== 'omaha' && travel.distanceMiles('om
   assert.ok(travel.speedFor(b, 'w1', 'plains') > travel.speedFor(a, 'w1', 'plains'));
 }
 
+// animal_handling XP also speeds up travel
+{
+  const a = mkState();
+  const b = mkState();
+  b.skills.animal_handling = 500;
+  assert.ok(travel.speedFor(b, 'w1', 'plains') > travel.speedFor(a, 'w1', 'plains'));
+}
+
 // trip terrain is the destination town's terrain
 {
   const town = data.towns.find((t) => t.terrain === 'mountain');
@@ -97,7 +105,7 @@ const dest = data.towns.find((t) => t.id !== 'omaha' && travel.distanceMiles('om
   const r = travel.startTrip(s, 'w1', town.id, T0);
   const mph = travel.speedFor(mkState(), 'w1', 'mountain');
   const miles = travel.distanceMiles('omaha', town.id);
-  const expectedMs = Math.max(1000, Math.round(((miles / mph) * 60 * 1000) / GAME_MIN_PER_REAL_SEC));
+  const expectedMs = Math.max(1000, Math.round(((miles / mph) * 60 * 1000) / GAME_MIN_PER_REAL_SEC / TRAVEL_SPEEDUP));
   assert.equal(r.etaMs - T0, expectedMs);
 }
 

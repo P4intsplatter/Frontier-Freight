@@ -1,6 +1,7 @@
 // travel.js
-import { MILES_PER_PIXEL, GAME_MIN_PER_REAL_SEC, toPixel } from "./config.js";
-import { skillLevelFromXp } from "./progression.js";
+import { MILES_PER_PIXEL, GAME_MIN_PER_REAL_SEC, TRAVEL_SPEEDUP, toPixel } from "./config.js";
+import { skillBonus } from "./progression.js";
+import { canTravel } from "./repair.js";
 
 const MS_PER_GAME_MIN = 1000 / GAME_MIN_PER_REAL_SEC;
 
@@ -51,11 +52,6 @@ export function distanceMiles(townA, townB) {
   return distPx * MILES_PER_PIXEL;
 }
 
-function getTrailcraftLevel(state) {
-  const xp = Number(state?.skills?.trailcraft) || 0;
-  return skillLevelFromXp("trailcraft", xp);
-}
-
 export function speedFor(state, wagonUid, terrain) {
   const wagon = Array.isArray(state?.wagons)
     ? state.wagons.find((w) => w && w.uid === wagonUid)
@@ -70,7 +66,8 @@ export function speedFor(state, wagonUid, terrain) {
     ? Math.max(0.1, Number(terrainMultMap[terrain]))
     : 1;
 
-  const trailcraftBonus = 1 + getTrailcraftLevel(state) * 0.03;
+  // Effect sizes come from data/skills.json (trailcraft and animal_handling both raise speed).
+  const trailcraftBonus = (1 + skillBonus(state, "trailcraft")) * (1 + skillBonus(state, "animal_handling"));
 
   let eventSpeedMult = 1;
   const now = Number(state?.lastTick_ms) || 0;
@@ -118,6 +115,9 @@ export function startTrip(state, wagonUid, toId, now) {
   if (fromId === toId) {
     return { ok: false, etaMs: 0, error: "SAME_TOWN" };
   }
+  if (!canTravel(wagon)) {
+    return { ok: false, etaMs: 0, error: "WAGON_TOO_DAMAGED" };
+  }
 
   const destTown = townsById.get(toId);
   const miles = distanceMiles(fromId, toId);
@@ -125,7 +125,7 @@ export function startTrip(state, wagonUid, toId, now) {
 
   // Convert travel hours into game-minutes, then into real milliseconds
   const travelGameMinutes = (miles / Math.max(0.5, mph)) * 60;
-  const durationMs = Math.max(1000, Math.round(travelGameMinutes * MS_PER_GAME_MIN));
+  const durationMs = Math.max(1000, Math.round((travelGameMinutes * MS_PER_GAME_MIN) / TRAVEL_SPEEDUP));
   const etaMs = currentNow + durationMs;
 
   wagon.location = null;

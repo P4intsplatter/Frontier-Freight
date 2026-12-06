@@ -1,29 +1,41 @@
 // sw.js: precache the app shell and game data, then serve cache-first.
 // Bump VERSION on every release so players pick up new files.
-const VERSION = "ff-v1";
+const VERSION = "ff-v9";
 
 // mock.js and dev_main.js are dev-only and stay out of the cache.
-// skills_ui.js and the fonts may not exist yet; a missing file is skipped, not fatal.
+// The fonts may not exist yet; a missing file is skipped, not fatal.
 const PRECACHE = [
   "./",
   "index.html",
   "style.css",
   "manifest.json",
+  "src/awards.js",
   "src/combat.js",
   "src/config.js",
   "src/contracts.js",
   "src/economy.js",
   "src/events.js",
+  "src/main.js",
+  "src/status.js",
+  "src/transfer.js",
+  "src/guards.js",
   "src/progression.js",
+  "src/repair.js",
+  "src/seen.js",
+  "src/ledger.js",
+  "src/ui/ledger_ui.js",
   "src/state.js",
   "src/travel.js",
+  "src/ui/audio.js",
   "src/ui/combat_ui.js",
   "src/ui/contracts_ui.js",
   "src/ui/fmt.js",
   "src/ui/hud.js",
+  "src/ui/install.js",
   "src/ui/inventory_ui.js",
   "src/ui/map_view.js",
   "src/ui/market_ui.js",
+  "src/ui/settings_ui.js",
   "src/ui/skills_ui.js",
   "data/towns.json",
   "data/goods.json",
@@ -33,6 +45,10 @@ const PRECACHE = [
   "data/contracts.json",
   "data/skills.json",
   "data/flavor.json",
+  "audio/ambient.ogg",
+  "audio/cash.ogg",
+  "audio/gunshot.ogg",
+  "audio/travel.ogg",
   "art/goods_assay_scales.svg",
   "art/goods_barbed_wire.svg",
   "art/goods_bituminous_coal.svg",
@@ -94,7 +110,9 @@ const PRECACHE = [
   "art/wagon_stagecoach.svg",
   "fonts/Rye-Regular.woff2",
   "fonts/AlegreyaSans-Regular.woff2",
-  "fonts/AlegreyaSans-Bold.woff2"
+  "fonts/AlegreyaSans-Bold.woff2",
+  "fonts/Caveat-Regular.woff2",
+  "fonts/Caveat-Bold.woff2"
 ];
 
 self.addEventListener("install", (event) => {

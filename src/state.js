@@ -1,4 +1,5 @@
 import { STARTING_CASH, mulberry32 } from "./config.js";
+import { sanitize as sanitizeSeen } from "./seen.js";
 
 const STORAGE_KEY = "ff_save_v1";
 const CURRENT_VERSION = 1;
@@ -93,6 +94,7 @@ export function newGame(seed) {
     wagons: [wagon],
     towns,
     contracts: { active: [], available: [] },
+    seen: {},
     lastTick_ms: 0,
     log: [],
   };
@@ -118,6 +120,9 @@ export function migrate(state) {
         hp: Number.isFinite(Number(w?.hp)) ? Number(w.hp) : 100,
         guards: Number.isFinite(Number(w?.guards)) ? Number(w.guards) : 0,
         cargo: w?.cargo && typeof w.cargo === "object" ? { ...w.cargo } : {},
+        ...(w?.spoil && typeof w.spoil === "object" && Object.keys(w.spoil).length
+          ? { spoil: Object.fromEntries(Object.entries(w.spoil).filter(([, v]) => Number.isFinite(Number(v)) && Number(v) >= 0).map(([k, v]) => [k, Number(v)])) }
+          : {}),
         location: w?.location ?? null,
         trip: w?.trip && typeof w.trip === "object" ? { ...w.trip } : null,
       }))
@@ -150,6 +155,15 @@ export function migrate(state) {
         }
       : { active: [], available: [] };
 
+  const meta =
+    state.meta && typeof state.meta === "object"
+      ? {
+          rev: Number.isFinite(Number(state.meta.rev)) ? Math.max(0, Math.floor(Number(state.meta.rev))) : 0,
+          savedAt_ms: Number.isFinite(Number(state.meta.savedAt_ms)) ? Number(state.meta.savedAt_ms) : 0,
+          deviceId: typeof state.meta.deviceId === "string" ? state.meta.deviceId.slice(0, 64) : "",
+        }
+      : null;
+
   return {
     version: CURRENT_VERSION,
     seed: Number.isFinite(Number(state.seed)) ? Number(state.seed) >>> 0 : base.seed,
@@ -160,10 +174,12 @@ export function migrate(state) {
     wagons: migratedWagons,
     towns: migratedTowns,
     contracts,
+    seen: sanitizeSeen(state.seen),
     lastTick_ms: Number.isFinite(Number(state.lastTick_ms))
       ? Number(state.lastTick_ms)
       : 0,
     log: Array.isArray(state.log) ? [...state.log] : [],
+    ...(meta ? { meta } : {}),
   };
 }
 
@@ -173,9 +189,21 @@ function getStorage() {
     : null;
 }
 
-export function save(state) {
+/**
+ * Save to localStorage. With a stamp {now, deviceId} the live state also gets meta
+ * {rev, savedAt_ms, deviceId}: used to compare saves from different devices.
+ */
+export function save(state, stamp) {
   const storage = getStorage();
   if (!storage) return false;
+  if (stamp && typeof stamp === "object") {
+    const prev = state.meta && typeof state.meta === "object" ? state.meta : {};
+    state.meta = {
+      rev: (Number(prev.rev) || 0) + 1,
+      savedAt_ms: Number(stamp.now) || 0,
+      deviceId: String(stamp.deviceId || prev.deviceId || ""),
+    };
+  }
   const normalized = migrate(state);
   storage.setItem(STORAGE_KEY, JSON.stringify(normalized));
   return true;

@@ -1,4 +1,4 @@
-import { ART, dur, num, pretty } from './fmt.js';
+import { ART, dur, ago, num, pretty } from './fmt.js';
 
 const W = 2048, H = 1536, MAX_K = 2.5;
 let api, S, N = 0, wrap, cv, ctx, sheet;
@@ -75,6 +75,7 @@ export function mount(root, state, a) {
 
   sheet.onclick = e => {
     if (e.target.closest('[data-close]')) { sel = null; note = ''; }
+    else if (e.target.closest('[data-ledger]')) { api.openLedger(sel); return; }
     else if (e.target.closest('[data-go]')) {
       const w = api.activeWagon(), r = api.startTrip(w.uid, sel, N);
       if (r.ok) { sel = null; note = ''; } else note = r.error || 'The trip could not start.';
@@ -97,10 +98,12 @@ function renderSheet() {
   else if (w.trip) info = 'The active wagon is already on the trail.';
   else if (w.location === sel) info = 'The active wagon is here.';
   else { const q = api.quoteTrip(w.uid, sel, N); info = `${num(q.distanceMiles)} miles, about ${dur(q.etaMs - N)} to arrive.`; can = true; }
+  const e = api.seenAt(sel), seenLine = !e ? 'No prices known yet.' : (N - e.at_ms < 2500 ? 'Prices are live here.' : `Prices last seen ${ago(N - e.at_ms)}.`);
   const html = `<button class="x" data-close aria-label="Close">×</button><h3>${t.name}</h3>
     <p class="sub">${pretty(t.region)}, ${pretty(t.terrain)} terrain, population ${num(t.pop)}</p>
-    <p>${api.blurb(sel)}</p><p><b>${info}</b></p>
-    <button class="btn" data-go ${can ? '' : 'disabled'}>Send ${w ? api.wagonName(w) : 'wagon'} here</button>
+    <p>${api.blurb(sel)}</p><p><b>${info}</b></p><p class="sub">${seenLine}</p>
+    <div class="row-btns"><button class="btn alt" data-ledger>Open ledger</button>
+    <button class="btn" data-go ${can ? '' : 'disabled'}>Send ${w ? api.wagonName(w) : 'wagon'} here</button></div>
     <p class="note neg" role="status">${note}</p>`;
   if (html !== lastSheet) { sheet.innerHTML = html; lastSheet = html; sheet.hidden = false; }
 }

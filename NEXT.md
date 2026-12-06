@@ -1,0 +1,66 @@
+# NEXT (handoff for the next agent)
+Status: v1.4. Everything on the original task list is built and tested except painted art and cloud sync. All 13 checks pass with `npm test`.
+Rules (unchanged): keep engine modules pure, one file plus one test per task, run `node tests/<name>.test.js` (or `npm test` for everything), output only changed files. Read SPEC.md first; where it disagrees with the code, the code wins.
+
+## Done
+### P0: make it run
+- [x] 1. `src/contracts.js` + test.
+- [x] 2. `src/main.js`: loads /data, inits modules, tick loop, events, combat, saves, UI api.
+- [x] 3. Root files: `manifest.json` in the root, `sw.js` precaching everything except mock.js and dev_main.js.
+- [x] 4. Repo cleanup, `tests/travel.test.js`.
+### P1: playable and balanced
+- [x] 5. Clock set to 8 game-min per real second; event rates lowered; level comes only from skill XP (`src/awards.js` + `progression.addXp`). The economy and XP were re-tuned after the playthrough (see docs/PLAYTEST.md).
+- [x] 6. Skills tab (`src/ui/skills_ui.js`, `api.skills()`); skill effect sizes now come from `data/skills.json` everywhere (travel, market, combat).
+- [x] 7. Outlaw events start combat; results apply loot, cargo loss, damage and XP; the result screen shows XP and level-ups.
+- [x] 8. `map.jpg` warped to the game's projection (CAL stays 0), 287 KB.
+### P2: polish
+- [x] 9. `validate.js`.
+- [x] 10. Save errors handled; install prompt (`src/ui/install.js`). **Still to do on a real phone:** the offline test (load once online, go to airplane mode, reload).
+- [x] 11. Audio: four synthesized .ogg files, mute button, `src/ui/audio.js`.
+- [ ] 12. Replace procedural PNGs with painted art using the style.md prefix. Needs real image generation; not started.
+### Added along the way (agreed with the owner)
+- [x] Combat rebalance: tuning block, pay-off at 25% of cargo value, better fleeing, guards (one-time $100 hire, desert 25% per guard on arriving in a boom town).
+- [x] Repair: free slow heal in town, plus paid instant repair (10% of cargo value, scaled by missing HP, minimum $20). Wagons under 25% HP cannot travel.
+- [x] Town status (boom/bust) fixed: `src/status.js`.
+- [x] Save transfer: copy/paste save codes and `.json` files, undo, new game, persistent-storage request, second-tab guard. Replaces the old "Step 7: Supabase". No accounts, single player.
+- [x] Playtest bot (`tools/playtest.js`) and test runner (`tools/run_tests.js`).
+- [x] README.md, docs/SYNC_PLAN.md, docs/PLAYTEST.md.
+
+### v1.6 and v1.7
+- [x] Price visibility (D2) as a **Mercantile Ledger** (v1.7): everything the player has seen, one page per visited town, with marks for stale entries, best buy / best sell so far, and boom / bust prices. Opens from the Market tab ("Open Mercantile Ledger") and the town sheet ("Open ledger", which scrolls to that town). Tests: `seen.test.js`, `ledger.test.js`.
+- [ ] Ledger art: set `--ledger-art` (style.css) or restyle `.lg-*`. Handwriting font is Caveat (OFL, in fonts/).
+- [ ] Ideas not done: profit hint between two towns, sort columns by distance, a back-button/swipe to close, per-good "price history" over several visits.
+- [ ] Pre-existing: page scrolls sideways by 16 px at 320 px wide (checked on v1.4 too).
+
+## Bugs found by the playthrough and fixed
+- Cargo that can spoil lost one unit per tick (about one per second), wiping out most cargo on any trip. Fractional spoilage is now carried; test added.
+- Each sale gave at least 1 XP, so tapping single-unit sales farmed XP. The minimum is gone.
+- The market was far too generous (a bot compounded $500 into millions within hours). Market size, price spread, dealer cut, wagon prices and XP rates were re-tuned; numbers are in SPEC.md "Balance and tuning".
+
+## Open items, in priority order
+1. **Real-device checks** (only the owner can do these): install the PWA, offline reload, sound, import/export between phone and computer, the second-tab warning. Report anything that looks wrong.
+2. **Contracts are rarely worth taking for an optimizing player** (the bot did about 3 in 12 hours). Consider a reward bonus, extra XP, or making contracts the way to unlock something. Test with `tools/playtest.js`.
+3. **Late-game money has no sinks** after the stagecoach (guard re-hiring and repairs are small). Options: more expensive upgrades, wagon upgrades, town investments, or a score or prestige goal.
+4. **Cloud sync**: designed in docs/SYNC_PLAN.md (Google Drive app folder). Forks need their own credentials; see README. Not started.
+5. **Combat polish**: taking cover is weak; strength 5 outlaws are very hard for new players (pay-off or flee is the answer by design).
+6. **Painted art** (item 12) and a license file (README says not chosen).
+7. `src/ui/mock.js` and `dev_main.js` are out of date. Delete them or refresh them; they are never shipped.
+
+## DEV switch: travel speedup (before every release, check this)
+- `DEFAULT_TRAVEL_SPEEDUP` in `src/config.js` is **30** for route proofing (Omaha to Yankton about 8 s, to Portland about 100 s for a buckboard). It divides trip duration only; market regen, spoilage, repair and contract deadlines keep the normal clock.
+- Browser override: `?travel=N` (saved in localStorage), `?travel=1` for real pacing, `?travel=reset` to clear. Node tests and `tools/playtest.js` always use 1.
+- **Set `DEFAULT_TRAVEL_SPEEDUP` to 1 and bump `VERSION` in sw.js before releasing to players.**
+
+## How to work on it
+- Run everything: `npm test`. Balance runs: `npm run playtest -- --hours 12 --seeds 5 --strategy trader` (strategies: trader, cautious, fighter, casual). Try numbers without editing files with `--tune`.
+- Market size lives in `MARKET_SIZE` in `data/gen_economy.js`; change it and run `node data/gen_economy.js` rather than editing economy.json by hand. (`data/` also holds a few scratch `.txt` files from earlier work; they are not used by the game and can be deleted.)
+- If you change how main.js drives the engine (events, landing, XP, desertion), mirror it in `processTrips()` in tools/playtest.js.
+- **Bump `VERSION` in sw.js on every release** (now `ff-v9`) or players keep the cached old game.
+- Add a test with every new module; `validate.js` must stay clean; keep images under 300 KB and sounds under 200 KB.
+- Save format changes need a `migrate()` update in state.js and a test.
+
+## Decisions made with the owner
+- Single player, no accounts. Cross-device play by save codes and files now, Google Drive sync later.
+- Combat: tune the numbers and add escape options (pay-off 25%, guards as a one-time hire that may desert in boom towns).
+- Repair: free slow heal plus paid repair scaled by missing HP and cargo value.
+- GitHub Pages hosting; each fork brings its own sync credentials.

@@ -1,4 +1,4 @@
-import { GAME_MIN_PER_REAL_SEC } from "./config.js";
+import { GAME_MIN_PER_REAL_SEC, TRAVEL_SPEEDUP } from "./config.js";
 import { skillLevelFromXp } from "./progression.js";
 
 const MS_PER_GAME_MIN = 1000 / GAME_MIN_PER_REAL_SEC;
@@ -112,7 +112,7 @@ export function rollEvents(state, wagonUid, now, rng) {
     }
 
     const secondChance = Math.max(0.03, 0.10 - trailcraftLvl * 0.01);
-    if (durationMs >= 20_000 && rng() < secondChance) {
+    if (durationMs >= 20_000 / TRAVEL_SPEEDUP && rng() < secondChance) {
       const second = pickWeightedEvent(candidates, rng);
       if (second) {
         const frac = 0.72 + rng() * 0.2;

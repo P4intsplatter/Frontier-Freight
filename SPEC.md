@@ -1,0 +1,114 @@
+# Frontier Freight: SPEC (v1.4, reflects what is built)
+Single-player trade game, 1876 American West. Wagons carry goods between 45 towns, with weather and outlaw events, a shootout, guards, repairs and four skills. Supersedes v1.3. Where this file and the code disagree, the code wins; fix this file.
+
+## Stack
+- Vanilla JS ES modules, Canvas (map) + DOM (UI). No build step, no libraries.
+- `package.json` at the root: `{"type":"module"}` (required for Node tests) plus scripts: `npm test`, `npm run validate`, `npm run playtest`, `npm run serve`.
+- PWA (manifest.json, sw.js), Android Chrome, portrait, touch. Offline after the first load.
+- Saves: localStorage `ff_save_v1`. Also `ff_save_backup` (last import or new game, for undo), `ff_device_id`, `ff_muted`, `ff_install_dismissed`.
+- Engine modules are pure: no DOM, Date.now(), Math.random(). They receive `state`, `now` (ms), `rng` (mulberry32). `main.js` and `src/ui/*` are the impure layer.
+- Each data-using module exports `init(data)`. Tests and tools load /data with fs, the browser with fetch.
+- Budget: assets under 15 MB (repo is about 1.4 MB), each image under 300 KB, each sound under 200 KB. `node validate.js` enforces this.
+
+## Files
+```
+/index.html /style.css /manifest.json /sw.js /package.json /validate.js /README.md /NEXT.md /SPEC.md
+/src/   main.js config.js state.js economy.js travel.js events.js combat.js progression.js contracts.js
+        awards.js repair.js guards.js status.js transfer.js                       (engine)
+/src/ui/ fmt.js hud.js map_view.js market_ui.js inventory_ui.js contracts_ui.js skills_ui.js combat_ui.js
+         settings_ui.js install.js audio.js                                         (shipping UI)
+/src/ui/ mock.js dev_main.js                                                        (DEV ONLY, never cached by sw.js)
+/data/  towns goods economy wagons events contracts skills flavor (.json), gen_economy.js (builds economy.json)
+/art/   map.jpg (1536x1152, registered to the projection), goods_<id>.svg (40), wagon_<id>.svg (6),
+        town_normal|boom|bust.svg, marker_wagon.svg, tab_<map|market|wagons|contracts|skills>.svg, ui_panel.png, icon_192.png, icon_512.png
+/audio/ ambient.ogg travel.ogg gunshot.ogg cash.ogg                                 (synthesized)
+/fonts/ Rye-Regular, AlegreyaSans-Regular, AlegreyaSans-Bold (.woff2) + licenses
+/tests/ *.test.js (one per module)     /tools/ run_tests.js playtest.js     /docs/ SYNC_PLAN.md PLAYTEST.md
+```
+
+## Conventions
+- IDs: snake_case. Money: integer dollars. Weight: lbs. Distance: miles. Timestamps: real ms.
+- Map coordinate space 2048x1536 px, linear projection, lon -125..-93, lat 49.5..25.5. Towns store lat/lon only; pixels via `toPixel`. The image is stretched to that space; it was warped to match the projection, so `CAL` stays 0.
+- config.js exports: MILES_PER_PIXEL=1.08, GAME_MIN_PER_REAL_SEC=8 (one game-day = 3 real minutes), STARTING_CASH=500, TERRAINS, CAL, toPixel, mulberry32.
+- Travel is timestamp-based. Trip terrain = destination town's `terrain`.
+- rng is created in main.js from `seed + lastTick_ms` so reloads do not replay the same sequence.
+- Tuning numbers live in `TUNING`/`RATES`/constants blocks at the top of the module that uses them (see "Balance and tuning").
+
+## Data (validated by `node validate.js`)
+towns.json (45): {id, name, lat, lon, region, pop, terrain, tags[2-4]}
+- DEVIATION: `region` holds state/territory names, not the six v1.2 regions. Accepted as is.
+- tags: mining farming ranching railhead fort lumber river_port coastal trading_post boomtown capital
+goods.json (40): {id, name, category, base_price, weight, perish, tier}. wagons.json (6): buckboard, farm_wagon, freight_wagon, conestoga, mule_team, stagecoach with {capacity, speed_mph, durability, guard_slots, cost, unlock_level, terrain_mult}.
+economy.json: {town_id:{good_id:{prod,cons}}} (units per game-day; already scaled for market size, see Balance).
+events.json (20: 12 weather, 8 outlaw, outlaw strength 1 to 5), contracts.json (20), skills.json (4: trailcraft, marksmanship, bargaining, animal_handling; `effect.per_level` is the single source for effect sizes).
+flavor.json: {towns:{id:{desc<=140}}, events:{message_id:text}}
+
+## State
+{version:1, seed, cash, level, xp, skills:{id:xp}, wagons:[{uid,type_id,hp,guards,cargo,spoil?,location|null,trip|null}],
+ towns:{id:{stock,shock}}, contracts:{active:[],available:[]}, lastTick_ms, log:[], meta?:{rev,savedAt_ms,deviceId}}
+- `hp` may be fractional (free healing); the UI rounds. `spoil` is carried fractional spoilage per good, removed when empty.
+- `meta` is stamped by `save(state, {now, deviceId})`; used to compare saves across devices. `seed` identifies a game.
+- `towns[id].shock[goodId] = {mult, until_ms}`: temporary price shocks (drought, strike, ore strike).
+- Starter wagon = lowest `unlock_level` wagon (buckboard), starting in Omaha.
+
+`seen` (v1.6, extended v1.7): `{ [townId]: { at_ms, st, g: { [goodId]: [buy, sell, stock, flag] } } }`. `st` is the town's status when last seen (normal/boom/bust); `flag` is 0, 1 (boom price) or 2 (bust price) from a market shock on that good (`status.goodFlag`). `src/seen.js` snapshots every town that has a wagon in it each tick and again just before a trip starts. Unvisited towns have no entry. Only the ledger and map sheet read it; the engine never does.
+
+## Mercantile Ledger (v1.7)
+`src/ledger.js` (pure) turns `seen` into columns (towns, in first-visited order) and rows (goods) and works out the marks, always judged only against towns the player has seen: best buy (lowest buy among seen towns that had stock, needs 2+ towns), best sell (highest sell, needs 2+ towns), age class from real time since last seen (live under 2.5 s, fresh under 2 min, aging under 6 min, stale after; `FRESH_MS`/`STALE_MS`), boom/bust price flags, and the town's boom/bust status. `src/ui/ledger_ui.js` is a full-screen overlay opened from the Market tab or the map town sheet. Art hooks: `--ledger-art` on `:root` and the `.lg-*` classes in style.css.
+
+## Rules (as implemented)
+- **Market.** Price = base * clamp((baseline/(stock+0.25*baseline))^priceExp, priceMin, priceMax) * demand pressure * shock * side. Side is 1.0 less half the bargaining bonus when buying, and sellMult plus the bargaining bonus when selling. Each trade is priced at the stock level when it happens, in whole units (the market screen trades 1/5/10/25 per tap and re-prices between taps). Stock: dq/dt = (prod-cons) + driftK*(baseline-q), solved exactly per tick, clamped to [0, cap]; baseline = max(depthFloor, (prod+cons)*4), cap = max(2*baseline, prod*20). Random shocks are generated inside tick.
+- **Spoilage.** Perishable cargo loses `perish * spoilMult * game-days` of its quantity; fractions are carried so tick size does not matter.
+- **Travel.** mph = speed_mph * terrain_mult * (1+trailcraft bonus) * (1+animal_handling bonus). Duration ms = max(1000, miles/mph*60*1000/GAME_MIN_PER_REAL_SEC). A wagon below 25% durability cannot leave town (WAGON_TOO_DAMAGED).
+- **Events.** Rolled once when a trip starts (`rollEvents`), stored in `trip.events` with trigger times, fired by main.js when due. First-event chance 0.40 - 0.03*trailcraft level (min 0.10), second 0.10 - 0.01*level (min 0.03). Outlaw events leave `trip.pendingCombat`, which main.js turns into a fight (one at a time, others queue).
+- **Combat.** Actions: shoot, take_cover, reload, flee, payoff. Ends: won, lost, fled, paid. Numbers in `TUNING` (combat.js). Guards add crew HP and a support shot per round. Flee chance rises with animal_handling. Pay-off costs `payoffFrac` (25%) of the cargo's base value, minimum $25, and ends the fight with no loss and no XP. Losing costs 43% to 75% of cargo plus damage; fleeing costs 11% to 23%.
+- **Guards.** $100 each, up to the wagon's `guard_slots`, hired in town. On arrival in a boom town (a `boomtown`-tagged town, or one with an active ore strike) each guard has a 25% chance to desert.
+- **Repair.** Parked wagons heal 25% of max HP per game-day for free. Paying repairs instantly: max(10% of cargo base value, $20) times the share of HP missing, minimum $1.
+- **XP and level.** XP comes from arrival (trailcraft per mile, animal_handling per mile), sales (bargaining per dollar, no minimum so tapping single units cannot farm it), contract delivery, and fights (marksmanship). `progression.addXp` passes 35% of skill XP to the player's XP; level follows 100*level^1.6 (max 30). Wagons unlock by level.
+- **Contracts.** Templates resolve `from_tag`/`to_tag` to real towns, price = good base price * qty * reward_mult, deadlines are game-days converted by GAME_MIN_PER_REAL_SEC. Up to 5 active.
+
+## Engine API (as implemented)
+- config: see above
+- state: `init(data) newGame(seed) migrate(s) save(s, stamp?) load()`
+- economy: `init getPrice(state,town,good,"buy"|"sell") tick(state,now,rng) trade(state,uid,town,good,qty) TUNING`  (qty > 0 buys, qty < 0 sells; returns {ok, cost, error?}, cost is negative for a sale)
+- travel: `init distanceMiles(a,b) speedFor(state,uid,terrain) startTrip(state,uid,toId,now) progress(state,uid,now)`  (progress lands arrived wagons; the UI uses main.js's pure version instead)
+- events: `init rollEvents(state,uid,now,rng) applyEvent(state,uid,event)`
+- combat: `init TUNING payoffCost(wagon) startCombat(state,uid,strength,rng) playerAction(cs,action,rng) resolve(state,uid,cs)`; combatState.status "active"|"won"|"lost"|"fled"|"paid"
+- progression: `init skillLevelFromXp skillProgress skillBonus playerProgress addXp unlocked`
+- contracts: `init refresh(state,now,rng) accept(state,id,now) deliver(state,uid,id,now) view(state,now)`
+- awards: `RATES forArrival forSale forDelivery forCombat combatXp describe`
+- repair: `init maxHp canTravel cargoValue repairCost quote heal(state,fromMs,toMs) repair(state,uid)` plus constants
+- guards: `init slotsFor quote hire rollDesertion` plus GUARD_COST, DESERT_CHANCE
+- status: `init townStatus(state,townId,now)` -> "boom" | "bust" | "normal"
+- transfer: `encodeSave decodeSave fileText prepareImport summarize compare` (save codes `FF1.<payload>.<crc>`)
+
+## UI api (provided by main.js; mock.js is an older reference and is not kept in sync)
+Every UI module exports `mount(rootEl, state, api)` and `update(state, now)`. Tabs are built by hud.js.
+- Shared: data:{towns,goods,wagons}, toPixel, town(id), townName(id), blurb(id), townStatus(id), activeWagon(), cycleWagon(), setActiveWagon(uid), wagonName(w), openSettings()
+- Market/travel: getPrice, trade(uid,town,good,qty), cargoWeight(uid), capacityFor(uid), quoteTrip(uid,to,now) -> {distanceMiles, etaMs}, startTrip(uid,to,now), progress(uid,now) -> {fraction,x,y,arrived}
+- Wagons: buyWagon(typeId), repairQuote(uid), repair(uid), guardQuote(uid), hireGuard(uid)
+- Contracts: contracts(now) -> {available:[V], active:[V]}, acceptContract(id), deliverContract(id). V = {id,title,goodId,qty,fromName,toName,reward,deadlineMs|null,minLevel,locked,canDeliver}
+- Combat: combat() -> combatState|null, combatAction(action), combatResolve() -> {won,status,paid,lootCash,cargoLost,damage,xp,xpSkill,levelUps}. combatResolve is called ONCE, applies the result, and clears combat() to null.
+- Skills: skills() -> {player, skills:[{id,name,level,max,xp,into,need,pct,effect,now}]}
+- Save transfer: exportCode(), exportFile(), previewImport(text), applyImport(), hasBackup(), undoImport(), newGame(), storagePersisted(), requestPersist()
+- Tabs: Map, Market, Wagons, Contracts, Skills. Combat and Settings are modals appended to #app. Sound has a mute button; the install button appears when the browser offers it.
+
+## Balance and tuning
+Numbers were tuned with `tools/playtest.js`, a bot that plays the real engine (see docs/PLAYTEST.md for results).
+- Market size: every town's prod/cons in economy.json is 0.12 of the original (a pure data scale). `data/gen_economy.js` generates economy.json; its `MARKET_SIZE` constant is that 0.12, and re-running `node data/gen_economy.js` reproduces the shipped file exactly. `economy.TUNING`: priceMin 0.6, priceMax 1.7, priceExp 0.55, demandCap 0.2, sellMult 0.53, depthFloor 3, driftK 0.3, volume 1 (spare dial).
+- Wagon costs are 2x the original: buckboard 360, farm wagon 900, freight 2300, conestoga 4800, mule team 8400, stagecoach 11000.
+- XP rates (`awards.RATES`): 4 miles per trailcraft XP, 8 per animal_handling XP, $10 per bargaining XP on sales, $8 on deliveries.
+- Combat (`combat.TUNING`): a new buckboard beats strength 1 about 98% of the time, strength 3 about 30%, strength 5 almost never; guards and marksmanship raise this a lot.
+- Marksmanship accuracy is +3% per level (skills.json).
+- Events: see Rules.
+To try numbers without editing files: `node tools/playtest.js --tune '{"economy":{"sellMult":0.5},"awards":{"payoutPerBargainXp":8}}'`.
+
+## Deviations and known issues
+- `region` field deviation in towns.json (see Data).
+- Taking cover is weak: it costs your shot and helps mainly with guards.
+- Late game has no money sinks after the stagecoach: money keeps growing with nothing to buy.
+- Strength 5 outlaws are only beatable with a strong build; new players should pay off or flee.
+- The market screen shows the marginal unit price; a trade's average price differs slightly. The trade result reports the real total.
+- `mock.js` and `dev_main.js` are dev-only references and are out of date.
+- Painted art (NEXT.md P2 item 12) is not done; art is procedural SVG/PNG.
+- Cloud sync is designed (docs/SYNC_PLAN.md) but not built. Cross-device play works through save codes and files.

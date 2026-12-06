@@ -1,6 +1,32 @@
 export const MILES_PER_PIXEL = 1.08;
 export const GAME_MIN_PER_REAL_SEC = 8;
 export const STARTING_CASH = 500;
+
+// ---- DEV: travel-only speedup -------------------------------------------------
+// Divides trip duration ONLY. Market regen, spoilage, repair and contract deadlines
+// still run on the normal clock. Set DEFAULT_TRAVEL_SPEEDUP to 1 before a release.
+// Override in the browser with ?travel=N (saved in localStorage so the installed PWA
+// keeps it); ?travel=1 restores real pacing, ?travel=reset clears the override.
+// Node (tests, tools/playtest.js) always uses 1 so balance runs stay true.
+export const DEFAULT_TRAVEL_SPEEDUP = 30;
+const TRAVEL_KEY = "ff_dev_travel";
+
+function readTravelSpeedup() {
+  if (typeof window === "undefined") return 1;
+  try {
+    const q = new URLSearchParams(window.location.search).get("travel");
+    if (q === "reset") localStorage.removeItem(TRAVEL_KEY);
+    else if (q !== null) localStorage.setItem(TRAVEL_KEY, q);
+    const raw = localStorage.getItem(TRAVEL_KEY);
+    const v = raw === null ? DEFAULT_TRAVEL_SPEEDUP : Number(raw);
+    if (Number.isFinite(v) && v >= 1 && v <= 1000) return v;
+  } catch (e) { /* storage blocked: fall through */ }
+  return DEFAULT_TRAVEL_SPEEDUP;
+}
+export const TRAVEL_SPEEDUP = readTravelSpeedup();
+if (typeof window !== "undefined" && TRAVEL_SPEEDUP !== 1) {
+  console.info(`[dev] travel speedup x${TRAVEL_SPEEDUP} (?travel=1 for normal)`);
+}
 export const TERRAINS = ["plains", "desert", "mountain", "forest", "river"];
 export const CAL = { dx: 0, dy: 0 };
 
