@@ -9,6 +9,9 @@ import {
   addXp,
   unlocked,
   skillLevelFromXp,
+  skillProgress,
+  skillBonus,
+  playerProgress,
 } from "../src/progression.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -176,6 +179,51 @@ function makeState(overrides = {}) {
     assert.ok(Array.isArray(s.xp_curve) && s.xp_curve.length >= 2);
     assert.ok(s.effect && s.effect.stat);
   }
+}
+
+
+// skillProgress / skillBonus / playerProgress (used by the Skills tab and the engine)
+{
+  for (const def of skills) {
+    const z = skillProgress(def.id, 0);
+    assert.equal(z.level, 0);
+    assert.equal(z.into, 0);
+    assert.equal(z.need, def.xp_curve[0]);
+    assert.equal(z.pct, 0);
+
+    // exactly at the first threshold: level 1, nothing into the next level
+    const at = skillProgress(def.id, def.xp_curve[0]);
+    assert.equal(at.level, 1);
+    assert.equal(at.into, 0);
+
+    // half way through level 0
+    const half = skillProgress(def.id, def.xp_curve[0] / 2);
+    assert.equal(half.level, 0);
+    assert.ok(Math.abs(half.pct - 0.5) < 1e-9);
+
+    // level always agrees with skillLevelFromXp
+    for (const xp of [0, 50, 99, 100, 500, 2500, 99999]) {
+      assert.equal(skillProgress(def.id, xp).level, skillLevelFromXp(def.id, xp));
+    }
+
+    // max level: pct 1, need 0
+    const top = skillProgress(def.id, 10_000_000);
+    assert.equal(top.level, def.max_level);
+    assert.equal(top.need, 0);
+    assert.equal(top.pct, 1);
+
+    // bonus = level * per_level
+    const st = { skills: { [def.id]: 10_000_000 } };
+    assert.ok(Math.abs(skillBonus(st, def.id) - def.max_level * def.effect.per_level) < 1e-9);
+    assert.equal(skillBonus({ skills: {} }, def.id), 0);
+  }
+  assert.equal(skillBonus({ skills: { trailcraft: 5 } }, "nope"), 0);
+
+  const p1 = playerProgress({ level: 1, xp: 50 });
+  assert.equal(p1.need, 100);
+  assert.equal(p1.pct, 0.5);
+  assert.equal(playerProgress({ level: 30, xp: 5 }).need, 0);
+  assert.equal(playerProgress({}).level, 1);
 }
 
 console.log("progression.test.js: all assertions passed");

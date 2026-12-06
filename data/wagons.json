@@ -6,7 +6,7 @@
     "speed_mph": 5.5,
     "durability": 80,
     "guard_slots": 0,
-    "cost": 180,
+    "cost": 360,
     "unlock_level": 1,
     "terrain_mult": {
       "plains": 1.1,
@@ -23,7 +23,7 @@
     "speed_mph": 4.2,
     "durability": 120,
     "guard_slots": 1,
-    "cost": 450,
+    "cost": 900,
     "unlock_level": 3,
     "terrain_mult": {
       "plains": 1.05,
@@ -40,7 +40,7 @@
     "speed_mph": 3.4,
     "durability": 180,
     "guard_slots": 2,
-    "cost": 1150,
+    "cost": 2300,
     "unlock_level": 7,
     "terrain_mult": {
       "plains": 1.0,
@@ -57,7 +57,7 @@
     "speed_mph": 3.0,
     "durability": 240,
     "guard_slots": 3,
-    "cost": 2400,
+    "cost": 4800,
     "unlock_level": 11,
     "terrain_mult": {
       "plains": 1.0,
@@ -74,7 +74,7 @@
     "speed_mph": 2.8,
     "durability": 300,
     "guard_slots": 3,
-    "cost": 4200,
+    "cost": 8400,
     "unlock_level": 15,
     "terrain_mult": {
       "plains": 0.95,
@@ -91,7 +91,7 @@
     "speed_mph": 7.2,
     "durability": 160,
     "guard_slots": 4,
-    "cost": 5500,
+    "cost": 11000,
     "unlock_level": 19,
     "terrain_mult": {
       "plains": 1.15,

@@ -55,7 +55,7 @@ Rules (unchanged): keep engine modules pure, one file plus one test per task, ru
 - Run everything: `npm test`. Balance runs: `npm run playtest -- --hours 12 --seeds 5 --strategy trader` (strategies: trader, cautious, fighter, casual). Try numbers without editing files with `--tune`.
 - Market size lives in `MARKET_SIZE` in `data/gen_economy.js`; change it and run `node data/gen_economy.js` rather than editing economy.json by hand. (`data/` also holds a few scratch `.txt` files from earlier work; they are not used by the game and can be deleted.)
 - If you change how main.js drives the engine (events, landing, XP, desertion), mirror it in `processTrips()` in tools/playtest.js.
-- **Bump `VERSION` in sw.js on every release** (now `ff-v9`) or players keep the cached old game.
+- **Bump `VERSION` in sw.js on every release** (now `ff-v10`) or players keep the cached old game.
 - Add a test with every new module; `validate.js` must stay clean; keep images under 300 KB and sounds under 200 KB.
 - Save format changes need a `migrate()` update in state.js and a test.
 

@@ -7,6 +7,9 @@
  * Schema output: { "<town_id>": { "<good_id>": { prod, cons } } }
  * (units per game-day; omits goods where both prod and cons are 0)
  *
+ * MARKET_SIZE scales every rate after rounding. It was set to 0.12 by the v1.4 balance pass
+ * (see docs/PLAYTEST.md); the whole-number rules below describe the *relative* shape of the economy.
+ *
  * Usage: node gen_economy.js [dataDir]
  */
 
@@ -212,6 +215,7 @@ function popScale(pop) {
   return Math.pow(safePop / 2500, 0.5);
 }
 
+const MARKET_SIZE = 0.12;
 const goodMeta = new Map(goods.map((g) => [g.id, g]));
 const economy = {};
 
@@ -257,7 +261,10 @@ for (const town of towns) {
     const cons = Math.round(vals.cons * tierMult);
 
     if (prod > 0 || cons > 0) {
-      townEcon[goodId] = { prod, cons };
+      townEcon[goodId] = {
+        prod: Math.round(prod * MARKET_SIZE * 100) / 100,
+        cons: Math.round(cons * MARKET_SIZE * 100) / 100,
+      };
     }
   }
 

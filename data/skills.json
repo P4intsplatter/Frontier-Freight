@@ -16,7 +16,7 @@
     "xp_curve": [100, 1.5],
     "effect": {
       "stat": "combat_accuracy",
-      "per_level": 0.06
+      "per_level": 0.03
     }
   },
   {

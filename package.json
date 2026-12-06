@@ -1,1 +1,12 @@
-{ "type": "module" }
+{
+  "name": "frontier-freight",
+  "version": "1.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tools/run_tests.js",
+    "validate": "node validate.js",
+    "playtest": "node tools/playtest.js",
+    "serve": "python3 -m http.server 8000"
+  }
+}

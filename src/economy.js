@@ -1,7 +1,7 @@
 import { GAME_MIN_PER_REAL_SEC } from "./config.js";
+import { skillBonus } from "./progression.js";
 
 const MS_PER_GAME_DAY = (24 * 60 * 1000) / GAME_MIN_PER_REAL_SEC;
-const STOCK_DRIFT_K = 0.3; // per game-day pull toward baseline stock (regional trade)
 
 let goodsById = new Map();
 let economyByTown = {};
@@ -35,16 +35,28 @@ export function init(data) {
   }
 }
 
+// Market tuning in one place (tools/playtest.js can override these for balance runs).
+export const TUNING = {
+  priceMin: 0.6,    // cheapest a good gets when a town is flooded with it (multiple of base price)
+  priceMax: 1.7,    // dearest when a town has none
+  priceExp: 0.55,   // how sharply price follows stock
+  demandCap: 0.2,   // extra price pressure in towns that consume more than they produce (capped by this value)
+  sellMult: 0.53,   // what a town pays you, as a share of its buy price (the dealer's cut)
+  volume: 1,        // market size: multiplies every town's production and consumption in economy.json
+  depthFloor: 3,    // minimum baseline stock (units) for any good a town deals in
+  driftK: 0.3,      // per game-day pull of stock toward its baseline (regional trade refilling shelves)
+};
+
 function getStockAndDemand(state, townId, goodId) {
   const townState = state?.towns?.[townId];
   const stock = Number.isFinite(Number(townState?.stock?.[goodId]))
     ? Math.max(0, Number(townState.stock[goodId]))
     : 0;
   const rates = economyByTown?.[townId]?.[goodId] || {};
-  const prod = Number(rates.prod) || 0;
-  const cons = Number(rates.cons) || 0;
-  const baselineStock = Math.max(10, (prod + cons) * 4);
-  const demandPressure = cons > prod ? 1 + Math.min(0.5, (cons - prod) / Math.max(1, baselineStock)) : 1;
+  const prod = (Number(rates.prod) || 0) * TUNING.volume;
+  const cons = (Number(rates.cons) || 0) * TUNING.volume;
+  const baselineStock = Math.max(TUNING.depthFloor, (prod + cons) * 4);
+  const demandPressure = cons > prod ? 1 + Math.min(TUNING.demandCap, (cons - prod) / Math.max(1, baselineStock)) : 1;
   return { stock, prod, cons, baselineStock, demandPressure };
 }
 
@@ -58,9 +70,7 @@ function getActiveShockMult(townState, goodId, now) {
 }
 
 function getBargainingDiscountOrBonus(state) {
-  const xp = Number(state?.skills?.bargaining) || 0;
-  const level = Math.min(10, Math.floor(xp / 100));
-  return level * 0.02;
+  return skillBonus(state, "bargaining");
 }
 
 export function getPrice(state, townId, goodId, side = "buy") {
@@ -72,11 +82,11 @@ export function getPrice(state, townId, goodId, side = "buy") {
 
   // Price rises as stock falls relative to baseline stock / demand
   const ratio = baselineStock / Math.max(1, stock + baselineStock * 0.25);
-  const clampedRatio = Math.max(0.45, Math.min(2.6, Math.pow(ratio, 0.55)));
+  const clampedRatio = Math.max(TUNING.priceMin, Math.min(TUNING.priceMax, Math.pow(ratio, TUNING.priceExp)));
   const shockMult = getActiveShockMult(state?.towns?.[townId], goodId, state?.lastTick_ms ?? 0);
 
   const skillAdj = getBargainingDiscountOrBonus(state);
-  const sideMult = side === "sell" ? Math.max(0.4, 0.72 + skillAdj) : Math.max(0.75, 1.0 - skillAdj * 0.5);
+  const sideMult = side === "sell" ? Math.max(0.4, TUNING.sellMult + skillAdj) : Math.max(0.75, 1.0 - skillAdj * 0.5);
 
   const rawPrice = basePrice * clampedRatio * demandPressure * shockMult * sideMult;
   return Math.max(1, Math.round(rawPrice));
@@ -181,18 +191,18 @@ export function tick(state, now, rng) {
 
       for (const [goodId, rates] of Object.entries(econ || {})) {
         const good = goodsById.get(goodId);
-        const prod = Number(rates?.prod) || 0;
-        const cons = Number(rates?.cons) || 0;
+        const prod = (Number(rates?.prod) || 0) * TUNING.volume;
+        const cons = (Number(rates?.cons) || 0) * TUNING.volume;
         const perishRate = Math.max(0, Number(good?.perish) || 0);
 
         let qty = Number(townState.stock[goodId]) || 0;
         // Bounded stock model: net production plus regional trade pulling stock
         // toward a baseline. Exact solution of dq/dt = (prod-cons) + K*(base-q),
         // so any elapsed time (including offline) stays stable.
-        const baseline = Math.max(10, (prod + cons) * 4);
+        const baseline = Math.max(TUNING.depthFloor, (prod + cons) * 4);
         const cap = Math.max(baseline * 2, prod * 20);
-        const qEq = baseline + (prod - cons) / STOCK_DRIFT_K;
-        qty = qEq + (qty - qEq) * Math.exp(-STOCK_DRIFT_K * gameDays);
+        const qEq = baseline + (prod - cons) / TUNING.driftK;
+        qty = qEq + (qty - qEq) * Math.exp(-TUNING.driftK * gameDays);
         qty = Math.min(cap, Math.max(0, qty));
 
         if (perishRate > 0 && qty > 0) {
@@ -210,6 +220,9 @@ export function tick(state, now, rng) {
     if (Array.isArray(state.wagons)) {
       for (const wagon of state.wagons) {
         if (!wagon?.cargo || typeof wagon.cargo !== "object") continue;
+        // Cargo is whole units, so fractional spoilage is carried in wagon.spoil[goodId] until it adds up
+        // to a unit. (Flooring on every tick used to destroy a unit per tick, however small the rate.)
+        const spoil = wagon.spoil && typeof wagon.spoil === "object" ? wagon.spoil : {};
         for (const [goodId, rawQty] of Object.entries(wagon.cargo)) {
           const qty = Number(rawQty) || 0;
           if (qty <= 0) continue;
@@ -217,14 +230,23 @@ export function tick(state, now, rng) {
           const perishRate = Math.max(0, Number(good?.perish) || 0);
           if (perishRate > 0) {
             const effectivePerish = Math.min(0.95, perishRate * spoilMult * gameDays);
-            const remaining = Math.max(0, Math.floor(qty * (1 - effectivePerish)));
+            const owed = qty * effectivePerish + (Number(spoil[goodId]) || 0);
+            const lost = Math.min(qty, Math.floor(owed));
+            const remaining = qty - lost;
             if (remaining <= 0) {
               delete wagon.cargo[goodId];
+              delete spoil[goodId];
             } else {
               wagon.cargo[goodId] = remaining;
+              spoil[goodId] = owed - lost;
             }
           }
         }
+        for (const goodId of Object.keys(spoil)) {
+          if (!(Number(wagon.cargo[goodId]) > 0) || !(spoil[goodId] > 0)) delete spoil[goodId];
+        }
+        if (Object.keys(spoil).length) wagon.spoil = spoil;
+        else delete wagon.spoil;
       }
     }
   } else {

@@ -25,15 +25,20 @@ const mk = () => ({ level: 1, xp: 0, skills: { trailcraft: 0, marksmanship: 0, b
 // sale and delivery feed bargaining; nothing for $0 or negative
 {
   const s = mk();
+  const R = awards.RATES;
   awards.forSale(s, 1000);
-  assert.equal(s.skills.bargaining, 50);
-  awards.forSale(s, 5);
-  assert.equal(s.skills.bargaining, 51, 'tiny sale still gives 1');
+  const sale = Math.floor(1000 / R.payoutPerBargainXp);
+  assert.equal(s.skills.bargaining, sale);
+  const tiny = Math.floor(R.payoutPerBargainXp) - 1; // a sale too small to earn a whole XP
+  awards.forSale(s, tiny);
+  assert.equal(s.skills.bargaining, sale, 'a tiny sale gives no XP, so single-unit taps cannot be farmed');
+  for (let i = 0; i < 100; i++) awards.forSale(s, tiny);
+  assert.equal(s.skills.bargaining, sale, 'a hundred tiny sales still give nothing');
   awards.forSale(s, 0);
   awards.forSale(s, -20);
-  assert.equal(s.skills.bargaining, 51);
+  assert.equal(s.skills.bargaining, sale);
   awards.forDelivery(s, 300);
-  assert.equal(s.skills.bargaining, 81);
+  assert.equal(s.skills.bargaining, sale + Math.max(1, Math.floor(300 / R.rewardPerBargainXp)));
 }
 
 // combat: win beats lose/flee, bonus scales with strength
@@ -47,6 +52,22 @@ const mk = () => ({ level: 1, xp: 0, skills: { trailcraft: 0, marksmanship: 0, b
   assert.equal(w3.skills.marksmanship, 30);
   assert.equal(lost.skills.marksmanship, 5);
   assert.equal(fled.skills.marksmanship, 5);
+}
+
+// combatXp matches what forCombat grants
+{
+  assert.equal(awards.combatXp('won', 1), 20);
+  assert.equal(awards.combatXp('won', 4), 35);
+  assert.equal(awards.combatXp('lost', 4), 5);
+  assert.equal(awards.combatXp('fled', 1), 5);
+  assert.equal(awards.combatXp('paid', 3), 0, 'paying off earns no XP');
+  const paid = mk();
+  assert.deepEqual(awards.forCombat(paid, 'paid', 3), []);
+  assert.equal(paid.skills.marksmanship, 0);
+  assert.equal(awards.combatXp('won', undefined), 20);
+  const s = mk();
+  awards.forCombat(s, 'won', 4);
+  assert.equal(s.skills.marksmanship, awards.combatXp('won', 4));
 }
 
 // level-ups are reported and state.level only goes up

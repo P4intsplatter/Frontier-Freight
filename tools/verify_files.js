@@ -1,6 +1,6 @@
 // Checks that your folder matches the files the assistant last delivered.
 //   node tools/verify_files.js           lists MISSING / DIFFERENT files (exit code 1 if any)
-//   node tools/verify_files.js --write   rewrites MANIFEST.json from the current folder
+//   node tools/verify_files.js --write   rewrites tools/file_hashes.json from the current folder
 // Text files are compared with line endings normalised, so Windows CRLF does not cause false alarms.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,7 +8,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MANIFEST = path.join(root, 'MANIFEST.json');
+const MANIFEST = path.join(root, 'tools', 'file_hashes.json'); // not named manifest.json: that is the app's PWA manifest
 const SKIP = new Set(['node_modules', '.git']);
 const TEXT = /\.(js|json|css|html|md|txt|svg|webmanifest)$/;
 
@@ -30,11 +30,11 @@ function hash(rel) {
 
 if (process.argv.includes('--write')) {
   const m = {};
-  for (const rel of walk(root).sort()) if (rel !== 'MANIFEST.json') m[rel] = hash(rel);
+  for (const rel of walk(root).sort()) if (rel !== 'tools/file_hashes.json') m[rel] = hash(rel);
   fs.writeFileSync(MANIFEST, JSON.stringify(m, null, 1) + '\n');
-  console.log(`wrote MANIFEST.json (${Object.keys(m).length} files)`);
+  console.log(`wrote tools/file_hashes.json (${Object.keys(m).length} files)`);
 } else {
-  if (!fs.existsSync(MANIFEST)) { console.error('MANIFEST.json is missing from the root folder.'); process.exit(1); }
+  if (!fs.existsSync(MANIFEST)) { console.error('tools/file_hashes.json is missing.'); process.exit(1); }
   const m = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
   const bad = [];
   for (const [rel, h] of Object.entries(m)) {

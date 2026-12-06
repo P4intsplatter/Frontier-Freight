@@ -6,8 +6,8 @@ import { addXp } from './progression.js';
 export const RATES = {
   milesPerTrailcraftXp: 4,   // 200 mile trip = 50 trailcraft XP
   milesPerAnimalXp: 8,       // 200 mile trip = 25 animal_handling XP
-  payoutPerBargainXp: 20,    // $1,000 sale = 50 bargaining XP
-  rewardPerBargainXp: 10,    // $300 contract = 30 bargaining XP
+  payoutPerBargainXp: 10,    // $1,000 sale = 100 bargaining XP
+  rewardPerBargainXp: 8,     // $320 contract = 40 bargaining XP
   fightWinXp: 15,            // marksmanship, plus strengthBonusXp per outlaw strength
   strengthBonusXp: 5,
   fightOtherXp: 5,           // lost or fled: you still learned something
@@ -31,11 +31,11 @@ export function forArrival(state, miles) {
   return ups;
 }
 
-/** Sold goods for `payout` dollars. */
+/** Sold goods for `payout` dollars. No minimum: otherwise tapping "sell 1" over and over would farm XP. */
 export function forSale(state, payout) {
   const ups = [];
   const p = Math.max(0, Number(payout) || 0);
-  if (p > 0) grant(state, 'bargaining', Math.max(1, p / RATES.payoutPerBargainXp), ups);
+  if (p > 0) grant(state, 'bargaining', p / RATES.payoutPerBargainXp, ups);
   return ups;
 }
 
@@ -47,12 +47,17 @@ export function forDelivery(state, reward) {
   return ups;
 }
 
+/** Marksmanship XP for a finished shootout (status "won", "lost", "fled" or "paid"). */
+export function combatXp(status, strength) {
+  if (status === 'paid') return 0; // no fight, nothing learned
+  const s = Math.max(1, Number(strength) || 1);
+  return status === 'won' ? RATES.fightWinXp + s * RATES.strengthBonusXp : RATES.fightOtherXp;
+}
+
 /** Shootout finished with combatState.status "won", "lost" or "fled". */
 export function forCombat(state, status, strength) {
   const ups = [];
-  const s = Math.max(1, Number(strength) || 1);
-  const xp = status === 'won' ? RATES.fightWinXp + s * RATES.strengthBonusXp : RATES.fightOtherXp;
-  grant(state, 'marksmanship', xp, ups);
+  grant(state, 'marksmanship', combatXp(status, strength), ups);
   return ups;
 }
 

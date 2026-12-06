@@ -79,13 +79,13 @@ function makeState(overrides = {}) {
 // 2. tick: production/consumption and perishing over a game day
 {
   const state = makeState({ lastTick_ms: 10_000_000 });
-  const deadwoodRates = economyData.deadwood.iron_ore; // prod: 25, cons: 0
-  const startOre = 50;
+  const deadwoodRates = economyData.deadwood.iron_ore; // produces, consumes nothing
+  const startOre = 5; // below the town's equilibrium stock, so a producer's shelves refill
   state.towns.deadwood.stock.iron_ore = startOre;
 
   const perishGood = goodsData.find((g) => g.perish > 0);
   assert.ok(perishGood, "Expected at least one perishable good in goods.json");
-  state.wagons[0].cargo[perishGood.id] = 100;
+  state.wagons[0].cargo[perishGood.id] = 100 / perishGood.perish; // spoils about 100 units in a game-day
 
   const rng = mulberry32(42);
   const nextNow = state.lastTick_ms + MS_PER_GAME_DAY;
@@ -96,7 +96,7 @@ function makeState(overrides = {}) {
   assert.ok(oreAfter > startOre, "Producer stock should grow");
   assert.ok(oreAfter < startOre + 3 * (deadwoodRates.prod - deadwoodRates.cons), "Growth after one day stays bounded");
   assert.ok(
-    state.wagons[0].cargo[perishGood.id] < 100,
+    state.wagons[0].cargo[perishGood.id] < 100 / perishGood.perish,
     `Expected cargo of ${perishGood.id} to perish after 1 game day`
   );
 }
@@ -215,4 +215,37 @@ function makeState(overrides = {}) {
   const state = makeState({ lastTick_ms: 10_000_000 });
   economy.tick(state, state.lastTick_ms + 365 * MS_PER_GAME_DAY, mulberry32(3));
   for (const t of Object.values(state.towns)) for (const q of Object.values(t.stock)) assert.ok(q >= 0 && q < 5000);
+}
+
+// 7. cargo spoilage is independent of tick size (it used to destroy one unit per tick)
+{
+  const rateOf = (id) => goodsData.find((g) => g.id === id).perish;
+  const run = (steps) => {
+    const state = makeState({ lastTick_ms: 5_000_000 });
+    state.wagons[0].cargo = { hard_tack: 200, gold_dust: 40 };
+    state.wagons[0].location = null;
+    const start = state.lastTick_ms;
+    const total = MS_PER_GAME_DAY; // one game-day
+    const rng = mulberry32(9);
+    for (let i = 1; i <= steps; i++) economy.tick(state, start + (total * i) / steps, rng);
+    return state.wagons[0];
+  };
+  const oneStep = run(1), manySteps = run(180), tiny = run(2000);
+  const expectLoss = (qty, id) => qty * rateOf(id);
+  for (const w of [oneStep, manySteps, tiny]) {
+    const lostTack = 200 - w.cargo.hard_tack;
+    assert.ok(Math.abs(lostTack - expectLoss(200, 'hard_tack')) <= 1.5, `hard_tack lost ${lostTack}, expected about ${expectLoss(200, 'hard_tack')}`);
+    assert.ok(w.cargo.gold_dust === 40 || rateOf('gold_dust') > 0, 'non-perishable goods are untouched');
+  }
+  assert.ok(Math.abs(oneStep.cargo.hard_tack - manySteps.cargo.hard_tack) <= 1, 'one big tick and many small ticks agree');
+  assert.ok(Math.abs(manySteps.cargo.hard_tack - tiny.cargo.hard_tack) <= 1, 'tick size does not matter');
+  // the carried remainder never reaches a whole unit and is cleaned up once the cargo is gone
+  const w = run(180);
+  for (const v of Object.values(w.spoil || {})) assert.ok(v >= 0 && v < 1);
+  const gone = makeState({ lastTick_ms: 5_000_000 });
+  gone.wagons[0].cargo = { hard_tack: 1 };
+  economy.tick(gone, gone.lastTick_ms + 400 * MS_PER_GAME_DAY, mulberry32(1)); // 95% cap per tick, then more ticks
+  for (let i = 0; i < 400 && gone.wagons[0].cargo.hard_tack; i++) economy.tick(gone, gone.lastTick_ms + 100 * MS_PER_GAME_DAY, mulberry32(i));
+  assert.equal(gone.wagons[0].cargo.hard_tack, undefined);
+  assert.equal(gone.wagons[0].spoil, undefined);
 }

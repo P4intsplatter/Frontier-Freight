@@ -18,15 +18,17 @@ function skillDef(skillId) {
   return catalog.skills.find((s) => s && s.id === skillId) || null;
 }
 
-/**
- * Compute current level for a skill from its XP.
- * Uses xp_curve: [base, growth]. Level starts at 0.
- */
-export function skillLevelFromXp(skillId, xp) {
+// Fallback effect sizes, identical to data/skills.json, used when skills data is not loaded (tests).
+const DEFAULT_PER_LEVEL = { trailcraft: 0.04, marksmanship: 0.06, bargaining: 0.03, animal_handling: 0.035 };
+
+// Walk the xp curve: level reached, XP into the current level, XP needed for the next one.
+function walk(skillId, xp) {
   const def = skillDef(skillId);
   const rawXp = Math.max(0, Number(xp) || 0);
   if (!def || !Array.isArray(def.xp_curve) || def.xp_curve.length < 2) {
-    return Math.min(5, Math.floor(rawXp / 100));
+    const max = 5;
+    const level = Math.min(max, Math.floor(rawXp / 100));
+    return { level, max, into: level >= max ? 0 : rawXp - level * 100, need: level >= max ? 0 : 100 };
   }
   const [base, growth] = def.xp_curve.map(Number);
   const max = Number(def.max_level) || 10;
@@ -39,7 +41,37 @@ export function skillLevelFromXp(skillId, xp) {
     level += 1;
     need = Math.round(need * g);
   }
-  return level;
+  return level >= max ? { level, max, into: 0, need: 0 } : { level, max, into: remaining, need };
+}
+
+/**
+ * Compute current level for a skill from its XP.
+ * Uses xp_curve: [base, growth]. Level starts at 0.
+ */
+export function skillLevelFromXp(skillId, xp) {
+  return walk(skillId, xp).level;
+}
+
+/** {level, max, into, need, pct}: progress toward the next level (need is 0 at max level). */
+export function skillProgress(skillId, xp) {
+  const w = walk(skillId, xp);
+  return { ...w, pct: w.need > 0 ? Math.min(1, w.into / w.need) : 1 };
+}
+
+/** Fractional bonus from a skill: level * effect.per_level (e.g. 0.12 = +12%). */
+export function skillBonus(state, skillId) {
+  const def = skillDef(skillId);
+  const per = Number(def?.effect?.per_level);
+  const perLevel = Number.isFinite(per) ? per : DEFAULT_PER_LEVEL[skillId] || 0;
+  return skillLevelFromXp(skillId, state?.skills?.[skillId]) * perLevel;
+}
+
+/** Player level progress. Same curve as addXp: 100 * level^1.6, capped at level 30. */
+export function playerProgress(state) {
+  const level = Math.max(1, Number(state?.level) || 1);
+  const xp = Math.max(0, Number(state?.xp) || 0);
+  const need = level >= 30 ? 0 : Math.round(100 * Math.pow(level, 1.6));
+  return { level, xp, need, pct: need > 0 ? Math.min(1, xp / need) : 1 };
 }
 
 /**

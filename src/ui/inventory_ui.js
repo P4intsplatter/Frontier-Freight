@@ -1,6 +1,8 @@
 // Wagons tab: fleet, cargo and wagon shop.
 // api needs: activeWagon(), setActiveWagon(uid), wagonName(w), townName(id), capacityFor(uid), cargoWeight(uid),
-//            data:{goods,wagons}, buyWagon(typeId) -> {ok, error?}
+//            data:{goods,wagons}, buyWagon(typeId) -> {ok, error?},
+//            repairQuote(uid) -> {hp,max,full,inTown,canTravel,cost,healsPerMin}, repair(uid) -> {ok, cost?, error?},
+//            guardQuote(uid) -> {guards,slots,cost,canHire,reason}, hireGuard(uid) -> {ok, cost?, error?}
 import { money, lbs, num, dur, pretty, ART } from './fmt.js';
 
 let root, api, S, N = 0, last = '', note = { text: '', good: true };
@@ -11,7 +13,13 @@ export function mount(rootEl, state, a) {
   root.onclick = e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b.dataset.use) api.setActiveWagon(b.dataset.use);
-    else if (b.dataset.shop) {
+    else if (b.dataset.hire) {
+      const r = api.hireGuard(b.dataset.hire);
+      note = r.ok ? { text: `Guard hired for ${money(r.cost)}.`, good: true } : { text: r.error || 'Could not hire a guard.', good: false };
+    } else if (b.dataset.repair) {
+      const r = api.repair(b.dataset.repair);
+      note = r.ok ? { text: `Repaired for ${money(r.cost)}.`, good: true } : { text: r.error || 'Repair failed.', good: false };
+    } else if (b.dataset.shop) {
       const r = api.buyWagon(b.dataset.shop);
       note = r.ok ? { text: 'Wagon purchased.', good: true } : { text: r.error || 'Purchase failed.', good: false };
     }
@@ -38,11 +46,22 @@ function render() {
     const cap = api.capacityFor(w.uid), load = api.cargoWeight(w.uid), isActive = active && active.uid === w.uid;
     const where = w.trip ? `To ${api.townName(w.trip.to)}, ${dur(w.trip.eta_ms - N)}` : `In ${api.townName(w.location)}`;
     const slots = (api.data.wagons.find(x => x.id === w.type_id) || {}).guard_slots || 0;
+    const gq = api.guardQuote(w.uid);
+    const hire = gq && gq.slots > 0 && gq.guards < gq.slots && !w.trip
+      ? `<div class="card-h"><small>Guards may desert in boom towns.</small>
+          <button class="px" data-hire="${w.uid}" ${gq.canHire ? '' : 'disabled'}><span>Hire guard</span><b>${money(gq.cost)}</b></button></div>`
+      : '';
+    const q = api.repairQuote(w.uid);
+    const damaged = q && !q.full;
+    const fix = damaged && q.inTown
+      ? `<div class="card-h"><small>${q.canTravel ? 'Heals about ' + num(q.healsPerMin) + ' HP per minute while parked.' : 'Too damaged to travel. Heals slowly while parked.'}</small>
+          <button class="px" data-repair="${w.uid}" ${S.cash < q.cost ? 'disabled' : ''}><span>Repair</span><b>${money(q.cost)}</b></button></div>`
+      : '';
     return `<section class="card"><div class="card-h"><h3>${api.wagonName(w)}</h3>
         <button class="btn" data-use="${w.uid}" ${isActive ? 'disabled' : ''}>${isActive ? 'Active' : 'Use'}</button></div>
-      <small>${where} | Condition ${num(w.hp)} | Guards ${w.guards}/${slots}</small>
+      <small>${where} | Condition ${num(q ? q.hp : w.hp)}/${num(q ? q.max : w.hp)} | Guards ${w.guards}/${slots}</small>
       <div class="cap" role="img" aria-label="Load ${lbs(load)} of ${lbs(cap)}"><i style="width:${Math.min(100, load / cap * 100)}%"></i></div>
-      <small>Load ${lbs(load)} of ${lbs(cap)}</small>${cargoRows(w)}</section>`;
+      <small>Load ${lbs(load)} of ${lbs(cap)}</small>${hire}${fix}${cargoRows(w)}</section>`;
   }).join('') || '<p class="empty">You have no wagons.</p>';
 
   const shop = api.data.wagons.map(t => {
