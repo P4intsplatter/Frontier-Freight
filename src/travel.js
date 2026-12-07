@@ -1,6 +1,7 @@
 // travel.js
 import { MILES_PER_PIXEL, GAME_MIN_PER_REAL_SEC, TRAVEL_SPEEDUP, toPixel } from "./config.js";
 import { skillBonus } from "./progression.js";
+import { releaseLock } from "./economy.js";
 import { canTravel } from "./repair.js";
 
 const MS_PER_GAME_MIN = 1000 / GAME_MIN_PER_REAL_SEC;
@@ -129,6 +130,7 @@ export function startTrip(state, wagonUid, toId, now) {
   const etaMs = currentNow + durationMs;
 
   wagon.location = null;
+  releaseLock(state, fromId); // leaving the town ends its sell-price holds (unless another wagon of yours is still in it)
   wagon.trip = {
     from: fromId,
     to: toId,

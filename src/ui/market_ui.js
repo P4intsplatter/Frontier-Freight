@@ -29,7 +29,7 @@ export function mount(rootEl, state, a) {
       const w = api.activeWagon(), buy = b.dataset.act === 'buy';
       const own = w.cargo[b.dataset.good] || 0, q = buy ? lot : Math.min(lot, own);
       const r = api.trade(w.uid, w.location, b.dataset.good, buy ? q : -q);
-      note = r.ok ? { text: `${buy ? 'Bought' : 'Sold'} ${q} for ${money(r.cost)}.`, good: true } : { text: r.error || 'Trade failed.', good: false };
+      note = r.ok ? { text: `${buy ? 'Bought' : 'Sold'} ${q} for ${money(Math.abs(r.cost))}.`, good: true } : { text: r.error || 'Trade failed.', good: false };
     }
     render();
   };
@@ -56,9 +56,11 @@ function render() {
     list = api.data.goods.filter(g => cat === 'all' || g.category === cat).map(g => {
       const own = w.cargo[g.id] || 0;
       const avail = units(stock[g.id]);
+      const hold = S.towns[w.location] && S.towns[w.location].lock && S.towns[w.location].lock[g.id];
+      const holdLine = hold && hold.left > 0 ? `<small class="hold">Sell price held for ${num(hold.left)} more</small>` : '';
       const paid = own ? ` <span class="paid">(bought at ${Number(w.cost && w.cost[g.id]) > 0 ? '$' + num(w.cost[g.id]) : '?'})</span>` : '';
       return `<div class="row"><img src="${ART.good(g.id)}" alt="" width="40" height="40" onerror="this.style.visibility='hidden'">
-        <div class="nm"><b>${g.name}</b><small>For sale: ${num(avail)}</small><small>On wagon: ${num(own)}${paid}</small></div>
+        <div class="nm"><b>${g.name}</b><small>For sale: ${num(avail)}</small><small>On wagon: ${num(own)}${paid}</small>${holdLine}</div>
         <button class="px" data-act="buy" data-good="${g.id}" ${avail ? '' : 'disabled'}><span>Buy</span><b>${money(api.getPrice(w.location, g.id, 'buy'))}</b></button>
         <button class="px" data-act="sell" data-good="${g.id}" ${own ? '' : 'disabled'}><span>Sell</span><b>${money(api.getPrice(w.location, g.id, 'sell'))}</b></button></div>`;
     }).join('') || '<p class="empty">No goods in this category.</p>';

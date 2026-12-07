@@ -179,3 +179,5 @@ small{font-size:14px;opacity:.8}
 .mood.bust{border-color:var(--neg);background:rgba(156,47,47,.12)}
 
 .mk-list .paid{color:var(--neg);font-style:italic}
+
+.mk-list .hold{color:var(--pos);font-weight:700}

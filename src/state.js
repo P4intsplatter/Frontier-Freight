@@ -1,4 +1,4 @@
-import { STARTING_CASH, mulberry32 } from "./config.js";
+import { STARTING_CASH, MARKET_VOLUME, mulberry32 } from "./config.js";
 import { sanitize as sanitizeSeen } from "./seen.js";
 
 const STORAGE_KEY = "ff_save_v1";
@@ -33,7 +33,7 @@ function buildInitialTowns(townsList, economyMap, rng) {
     for (const [goodId, rates] of Object.entries(econ)) {
       const prod = Number(rates?.prod) || 0;
       const cons = Number(rates?.cons) || 0;
-      const baseQty = Math.max(5, Math.round((prod + cons) * 2 + rng() * 10));
+      const baseQty = Math.max(5, Math.round((prod + cons) * 2 * MARKET_VOLUME + rng() * 10));
       stock[goodId] = baseQty;
     }
     townsState[town.id] = {
@@ -148,6 +148,14 @@ export function migrate(state) {
           tData?.shock && typeof tData.shock === "object"
             ? { ...tData.shock }
             : {},
+        ...(tData?.lock && typeof tData.lock === "object"
+          ? (() => {
+              const l = Object.fromEntries(Object.entries(tData.lock)
+                .filter(([, v]) => Number(v?.sell) > 0 && Number(v?.left) > 0)
+                .map(([k, v]) => [k, { sell: Number(v.sell), left: Math.floor(Number(v.left)) }]));
+              return Object.keys(l).length ? { lock: l } : {};
+            })()
+          : {}),
         ...((tData?.mood?.kind === "boom" || tData?.mood?.kind === "bust") && Number.isFinite(Number(tData.mood.until_ms))
           ? { mood: { kind: tData.mood.kind, until_ms: Number(tData.mood.until_ms) } }
           : {}),

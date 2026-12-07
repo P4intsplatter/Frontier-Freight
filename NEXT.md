@@ -33,7 +33,9 @@ Rules (unchanged): keep engine modules pure, one file plus one test per task, ru
 - [x] v1.10: ledger marks are profit-based (a circled buy needs a higher sell seen elsewhere; a double-underlined sell needs a lower buy seen); town moods: boom pays more and stocks producers, bust is cheap and nearly bare (see SPEC); geography in the economy generator; the old per-good boom/bust triangles and shock-based town status are gone.
 - [x] v1.11: last-unit bug (stock 0.6 showed as "1 for sale" but could not be bought; the screen now floors like trade() does, Buy is disabled at 0); luxuries pile up cheap in bust towns; "bought at" shown next to "On wagon" on the Market tab.
 - [x] v1.11: the travelling wagon now faces the town it is heading to (the marker was turned 90 degrees too far).
-- [ ] Balance: with the 5-minute market step and moods, the bot's 12 h median net worth is about $425k (docs/PLAYTEST.md says about $790k from before). Retune `TUNING` (moodPerDay, boomPrice, bustPrice) and rerun `npm run playtest` when you decide how fast money should come.
+- [x] v1.12: markets are 5x bigger (`MARKET_VOLUME`), so buying and selling several units no longer wrecks the price. Bot median net worth: $22k at 2 h, $182k at 4 h, $885k at 12 h (docs/PLAYTEST.md still shows the older table; rerun `npm run playtest` and update it when you next retune).
+- [x] v1.13: tiered sell-price hold (40 / 10 / 4 units by price), see SPEC. Balance guard bounds in tests/playtest.test.js were widened to fit (2 h net < 120k, 4 h net < 600k, level at 2 h <= 12, freight wagon from 1.0 h). To slow the pace, lower `holdMidUnits` and `holdDearUnits` in economy.js TUNING first (40/6/2 is close to the pre-hold pace).
+- [ ] Idea, not built: hold the *buy* price too, a "held for N more" hint on the buy side, and showing the hold in the ledger.
 - [ ] Not done: "bought at" on the Market tab and Wagons tab (the data is there: `wagon.cost`); profit per unit against the current sell price; title-screen art (`--splash-art`); audio starts on first tap, so no title music yet.
 - [ ] Ideas not done: a "market updates in M:SS" line on the Market tab; a "best seen" column or footnote in the ledger saying which visited town has the best price.
 - [ ] `docs/PLAYTEST.md` figures predate the market step; rerun `npm run playtest` when you next retune.
@@ -64,7 +66,7 @@ Rules (unchanged): keep engine modules pure, one file plus one test per task, ru
 - Run everything: `npm test`. Balance runs: `npm run playtest -- --hours 12 --seeds 5 --strategy trader` (strategies: trader, cautious, fighter, casual). Try numbers without editing files with `--tune`.
 - Market size lives in `MARKET_SIZE` in `data/gen_economy.js`; change it and run `node data/gen_economy.js` rather than editing economy.json by hand. (`data/` also holds a few scratch `.txt` files from earlier work; they are not used by the game and can be deleted.)
 - If you change how main.js drives the engine (events, landing, XP, desertion), mirror it in `processTrips()` in tools/playtest.js.
-- **Bump `VERSION` in sw.js on every release** (now `ff-v15`) or players keep the cached old game.
+- **Bump `VERSION` in sw.js on every release** (now `ff-v17`) or players keep the cached old game.
 - Add a test with every new module; `validate.js` must stay clean; keep images under 300 KB and sounds under 200 KB.
 - Save format changes need a `migrate()` update in state.js and a test.
 

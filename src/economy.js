@@ -1,4 +1,4 @@
-import { GAME_MIN_PER_REAL_SEC } from "./config.js";
+import { GAME_MIN_PER_REAL_SEC, MARKET_VOLUME } from "./config.js";
 import { skillBonus } from "./progression.js";
 import { townStatus, isBoomtown } from "./status.js";
 
@@ -43,7 +43,16 @@ export const TUNING = {
   priceExp: 0.55,   // how sharply price follows stock
   demandCap: 0.2,   // extra price pressure in towns that consume more than they produce (capped by this value)
   sellMult: 0.53,   // what a town pays you, as a share of its buy price (the dealer's cut)
-  volume: 1,        // market size: multiplies every town's production and consumption in economy.json
+  // Sell-price hold: the first sale of a good in a town freezes its sell price for a number of units that depends on
+  // how dear the good is (cheap staples move in volume, guns and watches do not). Past the allowance the price
+  // follows the market, which has by then absorbed everything you sold. Ends when your wagon leaves or the market steps.
+  holdPrices: true,
+  holdCheapBelow: 20,    // sell quote under this ($): ...
+  holdCheapUnits: 40,    // ... held for this many units
+  holdMidUpTo: 100,      // sell quote from the cheap limit up to and including this ($): ...
+  holdMidUnits: 10,      // ... held for this many units
+  holdDearUnits: 4,      // sell quote above that: held for this many units
+  volume: MARKET_VOLUME, // market size: multiplies every town's production and consumption in economy.json (set in config.js)
   depthFloor: 3,    // minimum baseline stock (units) for any good a town deals in
   driftK: 0.3,      // per game-day pull of stock toward its baseline (regional trade refilling shelves)
   marketStepMs: 5 * 60 * 1000, // town stock, spoilage and shocks change in one step per this many REAL ms (0 = every tick)
@@ -103,6 +112,12 @@ export function getPrice(state, townId, goodId, side = "buy") {
   const good = goodsById.get(goodId);
   if (!good) return 0;
 
+  // Sell-price hold (see TUNING): while the allowance lasts, the sell quote does not move.
+  if (side === "sell" && TUNING.holdPrices) {
+    const h = state?.towns?.[townId]?.lock?.[goodId];
+    if (h && Number(h.left) > 0 && Number(h.sell) > 0) return Number(h.sell);
+  }
+
   const basePrice = Math.max(1, Number(good.base_price) || 1);
   const { stock, baselineStock, demandPressure } = getStockAndDemand(state, townId, goodId);
 
@@ -117,6 +132,32 @@ export function getPrice(state, townId, goodId, side = "buy") {
   const moodMult = moodEffects(townStatus(state, townId, state?.lastTick_ms), 0).price;
   const rawPrice = basePrice * clampedRatio * demandPressure * shockMult * moodMult * sideMult;
   return Math.max(1, Math.round(rawPrice));
+}
+
+/** How many units sell at a held quote: cheap goods hold longest, dear ones barely at all. */
+export function holdAllowance(quote) {
+  const q = Number(quote) || 0;
+  if (q < TUNING.holdCheapBelow) return TUNING.holdCheapUnits;
+  return q <= TUNING.holdMidUpTo ? TUNING.holdMidUnits : TUNING.holdDearUnits;
+}
+
+// The first sale of a good in this visit fixes its quote and the number of units it holds for.
+function startSellHold(state, townId, goodId) {
+  const town = state.towns[townId];
+  if (!town.lock || typeof town.lock !== "object") town.lock = {};
+  if (!town.lock[goodId]) {
+    const quote = getPrice(state, townId, goodId, "sell");
+    town.lock[goodId] = { sell: quote, left: holdAllowance(quote) };
+  }
+  return town.lock[goodId];
+}
+
+/** The player's wagon has left: end the holds in that town, unless another of their wagons is still there. */
+export function releaseLock(state, townId) {
+  const town = state?.towns?.[townId];
+  if (!town || !town.lock) return;
+  if ((state.wagons || []).some((w) => w && !w.trip && w.location === townId)) return;
+  delete town.lock;
 }
 
 function getActiveSpoilMult(state, now) {
@@ -253,6 +294,7 @@ export function tick(state, now, rng) {
     }
     pruneExpiredShocks(townState, currentNow);
     if (!marketDue) continue;
+    delete townState.lock; // a market step ends every sell-price hold
     maybeStartMood(townId, townState, currentNow, rng, marketDays);
     const status = townStatus(state, townId, currentNow);
 
@@ -436,8 +478,22 @@ export function trade(state, wagonUid, townId, goodId, qty) {
       return { ok: false, cost: 0, error: "INSUFFICIENT_CARGO" };
     }
 
-    const unitPrice = getPrice(state, townId, goodId, "sell");
-    const totalPayout = Math.round(unitPrice * sellQty);
+    // Units inside the hold allowance pay the held quote; the rest pay what the market now offers, after the
+    // held units have gone onto its shelves, so a big lot straddling the limit is priced in two parts.
+    const hold = TUNING.holdPrices ? startSellHold(state, townId, goodId) : null;
+    const held = hold ? Math.min(sellQty, Math.max(0, Number(hold.left) || 0)) : 0;
+    let payout = 0;
+    if (held > 0) {
+      payout += hold.sell * held;
+      hold.left -= held;
+      townState.stock[goodId] = (Number(townState.stock[goodId]) || 0) + held;
+    }
+    const open = sellQty - held;
+    if (open > 0) {
+      payout += getPrice(state, townId, goodId, "sell") * open;
+      townState.stock[goodId] = (Number(townState.stock[goodId]) || 0) + open;
+    }
+    const totalPayout = Math.round(payout);
 
     const remainingCargo = heldQty - sellQty;
     if (remainingCargo <= 0) {
@@ -447,7 +503,6 @@ export function trade(state, wagonUid, townId, goodId, qty) {
       wagon.cargo[goodId] = remainingCargo;
     }
 
-    townState.stock[goodId] = (Number(townState.stock[goodId]) || 0) + sellQty;
     state.cash = Math.round((Number(state.cash) || 0) + totalPayout);
 
     return { ok: true, cost: -totalPayout };

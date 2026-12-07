@@ -47,4 +47,10 @@ export function mulberry32(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-export const GAME_VERSION = '1.11';
+export const GAME_VERSION = '1.13';
+
+// Market size: multiplies every town's production, consumption and shelves (see economy.js TUNING.volume).
+// At 1 the median shelf held about 3 units and selling 5 dropped the sell price 30%; at 5 shelves hold about 15.
+// Do not "fix" thin markets by freezing prices during a visit: that removes all price impact and the playtest bot
+// reaches millions within hours (measured: $4M at 4 h with a hold, $182k without at this size).
+export const MARKET_VOLUME = 5;

@@ -27,6 +27,7 @@ economy.init({
 
 const MS_PER_GAME_DAY = (24 * 60 * 1000) / GAME_MIN_PER_REAL_SEC;
 const STEP_MS = economy.TUNING.marketStepMs;
+economy.TUNING.volume = 1; // the engine tests below were written around unit-size markets; market depth has its own test at the end
 economy.TUNING.marketStepMs = 0; // the engine tests below assume the market moves on every tick; the step has its own tests at the end
 
 function makeState(overrides = {}) {
@@ -463,4 +464,181 @@ economy.TUNING.marketStepMs = STEP_MS;
   const { units } = await import("../src/ui/fmt.js");
   for (const q of [0, 0.4, 0.6, 0.99, 1, 1.7, 5.5]) assert.equal(units(q), Math.floor(q), `screen shows ${q} as ${Math.floor(q)}`);
   console.log("whole units OK");
+}
+
+
+// ---- market depth: at the shipped market size a player can trade a few units without wrecking the price ----
+{
+  const { MARKET_VOLUME } = await import("../src/config.js");
+  const statusMod = await import("../src/status.js");
+  statusMod.init({ towns: JSON.parse(fs.readFileSync(path.join(dataDir, "towns.json"), "utf8")) });
+  const saved = { ...economy.TUNING };
+  Object.assign(economy.TUNING, { volume: MARKET_VOLUME, marketStepMs: 0, moodPerDay: 0, shockPerDay: 0 });
+  const st = makeState({ lastTick_ms: 10_000_000 });
+  for (const [t, g] of Object.entries(economyData)) {
+    for (const id of Object.keys(g)) st.towns[t].stock[id] = (g[id].prod + g[id].cons) * 3 * MARKET_VOLUME;
+  }
+  let t = st.lastTick_ms;
+  for (let d = 0; d < 80; d++) { t += MS_PER_GAME_DAY; economy.tick(st, t, () => 0.999); }
+  const rows = [];
+  for (const [town, g] of Object.entries(economyData)) {
+    for (const id of Object.keys(g)) {
+      const s0 = st.towns[town].stock[id] || 0;
+      const sell0 = economy.getPrice(st, town, id, "sell");
+      const dumped = structuredClone(st); dumped.towns[town].stock[id] = s0 + 5;
+      rows.push({ s: s0, drop: economy.getPrice(dumped, town, id, "sell") / sell0 - 1 });
+    }
+  }
+  const median = (a) => a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)];
+  const medStock = median(rows.map((r) => r.s)), medDrop = median(rows.map((r) => r.drop));
+  const thin = rows.filter((r) => r.s < 5).length / rows.length;
+  assert.equal(MARKET_VOLUME, 5, "shipped market size (change on purpose, with a playtest)");
+  assert.ok(medStock >= 8, `median shelf should hold 8+ units, got ${medStock.toFixed(1)}`);
+  assert.ok(thin <= 0.4, `at most 40% of markets under 5 for sale, got ${(thin * 100).toFixed(0)}%`);
+  assert.ok(medDrop > -0.2, `selling 5 units should drop the sell price under 20% (median), got ${(medDrop * 100).toFixed(0)}%`);
+  Object.assign(economy.TUNING, saved);
+  economy.TUNING.volume = 1; economy.TUNING.marketStepMs = 0;
+  console.log(`market depth OK: median shelf ${medStock.toFixed(1)}, ${(thin * 100).toFixed(0)}% under 5, selling 5 moves the sell price ${(medDrop * 100).toFixed(0)}%`);
+}
+
+// ---- sell-price hold: the first sale of a good fixes its quote for 40 / 10 / 4 units by price tier ----
+{
+  const saved = { ...economy.TUNING };
+  Object.assign(economy.TUNING, { volume: 1, marketStepMs: STEP_MS, holdPrices: true });
+  const T = economy.TUNING;
+
+  // tiers
+  assert.equal(economy.holdAllowance(1), 40);
+  assert.equal(economy.holdAllowance(19), 40, "under $20 holds 40 units");
+  assert.equal(economy.holdAllowance(20), 10, "$20 is in the middle tier");
+  assert.equal(economy.holdAllowance(100), 10, "$100 is still the middle tier");
+  assert.equal(economy.holdAllowance(101), 4, "over $100 holds 4 units");
+
+  // find one good in each tier among the real prices
+  const probe = makeState();
+  const found = {};
+  for (const [town, g] of Object.entries(economyData)) {
+    for (const id of Object.keys(g)) {
+      const q = economy.getPrice(probe, town, id, "sell");
+      const tier = q < 20 ? "cheap" : q <= 100 ? "mid" : "dear";
+      if (!found[tier] && q > (tier === "cheap" ? 3 : 0)) found[tier] = { town, id, q };
+    }
+  }
+  assert.ok(found.cheap && found.mid && found.dear, "the data has goods in all three price tiers");
+
+  const sellerState = (f, qty) => {
+    const st = makeState({ cash: 0 });
+    const w = st.wagons[0]; w.location = f.town; w.trip = null; w.cargo = { [f.id]: qty };
+    return st;
+  };
+
+  for (const tier of ["cheap", "mid", "dear"]) {
+    const f = found[tier], A = economy.holdAllowance(f.q);
+    const st = sellerState(f, A + 5);
+    const quote = economy.getPrice(st, f.town, f.id, "sell");
+    const stock0 = st.towns[f.town].stock[f.id];
+
+    // one unit at a time, every unit inside the allowance pays the same and the quote never moves
+    let cash = 0;
+    for (let i = 0; i < A; i++) {
+      assert.equal(economy.trade(st, "w1", f.town, f.id, -1).ok, true);
+      assert.equal(st.cash - cash, quote, `${tier}: unit ${i + 1} of ${A} pays the held quote`);
+      cash = st.cash;
+      assert.equal(economy.getPrice(st, f.town, f.id, "sell"), i + 1 < A ? quote : economy.getPrice(st, f.town, f.id, "sell"));
+    }
+    assert.equal(st.towns[f.town].stock[f.id], stock0 + A, "the units still go onto the town's shelves");
+    // the next unit is outside the hold: the market has absorbed them all, so it pays less
+    const after = economy.getPrice(st, f.town, f.id, "sell");
+    assert.ok(after < quote, `${tier}: price drops once the allowance is used up (${after} < ${quote})`);
+    assert.equal(economy.trade(st, "w1", f.town, f.id, -1).ok, true);
+    assert.equal(st.cash - cash, after, `${tier}: unit ${A + 1} pays the dropped price`);
+  }
+
+  // a lot that straddles the limit is priced in two parts
+  {
+    const f = found.dear, A = economy.holdAllowance(f.q);
+    const st = sellerState(f, A + 3);
+    const quote = economy.getPrice(st, f.town, f.id, "sell");
+    const probeSt = structuredClone(st);
+    probeSt.towns[f.town].stock[f.id] += A; // what the market looks like once the held units are on its shelves
+    const dropped = economy.getPrice(probeSt, f.town, f.id, "sell");
+    assert.equal(economy.trade(st, "w1", f.town, f.id, -(A + 3)).ok, true);
+    assert.equal(st.cash, Math.round(quote * A + dropped * 3), "held part at the quote, the rest at the dropped price");
+    assert.ok(st.cash < quote * (A + 3));
+  }
+
+  // a hold is per good: selling one good does not freeze another
+  {
+    const f = found.mid;
+    const other = Object.keys(economyData[f.town]).find((g) => g !== f.id);
+    const st = sellerState(f, 3);
+    economy.trade(st, "w1", f.town, f.id, -1);
+    assert.equal(st.towns[f.town].lock[other], undefined);
+    assert.ok(st.towns[f.town].lock[f.id].left === economy.holdAllowance(f.q) - 1);
+  }
+
+  // buying is not held
+  {
+    const f = found.cheap;
+    const st = makeState({ cash: 100000 });
+    const w = st.wagons[0]; w.location = f.town; w.trip = null;
+    const p0 = economy.getPrice(st, f.town, f.id, "buy");
+    assert.equal(economy.trade(st, "w1", f.town, f.id, 5).ok, true);
+    assert.ok(economy.getPrice(st, f.town, f.id, "buy") >= p0, "buy price follows stock as before");
+    assert.equal(st.towns[f.town].lock, undefined, "buying starts no hold");
+  }
+
+  // the hold ends when the wagon leaves (unless another of your wagons is still in town) and at a market step
+  {
+    const f = found.mid, A = economy.holdAllowance(f.q);
+    const st = sellerState(f, A);
+    economy.trade(st, "w1", f.town, f.id, -1);
+    assert.ok(st.towns[f.town].lock);
+    st.wagons.push({ uid: "w2", type_id: "buckboard", hp: 80, guards: 0, cargo: {}, location: f.town, trip: null });
+    st.wagons[0].location = null; st.wagons[0].trip = { from: f.town, to: "x", depart_ms: 0, eta_ms: 1e12, events: [] };
+    economy.releaseLock(st, f.town);
+    assert.ok(st.towns[f.town].lock, "another wagon is still here: the hold stays");
+    st.wagons[1].location = null; st.wagons[1].trip = st.wagons[0].trip;
+    economy.releaseLock(st, f.town);
+    assert.equal(st.towns[f.town].lock, undefined, "nobody left in town: the hold ends");
+
+    const st2 = sellerState(f, A);
+    st2.lastTick_ms = 10_000_000; st2.market_ms = 10_000_000;
+    economy.trade(st2, "w1", f.town, f.id, -1);
+    economy.tick(st2, 10_000_000 + 1000, mulberry32(1));
+    assert.ok(st2.towns[f.town].lock, "no hold ended before the market steps");
+    economy.tick(st2, 10_000_000 + STEP_MS, mulberry32(1));
+    assert.equal(st2.towns[f.town].lock, undefined, "a market step ends every hold");
+  }
+
+  // travel.startTrip releases it for real
+  {
+    const travel = await import("../src/travel.js");
+    const townsList = JSON.parse(fs.readFileSync(path.join(dataDir, "towns.json"), "utf8"));
+    const wagonsList = JSON.parse(fs.readFileSync(path.join(dataDir, "wagons.json"), "utf8"));
+    travel.init({ towns: townsList, wagons: wagonsList });
+    const f = found.cheap;
+    const st = sellerState(f, 5);
+    economy.trade(st, "w1", f.town, f.id, -1);
+    assert.ok(st.towns[f.town].lock);
+    const dest = townsList.find((t) => t.id !== f.town).id;
+    assert.equal(travel.startTrip(st, "w1", dest, st.lastTick_ms).ok, true);
+    assert.equal(st.towns[f.town].lock, undefined, "leaving ends the hold");
+    // and the town's price now reflects what was dumped on it
+    st.wagons[0].location = f.town; st.wagons[0].trip = null;
+  }
+
+  // the hold survives a save and load
+  {
+    const f = found.mid;
+    const st = sellerState(f, 2);
+    economy.trade(st, "w1", f.town, f.id, -1);
+    const { migrate } = await import("../src/state.js");
+    const m = migrate(JSON.parse(JSON.stringify(st)));
+    assert.deepEqual(m.towns[f.town].lock[f.id], st.towns[f.town].lock[f.id]);
+  }
+
+  Object.assign(economy.TUNING, saved);
+  economy.TUNING.volume = 1; economy.TUNING.marketStepMs = 0;
+  console.log(`sell hold OK: cheap ${found.cheap.id} $${found.cheap.q}, mid ${found.mid.id} $${found.mid.q}, dear ${found.dear.id} $${found.dear.q}`);
 }
