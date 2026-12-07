@@ -24,3 +24,6 @@ export function ago(ms) {
   const m = Math.floor(Math.max(0, ms) / 60000);
   return m < 1 ? 'under a minute ago' : m < 60 ? `${m} m ago` : `${Math.floor(m / 60)} h ${m % 60} m ago`;
 }
+
+// Whole units a town can actually sell: trade() sells floor(stock), so the screen must too.
+export const units = n => Math.floor((Number(n) || 0) + 1e-9);
