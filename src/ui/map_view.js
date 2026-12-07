@@ -156,7 +156,7 @@ function draw() {
     let x, y, ang = 0;
     if (wg.trip) {
       const pr = api.progress(wg.uid, N), a = pt(wg.trip.from), b = pt(wg.trip.to);
-      x = pr.x * k + vx; y = pr.y * k + vy; ang = Math.atan2(b.y - a.y, b.x - a.x) + Math.PI / 2;
+      x = pr.x * k + vx; y = pr.y * k + vy; ang = Math.atan2(b.y - a.y, b.x - a.x); // the wagon art faces right (+x), so this points the oxen at the destination
     } else { const p = pt(wg.location); x = p.x * k + vx + 12; y = p.y * k + vy + 12; }
     ctx.save(); ctx.translate(x, y);
     if (aw && wg.uid === aw.uid) { ctx.beginPath(); ctx.arc(0, 0, 16, 0, 6.2832); ctx.lineWidth = 3; ctx.strokeStyle = '#E8B04A'; ctx.stroke(); }
@@ -164,6 +164,7 @@ function draw() {
     const m = img(ART.wagon);
     if (m) ctx.drawImage(m, -16, -16, 32, 32);
     else {
+      ctx.rotate(Math.PI / 2); // the fallback arrow is drawn pointing up, so turn it to face right like the art
       ctx.beginPath(); ctx.moveTo(0, -11); ctx.lineTo(8, 9); ctx.lineTo(0, 5); ctx.lineTo(-8, 9); ctx.closePath();
       ctx.fillStyle = '#B5532A'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#E9D8B0'; ctx.stroke();
     }
