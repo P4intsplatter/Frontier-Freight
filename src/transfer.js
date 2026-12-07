@@ -128,6 +128,7 @@ export function prepareImport(state, now) {
   const s = JSON.parse(JSON.stringify(state));
   if (Number.isFinite(now)) {
     if (s.lastTick_ms > now) s.lastTick_ms = now;
+    if (s.market_ms > now) s.market_ms = now;
     for (const e of Object.values(s.seen || {})) if (e.at_ms > now) e.at_ms = now;
     for (const w of s.wagons) {
       const trip = w.trip;
