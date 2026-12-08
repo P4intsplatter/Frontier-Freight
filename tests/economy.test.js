@@ -642,3 +642,140 @@ economy.TUNING.marketStepMs = STEP_MS;
   economy.TUNING.volume = 1; economy.TUNING.marketStepMs = 0;
   console.log(`sell hold OK: cheap ${found.cheap.id} $${found.cheap.q}, mid ${found.mid.id} $${found.mid.q}, dear ${found.dear.id} $${found.dear.q}`);
 }
+
+// ---- tax on big dealings and the bank run ----
+{
+  const saved = { ...economy.TUNING };
+  Object.assign(economy.TUNING, { volume: 1, marketStepMs: STEP_MS, holdPrices: false }); // hold off: these checks are about dollars, not quotes
+  const T = economy.TUNING;
+  const expectTax = (prev, gross) => {
+    let tax = 0;
+    T.taxTiers.forEach((t, i) => {
+      const hi = i + 1 < T.taxTiers.length ? T.taxTiers[i + 1].over : Infinity;
+      const a = Math.max(prev, t.over), b = Math.min(prev + gross, hi);
+      if (b > a) tax += (b - a) * t.rate;
+    });
+    return Math.round(tax);
+  };
+  assert.deepEqual(T.taxTiers.map((t) => t.over), [2000, 5000, 10000], "tax lines at $2k, $5k, $10k");
+  assert.equal(T.bankRunOver, 25000, "the bank fails past $25k");
+
+  const TOWN = "deadwood", GOOD = "silver_bullion"; // a dear good: a few units are worth thousands
+  const seller = (qty, prev = 0) => {
+    const st = makeState({ cash: 0 });
+    const w = st.wagons[0]; w.location = TOWN; w.trip = null; w.cargo = { [GOOD]: qty };
+    st.towns[TOWN].stock[GOOD] = 5;
+    if (prev) st.towns[TOWN].deal = { sold: prev };
+    return st;
+  };
+
+  // brackets: each slice above a line pays that bracket's rate, and nothing below $2,000
+  for (const [prev, qty] of [[0, 1], [0, 20], [1900, 6], [4900, 8], [9900, 30], [12000, 25], [19000, 10]]) {
+    const st = seller(qty, prev);
+    const r = economy.trade(st, "w1", TOWN, GOOD, -qty);
+    assert.equal(r.ok, true);
+    assert.equal(r.tax, expectTax(prev, r.gross), `tax for ${r.gross} after ${prev}`);
+    assert.equal(st.cash, r.gross - r.tax, "you are paid the gross minus the tax");
+    assert.equal(r.cost, -(r.gross - r.tax));
+    assert.equal(st.towns[TOWN].deal.sold, prev + r.gross, "the visit total counts the gross");
+    assert.equal(r.bankRun, undefined, "no bank run below the line");
+  }
+  assert.equal(economy.trade(seller(1), "w1", TOWN, GOOD, -1).tax, 0, "a small sale pays nothing");
+  assert.ok(economy.trade(seller(25, 12000), "w1", TOWN, GOOD, -25).tax > 0);
+
+  // splitting into lots does not dodge it: the visit total is what counts
+  {
+    const whole = seller(30);
+    const rw = economy.trade(whole, "w1", TOWN, GOOD, -30);
+    const split = seller(30);
+    let gross = 0, tax = 0;
+    for (let i = 0; i < 30; i++) { const r = economy.trade(split, "w1", TOWN, GOOD, -1); gross += r.gross; tax += r.tax; }
+    assert.ok(rw.tax > 0 && tax > 0, "big enough to be taxed");
+    assert.ok(Math.abs(tax - expectTax(0, gross)) <= 30, "30 single sales pay the same brackets (rounding aside)");
+    assert.ok(Math.abs(split.towns[TOWN].deal.sold - gross) === 0);
+  }
+
+  // dealStatus: where you stand
+  {
+    const st = seller(1);
+    st.towns[TOWN].deal = { sold: 0 };
+    assert.deepEqual(economy.dealStatus(st, TOWN), { sold: 0, rate: 0, next: 2000, bankAt: 25000 });
+    st.towns[TOWN].deal.sold = 2000;
+    assert.deepEqual(economy.dealStatus(st, TOWN), { sold: 2000, rate: T.taxTiers[0].rate, next: 5000, bankAt: 25000 });
+    st.towns[TOWN].deal.sold = 12000;
+    assert.deepEqual(economy.dealStatus(st, TOWN), { sold: 12000, rate: T.taxTiers[2].rate, next: null, bankAt: 25000 });
+    assert.equal(economy.dealStatus(st, "nowhere").sold, 0);
+  }
+
+  // the bank run: crossing $25,000 in one visit
+  {
+    const st = seller(6, 24990);
+    st.lastTick_ms = 5_000_000;
+    st.wagons[0].cargo = { [GOOD]: 6, hard_tack: 9, cornmeal: 1 };
+    st.wagons.push({ uid: "w2", type_id: "buckboard", hp: 80, guards: 0, cargo: { cornmeal: 7 }, location: TOWN, trip: null });
+    st.wagons.push({ uid: "w3", type_id: "buckboard", hp: 80, guards: 0, cargo: { cornmeal: 7 }, location: null, trip: { from: TOWN, to: "x", depart_ms: 0, eta_ms: 9e15, events: [] } });
+    const before = structuredClone(st);
+    // a preview on a copy changes nothing
+    const pv = economy.trade(structuredClone(st), "w1", TOWN, GOOD, -1);
+    assert.ok(pv.bankRun, "selling one unit crosses the line");
+    assert.deepEqual(st, before, "the preview was made on a copy");
+
+    const r = economy.trade(st, "w1", TOWN, GOOD, -1);
+    assert.ok(r.bankRun);
+    // half of every stack (rounded up) on every wagon of yours in town, none on the one on the road
+    assert.equal(st.wagons[0].cargo[GOOD], 5 - Math.ceil(5 / 2));
+    assert.equal(st.wagons[0].cargo.hard_tack, 9 - 5);
+    assert.equal(st.wagons[0].cargo.cornmeal, undefined, "a single unit is lost whole");
+    assert.equal(st.wagons[1].cargo.cornmeal, 7 - 4);
+    assert.equal(st.wagons[2].cargo.cornmeal, 7, "the wagon on the road is not in town");
+    assert.equal(r.bankRun.units, 3 + 5 + 1 + 4);
+    assert.equal(r.bankRun.lost.cornmeal, 5);
+    // the town goes bust, and you are told in the log
+    assert.equal(st.towns[TOWN].mood.kind, "bust");
+    assert.ok(st.towns[TOWN].mood.until_ms > st.lastTick_ms);
+    assert.ok(st.log.some((l) => /bank/i.test(l) && /looted/.test(l)));
+    // it happens once per visit
+    const again = economy.trade(st, "w1", TOWN, GOOD, -1);
+    assert.equal(again.bankRun, undefined, "the bank only fails once");
+    // exactly at the line counts; one dollar short does not
+    const exact = seller(1, 25000 - 1);
+    const rr = economy.trade(exact, "w1", TOWN, GOOD, -1);
+    assert.ok(rr.gross >= 1 && rr.bankRun, "any sale that reaches the line triggers it");
+    const short = seller(1, 20000);
+    assert.equal(economy.trade(short, "w1", TOWN, GOOD, -1).bankRun, undefined);
+  }
+
+  // the visit ends when your last wagon leaves, or at a market step
+  {
+    const st = seller(2);
+    economy.trade(st, "w1", TOWN, GOOD, -1);
+    assert.ok(st.towns[TOWN].deal);
+    st.wagons.push({ uid: "w2", type_id: "buckboard", hp: 80, guards: 0, cargo: {}, location: TOWN, trip: null });
+    st.wagons[0].location = null; st.wagons[0].trip = { from: TOWN, to: "x", depart_ms: 0, eta_ms: 9e15, events: [] };
+    economy.releaseLock(st, TOWN);
+    assert.ok(st.towns[TOWN].deal, "another wagon is still here");
+    st.wagons[1].location = null; st.wagons[1].trip = st.wagons[0].trip;
+    economy.releaseLock(st, TOWN);
+    assert.equal(st.towns[TOWN].deal, undefined, "everyone left: the visit's total resets");
+
+    const st2 = seller(2);
+    st2.lastTick_ms = 10_000_000; st2.market_ms = 10_000_000;
+    economy.trade(st2, "w1", TOWN, GOOD, -1);
+    economy.tick(st2, 10_000_000 + 1000, mulberry32(1));
+    assert.ok(st2.towns[TOWN].deal, "not before the market steps");
+    economy.tick(st2, 10_000_000 + STEP_MS, mulberry32(1));
+    assert.equal(st2.towns[TOWN].deal, undefined, "a market step resets it");
+  }
+
+  // saved with the game
+  {
+    const { migrate } = await import("../src/state.js");
+    const st = seller(3);
+    economy.trade(st, "w1", TOWN, GOOD, -1);
+    assert.deepEqual(migrate(JSON.parse(JSON.stringify(st))).towns[TOWN].deal, st.towns[TOWN].deal);
+  }
+
+  Object.assign(economy.TUNING, saved);
+  economy.TUNING.volume = 1; economy.TUNING.marketStepMs = 0;
+  console.log("tax and bank run OK");
+}

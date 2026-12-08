@@ -1,0 +1,665 @@
+{
+ "_comment": "Trail mishaps (src/mishaps.js). Each scenario is a scene with no counts; the game appends 'You lose N <noun>.' (or 'You give away ...' for charity). noun is [singular, plural]. kind: theft (guards can stop it), escape, weather, accident, charity. catastrophes replace these when you are carrying a fortune.",
+ "goods": {
+  "hard_tack": {
+   "noun": [
+    "box of hard tack",
+    "boxes of hard tack"
+   ],
+   "scenarios": [
+    {
+     "kind": "charity",
+     "text": "A starving family stands by the trail, hollow-eyed. You press food into their hands and drive on in silence."
+    },
+    {
+     "kind": "weather",
+     "text": "Weevils have been at the biscuit all week and the worst of it is fit only for the dogs."
+    }
+   ]
+  },
+  "cornmeal": {
+   "noun": [
+    "sack of cornmeal",
+    "sacks of cornmeal"
+   ],
+   "scenarios": [
+    {
+     "kind": "accident",
+     "text": "A sack splits on a rut and the meal blows across the prairie."
+    },
+    {
+     "kind": "weather",
+     "text": "Rain finds the canvas and the meal turns to sour paste before you can dry it."
+    }
+   ]
+  },
+  "salt_pork": {
+   "noun": [
+    "barrel of salt pork",
+    "barrels of salt pork"
+   ],
+   "scenarios": [
+    {
+     "kind": "weather",
+     "text": "A week of heat turns the brine. The worst barrels go rancid and are dumped in a ditch."
+    },
+    {
+     "kind": "theft",
+     "text": "A drifter at your noon camp rolls a barrel away while the team waters."
+    }
+   ]
+  },
+  "dried_beans": {
+   "noun": [
+    "sack of dried beans",
+    "sacks of dried beans"
+   ],
+   "scenarios": [
+    {
+     "kind": "charity",
+     "text": "A settler's wife begs something for her children's supper."
+    },
+    {
+     "kind": "accident",
+     "text": "A mule kicks a sack off the tailgate at the ford and it sinks out of sight."
+    }
+   ]
+  },
+  "coffee_beans": {
+   "noun": [
+    "tin of roasted coffee",
+    "tins of roasted coffee"
+   ],
+   "scenarios": [
+    {
+     "kind": "theft",
+     "text": "A drifter slits the tarp at night. By dawn the coffee is gone, and so is he."
+    },
+    {
+     "kind": "weather",
+     "text": "Damp creeps into the tins on a foggy crossing and the coffee loses its savor."
+    }
+   ]
+  },
+  "canned_peaches": {
+   "noun": [
+    "crate of canned peaches",
+    "crates of canned peaches"
+   ],
+   "scenarios": [
+    {
+     "kind": "weather",
+     "text": "A hard freeze bursts the cans overnight."
+    },
+    {
+     "kind": "accident",
+     "text": "The wagon drops hard off a cutbank and the crates shatter."
+    }
+   ]
+  },
+  "trail_mules": {
+   "noun": [
+    "mule",
+    "mules"
+   ],
+   "scenarios": [
+    {
+     "kind": "escape",
+     "text": "A rattlesnake spooks a mule at the creek. It snaps its tether and is gone over the ridge."
+    },
+    {
+     "kind": "accident",
+     "text": "A mule goes lame on the shale and has to be put down."
+    }
+   ]
+  },
+  "draft_oxen": {
+   "noun": [
+    "ox",
+    "oxen"
+   ],
+   "scenarios": [
+    {
+     "kind": "weather",
+     "text": "The alkali seep poisons the water. Some of the team sicken and die before you reach grass."
+    },
+    {
+     "kind": "accident",
+     "text": "An ox breaks a leg in a prairie dog town."
+    }
+   ]
+  },
+  "range_cattle": {
+   "noun": [
+    "head of cattle",
+    "head of cattle"
+   ],
+   "scenarios": [
+    {
+     "kind": "weather",
+     "text": "A cow dies of the heat on the long dry stretch."
+    },
+    {
+     "kind": "escape",
+     "text": "Thunder spooks the herd and some scatter into the breaks. You can't spare the time to find them."
+    }
+   ]
+  },
+  "breeding_horses": {
+   "noun": [
+    "horse",
+    "horses"
+   ],
+   "scenarios": [
+    {
+     "kind": "escape",
+     "text": "A hobble slips at dusk and a horse runs off into the hills. You never find it."
+    },
+    {
+     "kind": "theft",
+     "text": "Horse thieves cut a good one loose in the night."
+    }
+   ]
+  },
+  "iron_ore": {
+   "noun": [
+    "load of iron ore",
+    "loads of iron ore"
+   ],
+   "scenarios": [
+    {
+     "kind": "weather",
+     "text": "Sleet and damp on the pass rust the ore to flaking scale, worthless to any smelter."
+    },
+    {
+     "kind": "accident",
+     "text": "A chain snaps on a switchback and part of the load spills down the mountain."
+    }
+   ]
+  },
+  "lead_galena": {
+   "noun": [
+    "sack of galena",
+    "sacks of galena"
+   ],
+   "scenarios": [
+    {
+     "kind": "accident",
+     "text": "A rotten sack tears and the ore pours down a scree slope."
+    },
+    {
+     "kind": "theft",
+     "text": "Prospectors 'help themselves' at a dry camp and are gone by morning."
+    }
+   ]
+  },
+  "copper_ingots": {
+   "noun": [
+    "copper ingot",
+    "copper ingots"
+   ],
+   "scenarios": [
+    {
+     "kind": "accident",
+     "text": "A tailgate chain gives at a muddy ford and the ingots slide into the creek bed."
+    },
+    {
+     "kind": "theft",
+     "text": "A drifter rides off with ingots rolled under his bedroll."
+    }
+   ]
+  },
+  "silver_bullion": {
+   "noun": [
+    "silver bar",
+    "silver bars"
+   ],
+   "scenarios": [
+    {
+     "kind": "accident",
+     "text": "A strongbox hasp fails mid-river. The bars drop to the bottom and the current keeps them."
+    },
+    {
+     "kind": "theft",
+     "text": "A hired hand you trusted vanishes in the night with a bar or two."
+    }
+   ]
+  },
+  "gold_dust": {
+   "noun": [
+    "poke of gold dust",
+    "pokes of gold dust"
+   ],
+   "scenarios": [
+    {
+     "kind": "theft",
+     "text": "A drifter at the spring lifts a poke from under the seat while you water the team."
+    },
+    {
+     "kind": "accident",
+     "text": "A poke tears in a gale at a windy crossing and the dust scatters over the sage."
+    }
+   ]
+  },
+  "pine_timber": {
+   "noun": [
+    "bundle of pine timber",
+    "bundles of pine timber"
+   ],
+   "scenarios": [
+    {
+     "kind": "accident",
+     "text": "The lashings slip on a steep grade and a bundle rolls off into the gorge."
+    },
+    {
+     "kind": "charity",
+     "text": "A homesteader whose barn burned begs for lumber to see his stock through winter."
+    }
+   ]
+  },
+  "cedar_shingles": {
+   "noun": [
+    "bundle of cedar shingles",
+    "bundles of cedar shingles"
+   ],
+   "scenarios": [
+    {
+     "kind": "weather",
+     "text": "A gust off the bluffs scatters the shingles across the valley like leaves."
+    },
+    {
+     "kind": "accident",
+     "text": "A wheel hits a boulder, a bundle shakes loose, and the next wagon crushes it."
+    }
+   ]
+  },
+  "wagon_spokes": {
+   "noun": [
+    "bundle of hickory spokes",
+    "bundles of hickory spokes"
+   ],
+   "scenarios": [
+    {
+     "kind": "charity",
+     "text": "A stranded freighter with a splintered wheel begs for spokes. You part with a handshake and a promise you will never see kept."
+    },
+    {
+     "kind": "theft",
+     "text": "A passing teamster 'borrows' a bundle while you sleep."
+    }
+   ]
+  },
+  "redwood_planks": {
+   "noun": [
+    "stack of redwood planks",
+    "stacks of redwood planks"
+   ],
+   "scenarios": [
+    {
+     "kind": "weather",
+     "text": "A rain-swollen creek takes the ford and planks float away downstream."
+    },
+    {
+     "kind": "accident",
+     "text": "A broken axle drops the load and the planks split beyond saving."
+    }
+   ]
+  },
+  "canvas_bolt": {
+   "noun": [
+    "bolt of canvas",
+    "bolts of canvas"
+   ],
+   "scenarios": [
+    {
+     "kind": "weather",
+     "text": "A gale rips the cover free and a bolt flaps away into the dark."
+    },
+    {
+     "kind": "accident",
+     "text": "A cinder from the camp fire catches the stack. You beat it out, but the canvas is ruined."
+    }
+   ]
+  },
+  "denim_bolts": {
+   "noun": [
+    "bolt of indigo denim",
+    "bolts of indigo denim"
+   ],
+   "scenarios": [
+    {
+     "kind": "theft",
+     "text": "A drifter at the ford slips a bolt under his coat and is gone."
+    },
+    {
+     "kind": "accident",
+     "text": "Rats get into the wagon bed at the last stable and shred the cloth."
+    }
+   ]
+  },
+  "wool_blankets": {
+   "noun": [
+    "bale of wool blankets",
+    "bales of wool blankets"
+   ],
+   "scenarios": [
+    {
+     "kind": "charity",
+     "text": "A family caught in a norther is freezing beside a dead fire."
+    },
+    {
+     "kind": "weather",
+     "text": "Damp and moths get into the bales before you see a dry camp."
+    }
+   ]
+  },
+  "silk_ribbons": {
+   "noun": [
+    "bolt of silk",
+    "bolts of silk"
+   ],
+   "scenarios": [
+    {
+     "kind": "weather",
+     "text": "A thunderstorm leaks through the tarp and ruins the silk."
+    },
+    {
+     "kind": "theft",
+     "text": "A peddler's boy slips a bolt from the wagon at a crowded ford."
+    }
+   ]
+  },
+  "picks_shovels": {
+   "noun": [
+    "bundle of picks and shovels",
+    "bundles of picks and shovels"
+   ],
+   "scenarios": [
+    {
+     "kind": "theft",
+     "text": "A prospector with no stake 'borrows' a bundle and is over the hill before you notice."
+    },
+    {
+     "kind": "accident",
+     "text": "A bundle works loose at the river and sinks."
+    }
+   ]
+  },
+  "barbed_wire": {
+   "noun": [
+    "spool of barbed wire",
+    "spools of barbed wire"
+   ],
+   "scenarios": [
+    {
+     "kind": "accident",
+     "text": "A spool unwinds in the wagon bed into a snarl. You cut away the worst to save the rest."
+    },
+    {
+     "kind": "weather",
+     "text": "Salt fog and a week of rain rust the wire into a useless clump."
+    }
+   ]
+  },
+  "blacksmith_anvils": {
+   "noun": [
+    "anvil",
+    "anvils"
+   ],
+   "scenarios": [
+    {
+     "kind": "accident",
+     "text": "The lashings give on a steep grade. An anvil rolls out the tailgate and into a ravine."
+    },
+    {
+     "kind": "theft",
+     "text": "A freighter with a broken wheel hauls an anvil off in the night. It takes two men, and you slept through it."
+    }
+   ]
+  },
+  "assay_scales": {
+   "noun": [
+    "assay balance",
+    "assay balances"
+   ],
+   "scenarios": [
+    {
+     "kind": "accident",
+     "text": "A washed-out road jolts the wagon and wrecks the delicate beam."
+    },
+    {
+     "kind": "weather",
+     "text": "Damp swells the case and fogs the glass beyond use."
+    }
+   ]
+  },
+  "cap_ball_revolvers": {
+   "noun": [
+    "revolver",
+    "revolvers"
+   ],
+   "scenarios": [
+    {
+     "kind": "theft",
+     "text": "A drifter shares your fire and is gone by morning. So is a revolver."
+    },
+    {
+     "kind": "accident",
+     "text": "A crate slides off at the crossing and the guns are lost to the river mud."
+    }
+   ]
+  },
+  "lever_rifles": {
+   "noun": [
+    "rifle",
+    "rifles"
+   ],
+   "scenarios": [
+    {
+     "kind": "theft",
+     "text": "A stranger on the road gets handy with a pry bar at the noon halt."
+    },
+    {
+     "kind": "accident",
+     "text": "A rifle slides from the wagon in a creek crossing and is never found."
+    }
+   ]
+  },
+  "brass_ammunition": {
+   "noun": [
+    "crate of cartridges",
+    "crates of cartridges"
+   ],
+   "scenarios": [
+    {
+     "kind": "weather",
+     "text": "Damp fouls the cartridges and the powder cakes."
+    },
+    {
+     "kind": "charity",
+     "text": "Hunters with empty belts and wolves at their camp beg for cartridges."
+    }
+   ]
+  },
+  "gateway_whiskey": {
+   "noun": [
+    "cask of whiskey",
+    "casks of whiskey"
+   ],
+   "scenarios": [
+    {
+     "kind": "accident",
+     "text": "A stave cracks on a rut and the whiskey runs out into the dust."
+    },
+    {
+     "kind": "theft",
+     "text": "Thirsty teamsters at the last camp are a little too friendly. A cask is gone by dawn."
+    }
+   ]
+  },
+  "havana_cigars": {
+   "noun": [
+    "box of cigars",
+    "boxes of cigars"
+   ],
+   "scenarios": [
+    {
+     "kind": "weather",
+     "text": "Dry wind turns the cigars to tinder before you reach town."
+    },
+    {
+     "kind": "theft",
+     "text": "A drifter lifts a box from the wagon. You smell the smoke from a ridge away."
+    }
+   ]
+  },
+  "parlor_organs": {
+   "noun": [
+    "melodeon",
+    "melodeons"
+   ],
+   "scenarios": [
+    {
+     "kind": "accident",
+     "text": "A corduroy road shakes a melodeon apart. The reeds rattle loose like a bag of bones."
+    },
+    {
+     "kind": "weather",
+     "text": "Rain swells the wood and sticks the stops. It is beyond repair."
+    }
+   ]
+  },
+  "pocket_watches": {
+   "noun": [
+    "railroad watch",
+    "railroad watches"
+   ],
+   "scenarios": [
+    {
+     "kind": "accident",
+     "text": "A watch box slips off the seat chest on a bump and is lost in the tall grass."
+    },
+    {
+     "kind": "theft",
+     "text": "A smiling peddler leaves you his thanks and takes a watch with him."
+    }
+   ]
+  },
+  "bituminous_coal": {
+   "noun": [
+    "load of coal",
+    "loads of coal"
+   ],
+   "scenarios": [
+    {
+     "kind": "charity",
+     "text": "A family at a cold hearth in a sod house in a freezing wind begs for fuel."
+    },
+    {
+     "kind": "accident",
+     "text": "A tailgate pin shears off on a rough stretch and the coal spills."
+    }
+   ]
+  },
+  "charcoal_sacks": {
+   "noun": [
+    "sack of charcoal",
+    "sacks of charcoal"
+   ],
+   "scenarios": [
+    {
+     "kind": "weather",
+     "text": "Rain turns the sacks to black sludge."
+    },
+    {
+     "kind": "accident",
+     "text": "A sack catches a spark at the night fire and burns before you can smother it."
+    }
+   ]
+  },
+  "kerosene_drums": {
+   "noun": [
+    "drum of kerosene",
+    "drums of kerosene"
+   ],
+   "scenarios": [
+    {
+     "kind": "accident",
+     "text": "A seam splits on a rutted road and the kerosene soaks into the dust."
+    },
+    {
+     "kind": "theft",
+     "text": "A drifter siphons a drum dry and is gone."
+    }
+   ]
+  },
+  "quinine_tincture": {
+   "noun": [
+    "case of quinine",
+    "cases of quinine"
+   ],
+   "scenarios": [
+    {
+     "kind": "charity",
+     "text": "A fever-stricken homestead flags you down."
+    },
+    {
+     "kind": "weather",
+     "text": "Heat and damp spoil the tincture."
+    }
+   ]
+  },
+  "laudanum_vials": {
+   "noun": [
+    "case of laudanum",
+    "cases of laudanum"
+   ],
+   "scenarios": [
+    {
+     "kind": "theft",
+     "text": "A desperate drifter cuts into the wagon in the night."
+    },
+    {
+     "kind": "accident",
+     "text": "A cracked crate at the ford spills the vials into the creek."
+    }
+   ]
+  },
+  "surgeon_kits": {
+   "noun": [
+    "surgeon's kit",
+    "surgeon's kits"
+   ],
+   "scenarios": [
+    {
+     "kind": "charity",
+     "text": "A frantic rancher with a gut-shot son blocks the trail."
+    },
+    {
+     "kind": "accident",
+     "text": "A kit tumbles from the seat in a stream crossing and is gone."
+    }
+   ]
+  }
+ },
+ "catastrophes": [
+  {
+   "text": "A flash flood tears through the ford and carries off a share of every load."
+  },
+  {
+   "text": "A prairie fire runs down on the wagon. You cut loose part of everything to save the team."
+  },
+  {
+   "text": "A rotten bridge gives way and part of the load goes into the river."
+  },
+  {
+   "text": "A hailstorm shreds the cover and drives the wagon into a gully. Goods are scattered and ruined across the whole load."
+  },
+  {
+   "text": "Squatters at a washout demand a toll in kind, and they are armed. You pay a share of every load."
+  },
+  {
+   "text": "A rockslide blocks the pass. To get through, you leave part of everything behind."
+  }
+ ]
+}

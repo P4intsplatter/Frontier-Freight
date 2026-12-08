@@ -23,11 +23,12 @@ import * as contracts from '../src/contracts.js';
 import * as awards from '../src/awards.js';
 import * as repair from '../src/repair.js';
 import * as status from '../src/status.js';
+import * as mishaps from '../src/mishaps.js';
 import * as guards from '../src/guards.js';
 
 const T0 = 1_700_000_000_000;
 const MIN = 60_000;
-const DATA_FILES = ['towns', 'goods', 'economy', 'wagons', 'events', 'contracts', 'skills', 'flavor'];
+const DATA_FILES = ['towns', 'goods', 'economy', 'wagons', 'events', 'contracts', 'skills', 'flavor', 'mishaps'];
 const CONTRACT_REFRESH_MS = 60_000;
 
 export const STRATEGIES = {
@@ -44,7 +45,7 @@ export function loadData(dir = new URL('../data/', import.meta.url)) {
 }
 
 export function initEngine(data) {
-  for (const m of [stateMod, economy, travel, events, combat, progression, contracts, repair, status, guards]) m.init(data);
+  for (const m of [stateMod, economy, travel, events, combat, progression, contracts, repair, status, guards, mishaps]) m.init(data);
 }
 
 const median = (a) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor((s.length - 1) / 2)] : 0; };
@@ -68,7 +69,7 @@ export function simulate({ data, seed = 1, hours = 12, strategy = 'trader', chec
     trips: 0, miles: 0, sold: 0, bought: 0, tradeProfit: 0, contractIncome: 0, contractsDone: 0,
     fights: 0, won: 0, lost: 0, fled: 0, paid: 0, payoffSpend: 0, lootCash: 0, cargoLostValue: 0,
     repairSpend: 0, guardSpend: 0, wagonSpend: 0, desertions: 0, guardsHired: 0, idleMs: 0, softlockMs: 0,
-    events: 0, weatherEvents: 0,
+    events: 0, weatherEvents: 0, taxPaid: 0, mishaps: 0, mishapUnits: 0, bankRuns: 0,
   };
   const milestones = {};
   const mark = (key) => { if (milestones[key] === undefined) milestones[key] = round((t - T0) / 3600_000, 2); };
@@ -205,8 +206,13 @@ export function simulate({ data, seed = 1, hours = 12, strategy = 'trader', chec
   function sellAll(w) {
     for (const [gid, qty] of Object.entries({ ...w.cargo })) {
       for (let i = 0; i < qty; i++) {
+        // a sensible player stops before the sale that would break the town's bank, and sells the rest elsewhere
+        const next = economy.getPrice(state, w.location, gid, 'sell');
+        if (economy.dealStatus(state, w.location).sold + next >= economy.TUNING.bankRunOver) return;
         const r = economy.trade(state, w.uid, w.location, gid, -1);
         if (!r.ok) break;
+        C.taxPaid += r.tax || 0;
+        if (r.bankRun) C.bankRuns++;
         C.sold += -r.cost;
         awards.forSale(state, -r.cost);
       }
@@ -279,6 +285,7 @@ export function simulate({ data, seed = 1, hours = 12, strategy = 'trader', chec
     const r = travel.startTrip(state, w.uid, plan.D.id, t);
     if (!r.ok) { w.idleUntil = t + 60_000; return 'idle'; }
     events.rollEvents(state, w.uid, t, rng);
+    mishaps.rollTripMishap(state, w.uid, t, rng);
     C.trips++; C.miles += travel.distanceMiles(from, plan.D.id);
     const key = [from, plan.D.id].sort().join('~');
     const rp = routePairs.get(key) || { n: 0, profit: 0 };
@@ -336,6 +343,11 @@ export function simulate({ data, seed = 1, hours = 12, strategy = 'trader', chec
       if (!trip) continue;
       for (const ev of trip.events || []) {
         if (ev.resolved || t < ev.trigger_ms) continue;
+        if (ev.type === 'mishap') {
+          const m = mishaps.applyMishap(state, w.uid, ev, rng);
+          if (m && !m.foiled) { C.mishaps++; C.mishapUnits += Object.values(m.lost).reduce((a, b) => a + b, 0); }
+          continue;
+        }
         events.applyEvent(state, w.uid, ev);
         C.events++;
         const pc = trip.pendingCombat;

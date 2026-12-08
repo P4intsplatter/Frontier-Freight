@@ -156,6 +156,7 @@ export function migrate(state) {
               return Object.keys(l).length ? { lock: l } : {};
             })()
           : {}),
+        ...(Number(tData?.deal?.sold) > 0 ? { deal: { sold: Number(tData.deal.sold) } } : {}),
         ...((tData?.mood?.kind === "boom" || tData?.mood?.kind === "bust") && Number.isFinite(Number(tData.mood.until_ms))
           ? { mood: { kind: tData.mood.kind, until_ms: Number(tData.mood.until_ms) } }
           : {}),

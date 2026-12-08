@@ -15,6 +15,7 @@ import * as guards from './guards.js';
 import * as seen from './seen.js';
 import * as ledgerUi from './ui/ledger_ui.js';
 import * as splashUi from './ui/splash_ui.js';
+import * as mishaps from './mishaps.js';
 import * as transfer from './transfer.js';
 import * as settingsUi from './ui/settings_ui.js';
 import * as hud from './ui/hud.js';
@@ -27,7 +28,7 @@ import * as install from './ui/install.js';
 import { createAudio } from './ui/audio.js';
 import * as combatUi from './ui/combat_ui.js';
 
-const DATA_FILES = ['towns', 'goods', 'economy', 'wagons', 'events', 'contracts', 'skills', 'flavor'];
+const DATA_FILES = ['towns', 'goods', 'economy', 'wagons', 'events', 'contracts', 'skills', 'flavor', 'mishaps'];
 const SAVE_KEY = 'ff_save_v1'; // same key as state.js
 const BACKUP_KEY = 'ff_save_backup';
 const DEVICE_KEY = 'ff_device_id';
@@ -92,12 +93,12 @@ function announce(ups) {
   toast(awards.describe(ups, skillName));
 }
 
-function toast(msg) {
+function toast(msg, ms = 4500) {
   if (!msg || !toastEl) return;
   toastEl.textContent = msg;
   toastEl.style.opacity = '1';
   clearTimeout(toast.t);
-  toast.t = setTimeout(() => (toastEl.style.opacity = '0'), 4500);
+  toast.t = setTimeout(() => (toastEl.style.opacity = '0'), ms);
 }
 
 // ---------- api for UI modules ----------
@@ -130,11 +131,18 @@ function buildApi() {
     seenAt: (townId) => seen.get(state, townId),
     openLedger: (townId) => ledgerUi.open(townId),
     getPrice: (townId, goodId, side) => economy.getPrice(state, townId, goodId, side),
+    dealStatus: (townId) => economy.dealStatus(state, townId),
+    // What a sale would do (tax, bank run) without making it: run it on a copy of the game.
+    previewSale(uid, townId, goodId, qty) {
+      const r = economy.trade(structuredClone(state), uid, townId, goodId, qty);
+      return r.ok ? { ok: true, gross: r.gross, tax: r.tax, bankRun: Boolean(r.bankRun) } : { ok: false };
+    },
     trade(uid, townId, goodId, qty) {
       const raw = economy.trade(state, uid, townId, goodId, qty);
       if (raw.ok && qty < 0) {
         announce(awards.forSale(state, -raw.cost));
         audio.play('cash');
+        if (raw.bankRun) toast(`The bank has failed under your sales! Rioters loot ${raw.bankRun.units} items from your wagons.`, 9000);
       }
       const r = friendly(raw);
       updateUi();
@@ -163,7 +171,10 @@ function buildApi() {
     startTrip(uid, toId, t = now()) {
       observe(t); // record the departure town's final prices before the wagon leaves
       const r = travel.startTrip(state, uid, toId, t);
-      if (r.ok) events.rollEvents(state, uid, t, rng); // fills trip.events; tick() fires them
+      if (r.ok) {
+        events.rollEvents(state, uid, t, rng); // fills trip.events; tick() fires them
+        mishaps.rollTripMishap(state, uid, t, rng); // at 2k wealth and up, a small chance of losing goods on the way
+      }
       updateUi();
       return friendly(r);
     },
@@ -380,6 +391,11 @@ function processTrips(t) {
     if (!trip) continue;
     for (const ev of trip.events || []) {
       if (ev.resolved || t < ev.trigger_ms) continue;
+      if (ev.type === 'mishap') { // lost goods on the trail (src/mishaps.js)
+        const m = mishaps.applyMishap(state, w.uid, ev, rng);
+        if (m) toast(m.text, 9000);
+        continue;
+      }
       const r = events.applyEvent(state, w.uid, ev);
       toast(flavorEvent(ev.message_id) || (r && r.log) || ev.name);
       const pc = trip.pendingCombat;
@@ -532,6 +548,7 @@ async function boot() {
   repair.init(data);
   status.init(data);
   guards.init(data);
+  mishaps.init(data);
 
   device = deviceId();
   const loaded = stateMod.load();

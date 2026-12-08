@@ -2,13 +2,23 @@ import { money, lbs, num, units, dur, pretty, ART } from './fmt.js';
 
 const CATS = ['all', 'food', 'livestock', 'ore', 'lumber', 'textile', 'tool', 'weapon', 'luxury', 'fuel', 'medicine'];
 const LOTS = [1, 5, 10, 25];
-let root, api, S, N = 0, cat = 'all', lot = 1, note = { text: '', good: true }, last = '', parts = {};
+let root, api, S, N = 0, cat = 'all', lot = 1, confirmKey = null, note = { text: '', good: true }, last = '', parts = {};
 
 // A line under the town name when it is booming or busting, so the unusual prices make sense.
 const MOOD = {
   boom: '<p class="mood boom"><b>Boom town.</b> Money is flowing: prices run high, and producers have plenty on the shelves.</p>',
   bust: '<p class="mood bust"><b>Bust town.</b> Nobody can afford much: prices are low, but the shelves are nearly bare.</p>',
 };
+
+// What you have sold in this town this visit, and where the tax and the bank limit are. Shown once you have sold something.
+function dealLine(d) {
+  if (!d || d.sold <= 0) return '';
+  const pct = String(Math.round(d.rate * 1000) / 10); // 2.5, 5, 7.5
+  const taxed = d.rate > 0 ? ` Further sales pay ${pct}% tax.` : '';
+  const next = d.next ? ` Tax starts at ${money(d.next)}.` : '';
+  const bank = d.sold >= d.bankAt ? ' The town\'s bank has failed.' : d.sold >= 10000 ? ` Past ${money(d.bankAt)} the town's bank fails.` : '';
+  return `<p class="deal">Sold here this visit: <b>${money(d.sold)}</b>.${d.rate > 0 ? taxed : next}${bank}</p>`;
+}
 
 export function mount(rootEl, state, a) {
   root = rootEl; api = a; S = state;
@@ -28,8 +38,19 @@ export function mount(rootEl, state, a) {
     else if (b.dataset.act) {
       const w = api.activeWagon(), buy = b.dataset.act === 'buy';
       const own = w.cargo[b.dataset.good] || 0, q = buy ? lot : Math.min(lot, own);
+      const key = `${w.uid}|${b.dataset.good}|${q}`;
+      // a sale that would break the town's bank has to be confirmed with a second tap
+      if (!buy && q > 0 && confirmKey !== key && api.previewSale(w.uid, w.location, b.dataset.good, -q).bankRun) {
+        confirmKey = key;
+        note = { text: `Careful: this sale takes your dealings here past ${money(api.dealStatus(w.location).bankAt)}. The town's bank will fail, there will be rioting, and half the goods on your wagons will be lost. Tap Sell again to go ahead.`, good: false };
+        render();
+        return;
+      }
+      confirmKey = null;
       const r = api.trade(w.uid, w.location, b.dataset.good, buy ? q : -q);
-      note = r.ok ? { text: `${buy ? 'Bought' : 'Sold'} ${q} for ${money(Math.abs(r.cost))}.`, good: true } : { text: r.error || 'Trade failed.', good: false };
+      note = r.ok
+        ? { text: `${buy ? 'Bought' : 'Sold'} ${q} for ${money(Math.abs(r.cost))}${r.tax > 0 ? ` after ${money(r.tax)} tax` : ''}.${r.bankRun ? ` The bank failed! Rioters looted ${r.bankRun.units} items from your wagons.` : ''}`, good: !r.bankRun }
+        : { text: r.error || 'Trade failed.', good: false };
     }
     render();
   };
@@ -51,7 +72,7 @@ function render() {
     const cap = api.capacityFor(w.uid), load = api.cargoWeight(w.uid);
     top = `<h2>${api.townName(w.location)}</h2>
       <div class="cap" role="img" aria-label="Load ${lbs(load)} of ${lbs(cap)}"><i style="width:${Math.min(100, load / cap * 100)}%"></i></div>
-      <small>Load ${lbs(load)} of ${lbs(cap)}</small>${MOOD[api.townStatus(w.location)] || ''}`;
+      <small>Load ${lbs(load)} of ${lbs(cap)}</small>${MOOD[api.townStatus(w.location)] || ''}${dealLine(api.dealStatus(w.location))}`;
     const stock = S.towns[w.location].stock;
     list = api.data.goods.filter(g => cat === 'all' || g.category === cat).map(g => {
       const own = w.cargo[g.id] || 0;

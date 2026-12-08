@@ -52,6 +52,11 @@ export const TUNING = {
   holdMidUpTo: 100,      // sell quote from the cheap limit up to and including this ($): ...
   holdMidUnits: 10,      // ... held for this many units
   holdDearUnits: 4,      // sell quote above that: held for this many units
+  // Big dealers draw the tax man. Everything you sell in one town in one visit counts together (so splitting a sale
+  // into lots does not dodge it), taxed in brackets: only the slice above each line pays that bracket's rate.
+  // The visit ends when your last wagon leaves, or at the next market step.
+  taxTiers: [{ over: 2000, rate: 0.025 }, { over: 5000, rate: 0.05 }, { over: 10000, rate: 0.075 }], // measured: 5/10/15% cuts the bot's 6 h net worth by 70%, these by 50% (about cancelling the sell-price hold)
+  bankRunOver: 25000,    // sales past this in one visit break the town's bank: a riot, half the goods on your wagons lost, the town goes bust
   volume: MARKET_VOLUME, // market size: multiplies every town's production and consumption in economy.json (set in config.js)
   depthFloor: 3,    // minimum baseline stock (units) for any good a town deals in
   driftK: 0.3,      // per game-day pull of stock toward its baseline (regional trade refilling shelves)
@@ -152,12 +157,59 @@ function startSellHold(state, townId, goodId) {
   return town.lock[goodId];
 }
 
-/** The player's wagon has left: end the holds in that town, unless another of their wagons is still there. */
+/** The player's wagon has left: end the holds and the visit's sales total in that town, unless another of their wagons is still there. */
 export function releaseLock(state, townId) {
   const town = state?.towns?.[townId];
-  if (!town || !town.lock) return;
+  if (!town || (!town.lock && !town.deal)) return;
   if ((state.wagons || []).some((w) => w && !w.trip && w.location === townId)) return;
   delete town.lock;
+  delete town.deal;
+}
+
+// Tax on a sale of `gross` dollars when `prev` has already been sold here this visit.
+function taxOn(prev, gross) {
+  const tiers = TUNING.taxTiers;
+  const end = prev + gross;
+  let tax = 0;
+  for (let i = 0; i < tiers.length; i++) {
+    const lo = tiers[i].over;
+    const hi = i + 1 < tiers.length ? tiers[i + 1].over : Infinity;
+    const a = Math.max(prev, lo), b = Math.min(end, hi);
+    if (b > a) tax += (b - a) * tiers[i].rate;
+  }
+  return Math.round(tax);
+}
+
+/** What the player has sold in this town this visit and where the next line is: { sold, rate, next, bankAt }. */
+export function dealStatus(state, townId) {
+  const sold = Number(state?.towns?.[townId]?.deal?.sold) || 0;
+  let rate = 0;
+  for (const t of TUNING.taxTiers) if (sold >= t.over) rate = t.rate;
+  const nextTier = TUNING.taxTiers.find((t) => sold < t.over);
+  return { sold, rate, next: nextTier ? nextTier.over : null, bankAt: TUNING.bankRunOver };
+}
+
+// The town cannot cover it: a run on the bank, rioting, and half of the goods on every wagon of yours in town are
+// lost. The town goes bust for a while.
+function bankRun(state, townId) {
+  const lost = {};
+  let units = 0;
+  for (const w of state.wagons || []) {
+    if (!w || w.trip || w.location !== townId || !w.cargo) continue;
+    for (const [id, q] of Object.entries(w.cargo)) {
+      const n = Math.ceil((Number(q) || 0) / 2);
+      if (n <= 0) continue;
+      const left = Number(q) - n;
+      if (left <= 0) { delete w.cargo[id]; if (w.cost) delete w.cost[id]; } else w.cargo[id] = left;
+      lost[id] = (lost[id] || 0) + n;
+      units += n;
+    }
+  }
+  state.towns[townId].mood = { kind: "bust", until_ms: (Number(state.lastTick_ms) || 0) + TUNING.moodMaxDays * MS_PER_GAME_DAY };
+  if (!Array.isArray(state.log)) state.log = [];
+  state.log.push(`The bank at ${townId} failed under your sales. Rioters looted ${units} item${units === 1 ? "" : "s"} from your wagons.`);
+  if (state.log.length > 50) state.log.splice(0, state.log.length - 50);
+  return { lost, units };
 }
 
 function getActiveSpoilMult(state, now) {
@@ -294,7 +346,8 @@ export function tick(state, now, rng) {
     }
     pruneExpiredShocks(townState, currentNow);
     if (!marketDue) continue;
-    delete townState.lock; // a market step ends every sell-price hold
+    delete townState.lock; // a market step ends every sell-price hold ...
+    delete townState.deal; // ... and every visit's sales total
     maybeStartMood(townId, townState, currentNow, rng, marketDays);
     const status = townStatus(state, townId, currentNow);
 
@@ -493,7 +546,14 @@ export function trade(state, wagonUid, townId, goodId, qty) {
       payout += getPrice(state, townId, goodId, "sell") * open;
       townState.stock[goodId] = (Number(townState.stock[goodId]) || 0) + open;
     }
-    const totalPayout = Math.round(payout);
+    // Tax by bracket on this visit's running total in this town, then a bank run if the total crosses the line.
+    const gross = Math.round(payout);
+    if (!townState.deal || typeof townState.deal !== "object") townState.deal = { sold: 0 };
+    const soldBefore = Number(townState.deal.sold) || 0;
+    const tax = taxOn(soldBefore, gross);
+    const totalPayout = gross - tax;
+    townState.deal.sold = soldBefore + gross;
+    const crossedBank = soldBefore < TUNING.bankRunOver && soldBefore + gross >= TUNING.bankRunOver;
 
     const remainingCargo = heldQty - sellQty;
     if (remainingCargo <= 0) {
@@ -505,6 +565,8 @@ export function trade(state, wagonUid, townId, goodId, qty) {
 
     state.cash = Math.round((Number(state.cash) || 0) + totalPayout);
 
-    return { ok: true, cost: -totalPayout };
+    const result = { ok: true, cost: -totalPayout, gross, tax };
+    if (crossedBank) result.bankRun = bankRun(state, townId);
+    return result;
   }
 }

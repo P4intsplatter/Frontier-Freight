@@ -119,6 +119,25 @@ for (const e of events) {
   if (!e.message_id || !(flavor.events || {})[e.message_id]) err(`${w}: message_id ${e.message_id} has no text in flavor.events`);
 }
 for (const mid of Object.keys(flavor.events || {})) if (!events.some((e) => e.message_id === mid)) warn(`flavor.events.${mid}: no event uses it`);
+
+// mishaps (trail losses): every good needs at least one scene, written without counts; the game adds the count
+const mishaps = load('mishaps');
+const KINDS = ['theft', 'escape', 'weather', 'accident', 'charity'];
+for (const id of goodIds) {
+  const m = (mishaps.goods || {})[id];
+  if (!m) { err(`mishaps.goods.${id}: no entry`); continue; }
+  if (!Array.isArray(m.noun) || m.noun.length !== 2 || !m.noun.every((x) => typeof x === 'string' && x)) err(`mishaps.goods.${id}: noun must be [singular, plural]`);
+  if (!Array.isArray(m.scenarios) || !m.scenarios.length) { err(`mishaps.goods.${id}: needs at least one scenario`); continue; }
+  m.scenarios.forEach((sc, i) => {
+    const w = `mishaps.goods.${id}[${i}]`;
+    if (!KINDS.includes(sc.kind)) err(`${w}: kind must be one of ${KINDS.join(', ')}`);
+    if (typeof sc.text !== 'string' || sc.text.length < 20) err(`${w}: text is missing or too short`);
+    else if (sc.text.length > 180) err(`${w}: text is ${sc.text.length} chars (max 180)`);
+    else if (/[{}]/.test(sc.text)) err(`${w}: write the scene without placeholders; the game adds the count`);
+  });
+}
+for (const id of Object.keys(mishaps.goods || {})) if (!goodIds.has(id)) err(`mishaps.goods: unknown good ${id}`);
+if (!Array.isArray(mishaps.catastrophes) || mishaps.catastrophes.length < 3) err('mishaps.catastrophes: need at least 3 scenes for fortunes');
 for (const terrain of TERRAINS) {
   for (const type of EVENT_TYPES) if (!events.some((e) => e.type === type && e.terrains.includes(terrain))) warn(`events: no ${type} event can happen on ${terrain}`);
 }
