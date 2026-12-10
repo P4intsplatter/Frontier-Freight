@@ -121,6 +121,7 @@ function buildApi() {
       activeUid = state.wagons[(i + 1) % state.wagons.length].uid;
       updateUi();
     },
+    showTab: (id) => hud.showTab(id),
     setActiveWagon(uid) {
       if (wagonByUid(uid)) activeUid = uid;
       updateUi();
