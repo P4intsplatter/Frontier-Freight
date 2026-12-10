@@ -16,6 +16,8 @@ import * as seen from './seen.js';
 import * as ledgerUi from './ui/ledger_ui.js';
 import * as splashUi from './ui/splash_ui.js';
 import * as mishaps from './mishaps.js';
+import * as purse from './purse.js';
+import * as fleet from './fleet.js';
 import * as transfer from './transfer.js';
 import * as settingsUi from './ui/settings_ui.js';
 import * as hud from './ui/hud.js';
@@ -44,7 +46,7 @@ const ERRORS = {
   TOWN_NOT_FOUND: 'Unknown town.',
   INSUFFICIENT_STOCK: 'The town does not have that much for sale.',
   INSUFFICIENT_CAPACITY: 'The wagon cannot carry that much.',
-  INSUFFICIENT_CASH: 'Not enough cash.',
+  INSUFFICIENT_CASH: 'Not enough money on this wagon. A wagon parked in the same town can move money across (Wagons tab).',
   INSUFFICIENT_CARGO: 'Your wagon is not carrying that much.',
   WAGON_ALREADY_IN_TRANSIT: 'This wagon is already on the trail.',
   INVALID_ORIGIN: 'This wagon is not in a town.',
@@ -76,6 +78,7 @@ const list = (x, key) => (Array.isArray(x) ? x : x && Array.isArray(x[key]) ? x[
 const now = () => Date.now();
 const townById = (id) => data.towns.find((t) => t.id === id) || null;
 const goodById = (id) => data.goods.find((g) => g.id === id) || null;
+const activeWagonOf = () => wagonByUid(activeUid) || state.wagons[0] || null;
 const wagonType = (id) => data.wagons.find((w) => w.id === id) || null;
 const wagonByUid = (uid) => state.wagons.find((w) => w.uid === uid) || null;
 const pixelOf = (id) => {
@@ -111,7 +114,7 @@ function buildApi() {
     blurb: (id) => (data.flavor && data.flavor.towns && data.flavor.towns[id] ? data.flavor.towns[id].desc : ''),
     townStatus: (id) => status.townStatus(state, id, now()),
 
-    activeWagon: () => wagonByUid(activeUid) || state.wagons[0] || null,
+    activeWagon: () => activeWagonOf(),
     cycleWagon() {
       if (!state.wagons.length) return;
       const i = state.wagons.findIndex((w) => w.uid === activeUid);
@@ -122,9 +125,12 @@ function buildApi() {
       if (wagonByUid(uid)) activeUid = uid;
       updateUi();
     },
+    // "Buckboard Wagon", or "Buckboard Wagon #2" once you own several, so two of a kind can be told apart
     wagonName(w) {
       const t = wagonType(w.type_id);
-      return t ? t.name : w.type_id;
+      const base = t ? t.name : w.type_id;
+      const i = state.wagons.indexOf(w);
+      return state.wagons.length > 1 && i >= 0 ? `${base} #${i + 1}` : base;
     },
 
     // market and travel (pre-bound to state, like mock.js)
@@ -192,26 +198,47 @@ function buildApi() {
       return { fraction: f, x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, arrived: t >= w.trip.eta_ms };
     },
 
+    // Buying a wagon is paid from the active wagon's own money, and the new wagon starts in its town with none of its own.
     buyWagon(typeId) {
+      const buyer = activeWagonOf();
       const t = wagonType(typeId);
-      if (!t) return { ok: false, error: 'Unknown wagon.' };
-      if ((state.level || 1) < (t.unlock_level || 1)) return { ok: false, error: `Unlocks at level ${t.unlock_level}.` };
-      if (state.cash < t.cost) return { ok: false, error: 'Not enough cash.' };
-      const n = state.wagons.reduce((m, w) => Math.max(m, parseInt(String(w.uid).replace(/\D/g, ''), 10) || 0), 0);
-      const home = state.wagons.find((w) => w.location);
-      state.cash -= t.cost;
-      state.wagons.push({
-        uid: `w${n + 1}`,
-        type_id: typeId,
-        hp: t.durability != null ? t.durability : 100,
-        guards: 0,
-        cargo: {},
-        location: home ? home.location : 'omaha',
-        trip: null,
-      });
+      const r = fleet.buy(state, buyer && buyer.uid, typeId);
+      if (!r.ok) {
+        const msg = {
+          UNKNOWN_WAGON: 'Unknown wagon.',
+          LOCKED: `Unlocks at level ${r.level}.`,
+          NOT_IN_TOWN: 'Your active wagon has to be in a town to buy a new one.',
+          INSUFFICIENT_CASH: `This wagon only has ${'$' + Math.round(r.have || 0).toLocaleString('en-US')}. Move money to it from another wagon in the same town first.`,
+        }[r.error] || 'Purchase failed.';
+        return { ok: false, error: msg };
+      }
       audio.play('cash');
       updateUi();
-      return { ok: true };
+      return { ok: true, uid: r.uid, name: t ? t.name : '' };
+    },
+
+    // ---- money lives on each wagon ----
+    wagonCash: (uid) => purse.cashOf(state.wagons.find((w) => w.uid === uid)),
+    totalCash: () => purse.totalCash(state),
+    /** Other wagons parked in the same town as this one: [{uid, cash}] */
+    moneyPartners: (uid) => purse.partners(state, uid).map((w) => ({ uid: w.uid, cash: purse.cashOf(w) })),
+    transferMoney(fromUid, toUid, amount) {
+      const r = purse.transfer(state, fromUid, toUid, amount);
+      if (r.ok) { audio.play('cash'); updateUi(); return r; }
+      return { ok: false, error: { NOT_TOGETHER: 'Both wagons have to be parked in the same town.', INSUFFICIENT_CASH: 'That wagon does not have that much.', BAD_AMOUNT: 'Enter an amount.', SAME_WAGON: 'Pick a different wagon.', WAGON_NOT_FOUND: 'No such wagon.' }[r.error] || 'Transfer failed.' };
+    },
+
+    // ---- selling an old wagon ----
+    sellQuote: (uid) => fleet.sellQuote(state, uid),
+    sellWagon(uid, toUid) {
+      const r = fleet.sell(state, uid, toUid);
+      if (!r.ok) {
+        return { ok: false, error: { LAST_WAGON: 'You cannot sell your last wagon.', NOT_IN_TOWN: 'The wagon has to be parked in a town.', HAS_CARGO: 'Empty the wagon first (sell its goods at the Market).', NO_PARTNER: 'Another of your wagons has to be parked here to receive the money.' }[r.error] || 'Could not sell the wagon.' };
+      }
+      if (activeUid === uid) activeUid = r.receiver;
+      audio.play('cash');
+      updateUi();
+      return r;
     },
 
     contracts: (t = now()) => contracts.view(state, t),
@@ -409,6 +436,13 @@ function processTrips(t) {
       w.location = trip.to;
       w.trip = null;
       announce(awards.forArrival(state, travel.distanceMiles(trip.from, trip.to)));
+      // Watching the map as your wagon pulls in? Open the market so you can start trading. Not if you are somewhere
+      // else in the app, another wagon arrived, or something (title screen, ledger, settings, a fight) is on screen.
+      const watched = wagonByUid(activeUid) || state.wagons[0];
+      if (watched && w.uid === watched.uid && hud.currentTab() === 'map'
+          && !document.querySelector('.splash:not([hidden]), .ledger:not([hidden]), .modal:not([hidden])')) {
+        hud.showTab('market');
+      }
       const gone = guards.rollDesertion(state, w.uid, trip.to, rng, t);
       if (gone > 0) {
         const town = townById(trip.to);
@@ -549,6 +583,7 @@ async function boot() {
   status.init(data);
   guards.init(data);
   mishaps.init(data);
+  fleet.init(data);
 
   device = deviceId();
   const loaded = stateMod.load();

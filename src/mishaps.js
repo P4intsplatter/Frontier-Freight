@@ -32,8 +32,9 @@ export function init(data) {
 
 /** Cash plus all cargo at base prices. */
 export function wealth(state) {
-  let total = Number(state && state.cash) || 0;
+  let total = 0;
   for (const w of (state && state.wagons) || []) {
+    total += Math.max(0, Number(w && w.cash) || 0);
     for (const [id, q] of Object.entries((w && w.cargo) || {})) total += (Number(q) || 0) * (PRICE.get(id) || 0);
   }
   return total;

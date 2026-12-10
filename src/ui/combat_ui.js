@@ -56,7 +56,7 @@ function render() {
         <button class="btn" data-act="take_cover">Take cover</button>
         <button class="btn" data-act="reload" ${c.ammo >= 6 ? 'disabled' : ''}>Reload</button>
         <button class="btn" data-act="flee">Flee</button>
-        <button class="btn" data-act="payoff" ${S.cash >= c.payoffCost ? '' : 'disabled'}>Pay off ${money(c.payoffCost)}</button></div>`}`;
+        <button class="btn" data-act="payoff" ${((S.wagons.find(x => x.uid === c.wagonUid) || {}).cash || 0) >= c.payoffCost ? '' : 'disabled'}>Pay off ${money(c.payoffCost)}</button></div>`}`;
   }
   if (html === last) return;
   last = html; box.innerHTML = html; box.hidden = false;

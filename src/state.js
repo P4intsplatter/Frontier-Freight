@@ -82,12 +82,11 @@ export function newGame(seed) {
   const rng = mulberry32(numericSeed);
   const towns = buildInitialTowns(catalog.towns, catalog.economy, rng);
   const skills = buildInitialSkills(catalog.skills);
-  const wagon = buildStarterWagon(catalog.towns);
+  const wagon = { ...buildStarterWagon(catalog.towns), cash: STARTING_CASH }; // the starting money rides on the first wagon
 
   return {
     version: CURRENT_VERSION,
     seed: numericSeed,
-    cash: STARTING_CASH,
     level: 1,
     xp: 0,
     skills,
@@ -121,6 +120,7 @@ export function migrate(state) {
         hp: Number.isFinite(Number(w?.hp)) ? Number(w.hp) : 100,
         guards: Number.isFinite(Number(w?.guards)) ? Number(w.guards) : 0,
         cargo: w?.cargo && typeof w.cargo === "object" ? { ...w.cargo } : {},
+        cash: Number.isFinite(Number(w?.cash)) ? Math.max(0, Math.round(Number(w.cash))) : 0,
         ...(w?.spoil && typeof w.spoil === "object" && Object.keys(w.spoil).length
           ? { spoil: Object.fromEntries(Object.entries(w.spoil).filter(([, v]) => Number.isFinite(Number(v)) && Number(v) >= 0).map(([k, v]) => [k, Number(v)])) }
           : {}),
@@ -164,6 +164,13 @@ export function migrate(state) {
     }
   }
 
+  // Saves from before every wagon had its own purse kept one pool of money in state.cash: it goes on the first wagon.
+  if (!migratedWagons.length) migratedWagons.push({ ...base.wagons[0] });
+  if (Number.isFinite(Number(state.cash))) {
+    const own = Number.isFinite(Number(state.wagons?.[0]?.cash)) ? migratedWagons[0].cash : 0;
+    migratedWagons[0].cash = own + Math.max(0, Math.round(Number(state.cash)));
+  }
+
   const contracts =
     state.contracts && typeof state.contracts === "object"
       ? {
@@ -186,7 +193,6 @@ export function migrate(state) {
   return {
     version: CURRENT_VERSION,
     seed: Number.isFinite(Number(state.seed)) ? Number(state.seed) >>> 0 : base.seed,
-    cash: Number.isFinite(Number(state.cash)) ? Math.round(Number(state.cash)) : base.cash,
     level: Number.isFinite(Number(state.level)) ? Number(state.level) : 1,
     xp: Number.isFinite(Number(state.xp)) ? Number(state.xp) : 0,
     skills: migratedSkills,

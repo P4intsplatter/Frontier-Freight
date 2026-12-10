@@ -1,8 +1,7 @@
-import { money, lbs, num, units, dur, pretty, ART } from './fmt.js';
+import { money, lbs, num, units, dur, ART } from './fmt.js';
 
-const CATS = ['all', 'food', 'livestock', 'ore', 'lumber', 'textile', 'tool', 'weapon', 'luxury', 'fuel', 'medicine'];
 const LOTS = [1, 5, 10, 25];
-let root, api, S, N = 0, cat = 'all', lot = 1, confirmKey = null, note = { text: '', good: true }, last = '', parts = {};
+let root, api, S, N = 0, lot = 1, confirmKey = null, note = { text: '', good: true }, last = '', parts = {};
 
 // A line under the town name when it is booming or busting, so the unusual prices make sense.
 const MOOD = {
@@ -23,18 +22,15 @@ function dealLine(d) {
 export function mount(rootEl, state, a) {
   root = rootEl; api = a; S = state;
   root.innerHTML = `<div class="mk-top"></div>
-    <div class="chips" role="group" aria-label="Goods category"></div>
     <div class="chips" role="group" aria-label="Lot size"></div>
     <p class="note" role="status"></p><div class="mk-list"></div>`;
-  const [top, cats, lots, nt, list] = root.children;
-  parts = { top, cats, lots, nt, list };
-  cats.innerHTML = CATS.map(c => `<button class="chip" data-cat="${c}">${pretty(c)}</button>`).join('');
+  const [top, lots, nt, list] = root.children;
+  parts = { top, lots, nt, list };
   lots.innerHTML = LOTS.map(n => `<button class="chip" data-lot="${n}">Lot of ${n}</button>`).join('');
   root.onclick = e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     if ('ledger' in b.dataset) { const w = api.activeWagon(); api.openLedger(w && w.location); return; }
-    if (b.dataset.cat) cat = b.dataset.cat;
-    else if (b.dataset.lot) lot = +b.dataset.lot;
+    if (b.dataset.lot) lot = +b.dataset.lot;
     else if (b.dataset.act) {
       const w = api.activeWagon(), buy = b.dataset.act === 'buy';
       const own = w.cargo[b.dataset.good] || 0, q = buy ? lot : Math.min(lot, own);
@@ -61,7 +57,6 @@ export function update(state, now) { S = state; N = now; render(); }
 
 function render() {
   if (!root) return;
-  parts.cats.querySelectorAll('[data-cat]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
   parts.lots.querySelectorAll('[data-lot]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.lot === lot));
   const w = api.activeWagon();
   let top = '', list = '';
@@ -74,7 +69,8 @@ function render() {
       <div class="cap" role="img" aria-label="Load ${lbs(load)} of ${lbs(cap)}"><i style="width:${Math.min(100, load / cap * 100)}%"></i></div>
       <small>Load ${lbs(load)} of ${lbs(cap)}</small>${MOOD[api.townStatus(w.location)] || ''}${dealLine(api.dealStatus(w.location))}`;
     const stock = S.towns[w.location].stock;
-    list = api.data.goods.filter(g => cat === 'all' || g.category === cat).map(g => {
+    // only what can be done here: goods the town has for sale, and goods you are carrying (any town will buy those)
+    list = api.data.goods.filter(g => units(stock[g.id]) > 0 || (w.cargo[g.id] || 0) > 0).map(g => {
       const own = w.cargo[g.id] || 0;
       const avail = units(stock[g.id]);
       const hold = S.towns[w.location] && S.towns[w.location].lock && S.towns[w.location].lock[g.id];
@@ -84,7 +80,7 @@ function render() {
         <div class="nm"><b>${g.name}</b><small>For sale: ${num(avail)}</small><small>On wagon: ${num(own)}${paid}</small>${holdLine}</div>
         <button class="px" data-act="buy" data-good="${g.id}" ${avail ? '' : 'disabled'}><span>Buy</span><b>${money(api.getPrice(w.location, g.id, 'buy'))}</b></button>
         <button class="px" data-act="sell" data-good="${g.id}" ${own ? '' : 'disabled'}><span>Sell</span><b>${money(api.getPrice(w.location, g.id, 'sell'))}</b></button></div>`;
-    }).join('') || '<p class="empty">No goods in this category.</p>';
+    }).join('') || '<p class="empty">Nothing is for sale here right now, and your wagon is empty.</p>';
   }
   top += '<button class="btn alt" data-ledger>Open Mercantile Ledger</button>';
   const key = top + list + note.text + note.good;

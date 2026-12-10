@@ -218,12 +218,12 @@ export function resolve(state, wagonUid, combatState) {
     result.won = true;
     const hpRatio = Math.max(0, combatState.outlawMax ? combatState.outlawHp / combatState.outlawMax : 0);
     result.lootCash = Math.round(strength * 28 + (1 - hpRatio) * 15 + strength * 8);
-    state.cash = (Number(state.cash) || 0) + result.lootCash;
+    wagon.cash = Math.max(0, Math.round(Number(wagon.cash) || 0)) + result.lootCash;
     hurt(Math.round(strength * 1.5));
   } else if (status === "paid") {
     // Take what was agreed, or everything the player has if cash somehow fell short.
-    result.paid = Math.min(Number(combatState.paid) || 0, Math.max(0, Number(state.cash) || 0));
-    state.cash = (Number(state.cash) || 0) - result.paid;
+    result.paid = Math.min(Number(combatState.paid) || 0, Math.max(0, Math.round(Number(wagon.cash) || 0)));
+    wagon.cash = Math.max(0, Math.round(Number(wagon.cash) || 0)) - result.paid;
   } else if (status === "lost") {
     result.cargoLost = takeCargo(wagon, Math.min(0.85, 0.35 + strength * 0.08), (x) => Math.max(1, Math.round(x)));
     hurt(Math.round(18 + strength * 9));

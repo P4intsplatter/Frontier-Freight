@@ -16,8 +16,8 @@ const marks = data.skills.find((s) => s.id === 'marksmanship');
 const xpFor = (lvl) => { let need = marks.xp_curve[0], t = 0; for (let i = 0; i < lvl; i++) { t += need; need = Math.round(need * marks.xp_curve[1]); } return t; };
 
 const mk = (over = {}, skills = {}) => ({
-  cash: 500, level: 1, skills,
-  wagons: [{ uid: 'w1', type_id: 'buckboard', hp: 80, guards: 0, cargo: {}, location: null, trip: {}, ...over }],
+  level: 1, skills,
+  wagons: [{ uid: 'w1', type_id: 'buckboard', hp: 80, guards: 0, cargo: {}, cash: 500, location: null, trip: {}, ...over }],
 });
 const always = (v) => () => v;
 
@@ -51,28 +51,28 @@ const always = (v) => () => v;
 // payoff action: ends the fight without a counter-attack, then resolve takes the money only
 {
   const s = mk({ cargo: { gold_dust: 50 } });
-  s.cash = 20000; // enough to cover the pay-off
+  s.wagons[0].cash = 20000; // enough to cover the pay-off
   const c0 = combat.startCombat(s, 'w1', 3, always(0.5));
   const c = combat.playerAction(c0, 'payoff', always(0));
   assert.equal(c.status, 'paid');
   assert.equal(c.paid, c0.payoffCost);
   assert.equal(c.playerHp, c0.playerHp, 'no counter-attack after paying');
-  const cash = s.cash;
+  const cash = s.wagons[0].cash;
   const cargo = { ...s.wagons[0].cargo };
   const res = combat.resolve(s, 'w1', c);
   assert.equal(res.paid, c0.payoffCost);
   assert.equal(res.won, false);
-  assert.equal(s.cash, cash - c0.payoffCost);
+  assert.equal(s.wagons[0].cash, cash - c0.payoffCost);
   assert.deepEqual(s.wagons[0].cargo, cargo, 'cargo untouched');
   assert.equal(s.wagons[0].hp, 80, 'no damage');
   assert.deepEqual(res.cargoLost, {});
 
   // never takes more than the player has
   const poor = mk({ cargo: { gold_dust: 50 } });
-  poor.cash = 10;
+  poor.wagons[0].cash = 10;
   const cp = combat.playerAction(combat.startCombat(poor, 'w1', 3, always(0.5)), 'payoff', always(0));
   assert.equal(combat.resolve(poor, 'w1', cp).paid, 10);
-  assert.equal(poor.cash, 0);
+  assert.equal(poor.wagons[0].cash, 0);
 
   // a finished fight ignores further actions
   assert.equal(combat.playerAction(c, 'shoot', always(0)).status, 'paid');
@@ -135,10 +135,10 @@ const always = (v) => () => v;
   const won = combat.playerAction(combat.startCombat(w, 'w1', 2, always(0)), 'shoot', always(0));
   let c = won;
   while (c.status === 'active') c = combat.playerAction(c, c.ammo > 0 ? 'shoot' : 'reload', always(0));
-  const cash = w.cash;
+  const cash = w.wagons[0].cash;
   const r = combat.resolve(w, 'w1', c);
   assert.equal(r.won, true);
-  assert.ok(r.lootCash > 0 && w.cash === cash + r.lootCash);
+  assert.ok(r.lootCash > 0 && w.wagons[0].cash === cash + r.lootCash);
   assert.ok(r.damage > 0 && w.wagons[0].hp === 80 - r.damage);
   assert.equal(w.wagons[0].cargo.hard_tack, 100, 'winning keeps the cargo');
 

@@ -89,8 +89,8 @@ export function repair(state, uid) {
   if (!inTown(w)) return { ok: false, error: 'NOT_IN_TOWN' };
   if (hpOf(w) >= maxHp(w)) return { ok: false, error: 'ALREADY_FULL' };
   const cost = repairCost(w);
-  if ((Number(state.cash) || 0) < cost) return { ok: false, error: 'INSUFFICIENT_CASH' };
-  state.cash -= cost;
+  if ((Number(w.cash) || 0) < cost) return { ok: false, error: 'INSUFFICIENT_CASH' };
+  w.cash = Math.round(Number(w.cash) || 0) - cost;
   w.hp = maxHp(w);
   return { ok: true, cost };
 }

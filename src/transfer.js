@@ -8,6 +8,7 @@
 //
 // state.init(data) must have been called first (migrate() needs the catalog).
 import { migrate } from './state.js';
+import { totalCash } from './purse.js';
 
 export const FORMAT = 'frontier-freight-save';
 export const PREFIX = 'FF1';
@@ -106,13 +107,15 @@ export async function decodeSave(text, opts = {}) {
   let raw, compact = false;
   if (obj && obj.f === FORMAT && obj.s) { raw = obj.s; compact = obj.k === 'c'; }
   else if (obj && obj.format === FORMAT && obj.state) raw = obj.state;
-  else if (obj && Array.isArray(obj.wagons) && 'cash' in obj) raw = obj; // a bare save object
+  else if (obj && Array.isArray(obj.wagons) && ('cash' in obj || obj.wagons.some((w) => w && 'cash' in w))) raw = obj; // a bare save object
   else return fail('That is not a Frontier Freight save.');
 
   if (!raw || typeof raw !== 'object') return fail('That is not a Frontier Freight save.');
   if ((Number(raw.version) || 1) > SUPPORTED_VERSION) return fail('This save is from a newer version of the game. Update the game first.');
   if (!Array.isArray(raw.wagons) || raw.wagons.length === 0) return fail('That save has no wagons.');
-  if (!Number.isFinite(Number(raw.cash))) return fail('That save is damaged (bad cash value).');
+  // money is on each wagon now (older saves kept one number in raw.cash); either must be a real number
+  if ('cash' in raw && !Number.isFinite(Number(raw.cash))) return fail('That save is damaged (bad cash value).');
+  if (raw.wagons.some((w) => w && 'cash' in w && !Number.isFinite(Number(w.cash)))) return fail('That save is damaged (bad cash value).');
   if (opts.wagonTypes && raw.wagons.some((w) => !opts.wagonTypes.has(w && w.type_id))) {
     return fail('That save uses a wagon this version of the game does not have.');
   }
@@ -148,7 +151,7 @@ export function summarize(state) {
   const meta = state.meta || {};
   return {
     level: state.level,
-    cash: state.cash,
+    cash: totalCash(state),
     wagons: state.wagons.length,
     seed: state.seed,
     savedAt_ms: Number(meta.savedAt_ms) || 0,

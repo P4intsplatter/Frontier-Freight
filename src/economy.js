@@ -1,6 +1,7 @@
 import { GAME_MIN_PER_REAL_SEC, MARKET_VOLUME } from "./config.js";
 import { skillBonus } from "./progression.js";
 import { townStatus, isBoomtown } from "./status.js";
+import { cashOf } from "./purse.js";
 
 const MS_PER_GAME_DAY = (24 * 60 * 1000) / GAME_MIN_PER_REAL_SEC;
 
@@ -73,6 +74,7 @@ export const TUNING = {
   boomOnset: 1.4,              // when a boom begins, producers' shelves jump by this much at once
   bustOnset: 0.4,              // when a bust begins, every shelf drops to this share at once
   bustLuxury: 2.0,             // bust: luxury goods the town deals in pile up to this many times the normal shelf (families sell what they can to eat) ...
+  bustStockCap: { parlor_organs: 5 }, // goods a bust town never holds more than this many of, whatever the distress sales (a melodeon is worth $400+ and took a buckboard load to a boom town)
   bustLuxuryOnset: 1.5,        // ... and a bust brings at least this many times the normal shelf at once. The glut makes them cheap.
 };
 
@@ -134,8 +136,12 @@ export function getPrice(state, townId, goodId, side = "buy") {
   const skillAdj = getBargainingDiscountOrBonus(state);
   const sideMult = side === "sell" ? Math.max(0.4, TUNING.sellMult + skillAdj) : Math.max(0.75, 1.0 - skillAdj * 0.5);
 
-  const moodMult = moodEffects(townStatus(state, townId, state?.lastTick_ms), 0).price;
-  const rawPrice = basePrice * clampedRatio * demandPressure * shockMult * moodMult * sideMult;
+  const statusNow = townStatus(state, townId, state?.lastTick_ms);
+  const moodMult = moodEffects(statusNow, 0).price;
+  // A capped good in a bust town stays at the cheap glut price however few are on the shelf, so the cap limits how
+  // many you can take, not how cheap they are.
+  const bustCapped = statusNow === "bust" && Number(TUNING.bustStockCap?.[goodId]) >= 0;
+  const rawPrice = basePrice * (bustCapped ? TUNING.priceMin : clampedRatio) * demandPressure * shockMult * moodMult * sideMult;
   return Math.max(1, Math.round(rawPrice));
 }
 
@@ -206,6 +212,7 @@ function bankRun(state, townId) {
     }
   }
   state.towns[townId].mood = { kind: "bust", until_ms: (Number(state.lastTick_ms) || 0) + TUNING.moodMaxDays * MS_PER_GAME_DAY };
+  applyBustCaps(state.towns[townId]);
   if (!Array.isArray(state.log)) state.log = [];
   state.log.push(`The bank at ${townId} failed under your sales. Rioters looted ${units} item${units === 1 ? "" : "s"} from your wagons.`);
   if (state.log.length > 50) state.log.splice(0, state.log.length - 50);
@@ -250,6 +257,14 @@ function pruneExpiredShocks(townState, now) {
 
 // Maybe start a boom or bust. Chance is scaled to the game time since the last market step. Boomtowns are
 // already booming, so for them it can only be a bust, at half the rate. The shelves change at once.
+// Goods a bust town can never hold more than a few of (TUNING.bustStockCap).
+function applyBustCaps(townState) {
+  if (!townState || !townState.stock) return;
+  for (const [goodId, cap] of Object.entries(TUNING.bustStockCap || {})) {
+    if (Number(townState.stock[goodId]) > cap) townState.stock[goodId] = cap;
+  }
+}
+
 function maybeStartMood(townId, townState, now, rng, days) {
   if (!rng) return;
   const cur = townState.mood;
@@ -260,6 +275,7 @@ function maybeStartMood(townId, townState, now, rng, days) {
   const kind = tagged ? "bust" : (rng() < 0.5 ? "boom" : "bust");
   const span = TUNING.moodMinDays + rng() * (TUNING.moodMaxDays - TUNING.moodMinDays);
   townState.mood = { kind, until_ms: now + span * MS_PER_GAME_DAY };
+  const afterOnset = () => { if (kind === "bust") applyBustCaps(townState); };
   for (const [goodId, rates] of Object.entries(economyByTown[townId] || {})) {
     const prod = Number(rates?.prod) || 0;
     if (!townState.stock) continue;
@@ -273,6 +289,7 @@ function maybeStartMood(townId, townState, now, rng, days) {
       townState.stock[goodId] = Math.round(Number(townState.stock[goodId]) * f * 100) / 100;
     }
   }
+  afterOnset();
 }
 
 function maybeTriggerTownShock(townId, townState, now, rng, chance) {
@@ -380,6 +397,8 @@ export function tick(state, now, rng) {
         qty *= 1 - effectivePerish;
       }
 
+      const hardCap = status === "bust" ? Number(TUNING.bustStockCap?.[goodId]) : NaN;
+      if (hardCap >= 0) qty = Math.min(qty, hardCap);
       townState.stock[goodId] = Math.max(0, Math.round(qty * 100) / 100);
     }
 
@@ -504,12 +523,12 @@ export function trade(state, wagonUid, townId, goodId, qty) {
 
     const unitPrice = getPrice(state, townId, goodId, "buy");
     const totalCost = Math.round(unitPrice * qty);
-    const cash = Number(state.cash) || 0;
-    if (cash < totalCost) {
-      return { ok: false, cost: totalCost, error: "INSUFFICIENT_CASH" };
+    // the wagon pays from its own purse
+    if (cashOf(wagon) < totalCost) {
+      return { ok: false, cost: totalCost, error: "INSUFFICIENT_CASH", have: cashOf(wagon) };
     }
 
-    state.cash = Math.round(cash - totalCost);
+    wagon.cash = cashOf(wagon) - totalCost;
     townState.stock[goodId] = Math.max(0, Math.round((Number(townState.stock[goodId]) - qty) * 100) / 100);
     // Average price paid per unit, kept per wagon and good for the ledger's "bought at". A stale entry for
     // cargo that was fully sold, lost or spoiled is ignored because the held quantity is zero.
@@ -563,7 +582,7 @@ export function trade(state, wagonUid, townId, goodId, qty) {
       wagon.cargo[goodId] = remainingCargo;
     }
 
-    state.cash = Math.round((Number(state.cash) || 0) + totalPayout);
+    wagon.cash = cashOf(wagon) + totalPayout; // and what it earns stays on it
 
     const result = { ok: true, cost: -totalPayout, gross, tax };
     if (crossedBank) result.bankRun = bankRun(state, townId);

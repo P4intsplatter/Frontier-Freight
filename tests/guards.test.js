@@ -13,8 +13,8 @@ const NOW = 5_000_000;
 const BOOM = 'deadwood';  // tagged boomtown
 const CALM = 'yankton';   // no boomtown tag
 const mk = (over = {}) => ({
-  cash: 1000, level: 3, log: [], towns: {},
-  wagons: [{ uid: 'w1', type_id: 'freight_wagon', hp: 180, guards: 0, cargo: {}, location: CALM, trip: null, ...over }],
+  level: 3, log: [], towns: {},
+  wagons: [{ uid: 'w1', type_id: 'freight_wagon', hp: 180, guards: 0, cargo: {}, cash: 1000, location: CALM, trip: null, ...over }],
 });
 
 // ---- town status
@@ -50,7 +50,7 @@ const mk = (over = {}) => ({
 
   let r = guards.hire(s, 'w1');
   assert.deepEqual([r.ok, r.cost], [true, guards.GUARD_COST]);
-  assert.equal(s.cash, 1000 - guards.GUARD_COST);
+  assert.equal(s.wagons[0].cash, 1000 - guards.GUARD_COST);
   assert.equal(s.wagons[0].guards, 1);
   guards.hire(s, 'w1');
   assert.equal(s.wagons[0].guards, 2);
@@ -66,10 +66,10 @@ const mk = (over = {}) => ({
   assert.equal(guards.hire(away, 'w1').error, 'NOT_IN_TOWN');
 
   const poor = mk();
-  poor.cash = guards.GUARD_COST - 1;
+  poor.wagons[0].cash = guards.GUARD_COST - 1;
   assert.equal(guards.hire(poor, 'w1').error, 'INSUFFICIENT_CASH');
   assert.equal(poor.wagons[0].guards, 0);
-  assert.equal(poor.cash, guards.GUARD_COST - 1);
+  assert.equal(poor.wagons[0].cash, guards.GUARD_COST - 1);
 
   assert.equal(guards.hire(s, 'nope').error, 'WAGON_NOT_FOUND');
   assert.equal(guards.quote(s, 'nope'), null);

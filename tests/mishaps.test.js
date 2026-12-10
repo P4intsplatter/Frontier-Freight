@@ -15,8 +15,8 @@ const price = Object.fromEntries(goods.map((g) => [g.id, g.base_price]));
 
 // a game state with one wagon carrying `cargo` and `cash`
 const mk = ({ cash = 0, cargo = {}, guards = 0, cost } = {}) => ({
-  cash, log: [],
-  wagons: [{ uid: "w1", type_id: "buckboard", hp: 80, guards, cargo: { ...cargo }, ...(cost ? { cost } : {}), location: null,
+  log: [],
+  wagons: [{ uid: "w1", type_id: "buckboard", hp: 80, guards, cash, cargo: { ...cargo }, ...(cost ? { cost } : {}), location: null,
     trip: { from: "a", to: "b", depart_ms: 1_000_000, eta_ms: 1_600_000, events: [] } }],
 });
 // a random source that plays back fixed numbers, then 0.5 forever

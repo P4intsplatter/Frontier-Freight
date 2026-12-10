@@ -30,7 +30,8 @@ const STEP_MS = economy.TUNING.marketStepMs;
 economy.TUNING.volume = 1; // the engine tests below were written around unit-size markets; market depth has its own test at the end
 economy.TUNING.marketStepMs = 0; // the engine tests below assume the market moves on every tick; the step has its own tests at the end
 
-function makeState(overrides = {}) {
+function makeState(allOverrides = {}) {
+  const { cash = 1000, ...overrides } = allOverrides; // money rides on the wagon
   const towns = {};
   for (const [townId, goodsMap] of Object.entries(economyData)) {
     const stock = {};
@@ -42,7 +43,6 @@ function makeState(overrides = {}) {
   return {
     version: 1,
     seed: 12345,
-    cash: 1000,
     level: 1,
     xp: 0,
     skills: { trailcraft: 0, marksmanship: 0, bargaining: 0, animal_handling: 0 },
@@ -53,6 +53,7 @@ function makeState(overrides = {}) {
         hp: 100,
         guards: 0,
         cargo: {},
+        cash,
         location: "deadwood",
         trip: null,
       },
@@ -175,14 +176,14 @@ function makeState(overrides = {}) {
   const buyRes = economy.trade(state, "w1", "deadwood", "iron_ore", 2);
   assert.equal(buyRes.ok, true);
   assert.ok(buyRes.cost > 0);
-  assert.equal(state.cash, 5000 - buyRes.cost);
+  assert.equal(state.wagons[0].cash, 5000 - buyRes.cost);
   assert.equal(state.towns.deadwood.stock.iron_ore, 18);
   assert.equal(state.wagons[0].cargo.iron_ore, 2);
 
   const sellRes = economy.trade(state, "w1", "deadwood", "iron_ore", -1);
   assert.equal(sellRes.ok, true);
   assert.ok(sellRes.cost < 0);
-  assert.equal(state.cash, 5000 - buyRes.cost + Math.abs(sellRes.cost));
+  assert.equal(state.wagons[0].cash, 5000 - buyRes.cost + Math.abs(sellRes.cost));
   assert.equal(state.towns.deadwood.stock.iron_ore, 19);
   assert.equal(state.wagons[0].cargo.iron_ore, 1);
 
@@ -542,8 +543,8 @@ economy.TUNING.marketStepMs = STEP_MS;
     let cash = 0;
     for (let i = 0; i < A; i++) {
       assert.equal(economy.trade(st, "w1", f.town, f.id, -1).ok, true);
-      assert.equal(st.cash - cash, quote, `${tier}: unit ${i + 1} of ${A} pays the held quote`);
-      cash = st.cash;
+      assert.equal(st.wagons[0].cash - cash, quote, `${tier}: unit ${i + 1} of ${A} pays the held quote`);
+      cash = st.wagons[0].cash;
       assert.equal(economy.getPrice(st, f.town, f.id, "sell"), i + 1 < A ? quote : economy.getPrice(st, f.town, f.id, "sell"));
     }
     assert.equal(st.towns[f.town].stock[f.id], stock0 + A, "the units still go onto the town's shelves");
@@ -551,7 +552,7 @@ economy.TUNING.marketStepMs = STEP_MS;
     const after = economy.getPrice(st, f.town, f.id, "sell");
     assert.ok(after < quote, `${tier}: price drops once the allowance is used up (${after} < ${quote})`);
     assert.equal(economy.trade(st, "w1", f.town, f.id, -1).ok, true);
-    assert.equal(st.cash - cash, after, `${tier}: unit ${A + 1} pays the dropped price`);
+    assert.equal(st.wagons[0].cash - cash, after, `${tier}: unit ${A + 1} pays the dropped price`);
   }
 
   // a lot that straddles the limit is priced in two parts
@@ -563,8 +564,8 @@ economy.TUNING.marketStepMs = STEP_MS;
     probeSt.towns[f.town].stock[f.id] += A; // what the market looks like once the held units are on its shelves
     const dropped = economy.getPrice(probeSt, f.town, f.id, "sell");
     assert.equal(economy.trade(st, "w1", f.town, f.id, -(A + 3)).ok, true);
-    assert.equal(st.cash, Math.round(quote * A + dropped * 3), "held part at the quote, the rest at the dropped price");
-    assert.ok(st.cash < quote * (A + 3));
+    assert.equal(st.wagons[0].cash, Math.round(quote * A + dropped * 3), "held part at the quote, the rest at the dropped price");
+    assert.ok(st.wagons[0].cash < quote * (A + 3));
   }
 
   // a hold is per good: selling one good does not freeze another
@@ -675,7 +676,7 @@ economy.TUNING.marketStepMs = STEP_MS;
     const r = economy.trade(st, "w1", TOWN, GOOD, -qty);
     assert.equal(r.ok, true);
     assert.equal(r.tax, expectTax(prev, r.gross), `tax for ${r.gross} after ${prev}`);
-    assert.equal(st.cash, r.gross - r.tax, "you are paid the gross minus the tax");
+    assert.equal(st.wagons[0].cash, r.gross - r.tax, "you are paid the gross minus the tax");
     assert.equal(r.cost, -(r.gross - r.tax));
     assert.equal(st.towns[TOWN].deal.sold, prev + r.gross, "the visit total counts the gross");
     assert.equal(r.bankRun, undefined, "no bank run below the line");
@@ -778,4 +779,61 @@ economy.TUNING.marketStepMs = STEP_MS;
   Object.assign(economy.TUNING, saved);
   economy.TUNING.volume = 1; economy.TUNING.marketStepMs = 0;
   console.log("tax and bank run OK");
+}
+
+// ---- melodeons in bust towns: never more than 5, and still cheap ----
+{
+  const { MARKET_VOLUME } = await import("../src/config.js");
+  const statusMod = await import("../src/status.js");
+  statusMod.init({ towns: JSON.parse(fs.readFileSync(path.join(dataDir, "towns.json"), "utf8")) });
+  const saved = { ...economy.TUNING };
+  Object.assign(economy.TUNING, { volume: MARKET_VOLUME, marketStepMs: 0, moodPerDay: 0, shockPerDay: 0 });
+  const GOOD = "parlor_organs";
+  assert.deepEqual(economy.TUNING.bustStockCap, { parlor_organs: 5 }, "the cap is 5 melodeons");
+
+  const settle = (kind) => {
+    const st = makeState({ lastTick_ms: 10_000_000 });
+    for (const [t, g] of Object.entries(economyData)) {
+      st.towns[t].stock = Object.fromEntries(Object.keys(g).map((id) => [id, (g[id].prod + g[id].cons) * 3 * MARKET_VOLUME]));
+      if (kind) st.towns[t].mood = { kind, until_ms: 1e15 };
+    }
+    let t = st.lastTick_ms;
+    for (let d = 0; d < 80; d++) { t += MS_PER_GAME_DAY; economy.tick(st, t, () => 0.999); }
+    return st;
+  };
+  const normal = settle(null), bust = settle("bust"), boom = settle("boom");
+  const towns = Object.keys(economyData).filter((t) => economyData[t][GOOD]);
+  assert.ok(towns.length >= 10, "many towns deal in melodeons");
+  let maxNormal = 0;
+  for (const t of towns) {
+    assert.ok(bust.towns[t].stock[GOOD] <= 5, `${t}: ${bust.towns[t].stock[GOOD]} melodeons in a bust town`);
+    assert.ok(bust.towns[t].stock[GOOD] >= 3, `${t}: a bust town still has some to sell`);
+    maxNormal = Math.max(maxNormal, normal.towns[t].stock[GOOD], boom.towns[t].stock[GOOD]);
+    // still cheap: the cap limits how many, not how cheap
+    assert.ok(economy.getPrice(bust, t, GOOD, "buy") < economy.getPrice(normal, t, GOOD, "buy") * 0.75, `${t}: bust melodeons stay cheap`);
+  }
+  assert.ok(maxNormal > 5, "normal and boom towns are not capped");
+  // the cap is for melodeons only: other luxuries still pile up in a bust
+  const otherLux = Object.keys(economyData).filter((t) => economyData[t].pocket_watches).map((t) => bust.towns[t].stock.pocket_watches);
+  assert.ok(Math.max(...otherLux) > 5, "watches are not capped");
+
+  // when a bust begins the shelf drops to the cap at once, and a bank run does too
+  const calm = makeState({ lastTick_ms: 10_000_000, market_ms: 10_000_000 });
+  calm.towns.deadwood.stock[GOOD] = 60;
+  economy.TUNING.marketStepMs = STEP_MS;
+  economy.TUNING.moodPerDay = saved.moodPerDay; // moods were switched off for the equilibrium checks above
+  economy.tick(calm, 10_000_000 + STEP_MS, () => 0); // rolls "yes": boomtowns can only go bust
+  assert.equal(calm.towns.deadwood.mood.kind, "bust");
+  assert.ok(calm.towns.deadwood.stock[GOOD] <= 5, "bust onset clamps to the cap");
+  const bank = makeState({ lastTick_ms: 5_000_000 });
+  bank.towns.yankton.stock[GOOD] = 40;
+  const w = bank.wagons[0]; w.location = "yankton"; w.trip = null; w.cargo = { silver_bullion: 3 };
+  bank.towns.yankton.deal = { sold: 24990 };
+  economy.TUNING.holdPrices = false;
+  assert.ok(economy.trade(bank, "w1", "yankton", "silver_bullion", -1).bankRun);
+  assert.ok(bank.towns.yankton.stock[GOOD] <= 5, "a bank run bust clamps too");
+
+  Object.assign(economy.TUNING, saved);
+  economy.TUNING.volume = 1; economy.TUNING.marketStepMs = 0;
+  console.log(`melodeon cap OK: ${towns.length} towns, bust stock <= 5, still cheap`);
 }

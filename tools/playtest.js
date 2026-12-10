@@ -24,6 +24,8 @@ import * as awards from '../src/awards.js';
 import * as repair from '../src/repair.js';
 import * as status from '../src/status.js';
 import * as mishaps from '../src/mishaps.js';
+import * as purse from '../src/purse.js';
+import * as fleet from '../src/fleet.js';
 import * as guards from '../src/guards.js';
 
 const T0 = 1_700_000_000_000;
@@ -45,7 +47,7 @@ export function loadData(dir = new URL('../data/', import.meta.url)) {
 }
 
 export function initEngine(data) {
-  for (const m of [stateMod, economy, travel, events, combat, progression, contracts, repair, status, guards, mishaps]) m.init(data);
+  for (const m of [stateMod, economy, travel, events, combat, progression, contracts, repair, status, guards, mishaps, fleet]) m.init(data);
 }
 
 const median = (a) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor((s.length - 1) / 2)] : 0; };
@@ -96,10 +98,20 @@ export function simulate({ data, seed = 1, hours = 12, strategy = 'trader', chec
   const cargoWeight = (w) => Object.entries(w.cargo || {}).reduce((s, [gid, q]) => s + q * (goodsById.get(gid)?.weight || 0), 0);
   const cargoValue = (w) => repair.cargoValue(w);
   const netWorth = () => {
-    let n = state.cash;
+    let n = purse.totalCash(state);
     for (const w of state.wagons) n += (wagonDefs.get(w.type_id)?.cost || 0) + cargoValue(w) + (w.guards || 0) * guards.GUARD_COST;
     return n;
   };
+
+  // Money rides on each wagon. Like a player would, the bot evens out the money between wagons parked in the same town
+  // before one of them sets off, so no wagon sits broke next to a rich one.
+  function shareMoney(w) {
+    const here = purse.TUNING.requireTogether ? state.wagons.filter((x) => x.location === w.location && !x.trip) : state.wagons;
+    if (here.length < 2) return;
+    for (const x of here) if (x !== w) purse.transfer(state, x.uid, w.uid, purse.cashOf(x));
+    const share = Math.floor(purse.cashOf(w) / here.length);
+    for (const x of here) if (x !== w && share > 0) purse.transfer(state, w.uid, x.uid, share);
+  }
 
   // ---------- trip maths (same formula as travel.startTrip) ----------
   const tripMs = (w, toId) => {
@@ -143,7 +155,7 @@ export function simulate({ data, seed = 1, hours = 12, strategy = 'trader', chec
     const dests = towns.filter((d) => d.id !== A).map((d) => ({ d, ms: tripMs(w, d.id) })).filter((x) => x.ms <= maxMs);
 
     const consider = (D, ms, direct) => {
-      const afterCash = state.cash - direct.cost + direct.profit + (direct.reward || 0);
+      const afterCash = purse.cashOf(w) - direct.cost + direct.profit + (direct.reward || 0);
       // one step of lookahead: the best follow-up trip from D with the cash we expect to have
       let follow = { profit: 0, ms: 0 };
       for (const e of towns) {
@@ -159,7 +171,7 @@ export function simulate({ data, seed = 1, hours = 12, strategy = 'trader', chec
     };
 
     for (const { d, ms } of dests) {
-      const f = bestFill(A, d.id, cap, state.cash);
+      const f = bestFill(A, d.id, cap, purse.cashOf(w));
       if (f.profit > 0) consider(d, ms, f);
     }
 
@@ -174,13 +186,13 @@ export function simulate({ data, seed = 1, hours = 12, strategy = 'trader', chec
         if (need > cap || stockOf(A, raw.goodId) < raw.qty) continue;
         const unit = priceCache.buy.get(A)[goodIdx.get(raw.goodId)];
         const cCost = unit * raw.qty;
-        if (cCost > state.cash) continue;
+        if (cCost > purse.cashOf(w)) continue;
         const toTown = towns.find((x) => x.id === raw.toId);
         if (raw.toId === A) continue;
         const ms = tripMs(w, raw.toId);
         const deadlineMs = raw.deadlineDays != null ? (raw.deadlineDays * 1440 * 1000) / GAME_MIN_PER_REAL_SEC : Infinity;
         if (ms > deadlineMs * 0.85 || ms > maxMs) continue;
-        const fill = bestFill(A, raw.toId, cap - need, state.cash - cCost, { [raw.goodId]: raw.qty });
+        const fill = bestFill(A, raw.toId, cap - need, purse.cashOf(w) - cCost, { [raw.goodId]: raw.qty });
         consider(toTown, ms, { profit: fill.profit, cost: fill.cost + cCost, load: fill.load, reward: raw.reward, contractCost: cCost, contractId: raw.id, contractGood: { gid: raw.goodId, qty: raw.qty } });
       }
     }
@@ -236,7 +248,7 @@ export function simulate({ data, seed = 1, hours = 12, strategy = 'trader', chec
     const q = repair.quote(state, w.uid);
     if (q && !q.full) {
       const mustFix = !q.canTravel;
-      if ((mustFix || q.hp < q.max * 0.5) && state.cash >= q.cost * (mustFix ? 1 : 4)) {
+      if ((mustFix || q.hp < q.max * 0.5) && purse.cashOf(w) >= q.cost * (mustFix ? 1 : 4)) {
         const r = repair.repair(state, w.uid);
         if (r.ok) C.repairSpend += r.cost;
       }
@@ -245,7 +257,7 @@ export function simulate({ data, seed = 1, hours = 12, strategy = 'trader', chec
     if (strat.hireGuards) {
       for (let i = 0; i < 6; i++) {
         const gq = guards.quote(state, w.uid);
-        if (!gq || !gq.canHire || state.cash < gq.cost * 3 + 200) break;
+        if (!gq || !gq.canHire || purse.cashOf(w) < gq.cost * 3 + 200) break;
         const r = guards.hire(state, w.uid);
         if (r.ok) { C.guardSpend += r.cost; C.guardsHired++; }
       }
@@ -254,21 +266,25 @@ export function simulate({ data, seed = 1, hours = 12, strategy = 'trader', chec
     if (state.wagons.length < strat.maxWagons) {
       const owned = new Set(state.wagons.map((x) => x.type_id));
       const options = data.wagons
-        .filter((d) => !owned.has(d.id) && (state.level || 1) >= d.unlock_level && d.cost <= state.cash * 0.6)
+        .filter((d) => !owned.has(d.id) && (state.level || 1) >= d.unlock_level && d.cost <= purse.cashOf(w) * 0.6)
         .sort((a, b) => b.cost - a.cost);
       if (options.length) {
         const d = options[0];
-        state.cash -= d.cost; C.wagonSpend += d.cost;
-        const n = state.wagons.reduce((m, x) => Math.max(m, parseInt(String(x.uid).replace(/\D/g, ''), 10) || 0), 0);
-        state.wagons.push({ uid: `w${n + 1}`, type_id: d.id, hp: d.durability, guards: 0, cargo: {}, location: w.location, trip: null });
-        mark(`buy_${d.id}`);
+        const bought = fleet.buy(state, w.uid, d.id);
+        if (bought.ok) {
+          C.wagonSpend += d.cost;
+          mark(`buy_${d.id}`);
+          shareMoney(w); // the new wagon starts with nothing: split what is left
+        }
       }
     }
   }
 
   function depart(w) {
+    shareMoney(w);
     deliverContracts(w);
     sellAll(w);
+    shareMoney(w); // what the wagons just earned is split too, before the next load is bought
     maintain(w);
     const q = repair.quote(state, w.uid);
     if (q && !q.canTravel) { w.idleUntil = t + 60_000; return 'wait'; } // too damaged: heal for free
@@ -281,7 +297,7 @@ export function simulate({ data, seed = 1, hours = 12, strategy = 'trader', chec
     }
     for (const it of plan.direct.load) buyUnits(w, it.gid, it.qty, plan.D.id);
     const from = w.location;
-    if (trace) trace(`t+${round((t - T0) / MIN, 1)}min ${w.uid} ${from} -> ${plan.D.id} load ${JSON.stringify(plan.direct.load)} plannedProfit ${round(plan.direct.profit)} cash ${state.cash}`);
+    if (trace) trace(`t+${round((t - T0) / MIN, 1)}min ${w.uid} ${from} -> ${plan.D.id} load ${JSON.stringify(plan.direct.load)} plannedProfit ${round(plan.direct.profit)} cash ${purse.cashOf(w)}`);
     const r = travel.startTrip(state, w.uid, plan.D.id, t);
     if (!r.ok) { w.idleUntil = t + 60_000; return 'idle'; }
     events.rollEvents(state, w.uid, t, rng);
@@ -314,8 +330,9 @@ export function simulate({ data, seed = 1, hours = 12, strategy = 'trader', chec
     const lossFrac = Math.min(0.85, 0.35 + 0.08 * strength);
     const expLoss = (1 - p) * (lossFrac * val + 120);
     let mode = 'fight';
-    if (strat.combat === 'pay') mode = state.cash >= c.payoffCost ? 'pay' : 'flee';
-    else if (strat.combat === 'smart') mode = (c.payoffCost < expLoss && state.cash >= c.payoffCost) ? 'pay' : p < 0.25 ? 'flee' : 'fight';
+    const wc = purse.cashOf(w);
+    if (strat.combat === 'pay') mode = wc >= c.payoffCost ? 'pay' : 'flee';
+    else if (strat.combat === 'smart') mode = (c.payoffCost < expLoss && wc >= c.payoffCost) ? 'pay' : p < 0.25 ? 'flee' : 'fight';
     let fleeTries = 0, n = 0;
     while (c.status === 'active' && n++ < 80) {
       let a;
@@ -380,7 +397,7 @@ export function simulate({ data, seed = 1, hours = 12, strategy = 'trader', chec
       const res = depart(w);
       if (res === 'idle' || res === 'wait') {
         const cheapest = 2;
-        if (state.cash < cheapest && Object.keys(w.cargo || {}).length === 0) C.softlockMs += 60_000;
+        if (purse.cashOf(w) < cheapest && Object.keys(w.cargo || {}).length === 0) C.softlockMs += 60_000;
       }
     }
   }
@@ -405,7 +422,7 @@ export function simulate({ data, seed = 1, hours = 12, strategy = 'trader', chec
     const hrs = (t - T0) / 3600_000;
     const lvl = (id) => progression.skillLevelFromXp(id, state.skills[id] || 0);
     checkpoints.push({
-      h: round(hrs, 2), cash: state.cash, net: n, level: state.level,
+      h: round(hrs, 2), cash: purse.totalCash(state), net: n, level: state.level,
       tc: lvl('trailcraft'), ms: lvl('marksmanship'), bg: lvl('bargaining'), ah: lvl('animal_handling'),
       wagons: state.wagons.length, guards: state.wagons.reduce((s, w) => s + (w.guards || 0), 0),
       trips: C.trips, fights: C.fights, netPerHour: lastNet === null ? null : round((n - lastNet.n) / Math.max(0.01, hrs - lastNet.h)),
@@ -443,8 +460,8 @@ export function simulate({ data, seed = 1, hours = 12, strategy = 'trader', chec
     // level milestones
     for (const L of [2, 3, 5, 7, 10, 15]) if ((state.level || 1) >= L) mark(`level_${L}`);
     if (state.wagons.length >= 2) mark('second_wagon');
-    if (state.cash >= 5000) mark('cash_5k');
-    if (state.cash >= 25000) mark('cash_25k');
+    if (purse.totalCash(state) >= 5000) mark('cash_5k');
+    if (purse.totalCash(state) >= 25000) mark('cash_25k');
     if (netWorth() >= 100000) mark('net_100k');
   }
   record();
@@ -457,7 +474,7 @@ export function simulate({ data, seed = 1, hours = 12, strategy = 'trader', chec
     wagons: state.wagons.map((w) => ({ type: w.type_id, guards: w.guards, hp: round(w.hp) })),
     checkpoints,
     invariants: {
-      cashOk: Number.isFinite(state.cash) && state.cash >= 0,
+      cashOk: state.wagons.every((w) => Number.isFinite(w.cash) && w.cash >= 0),
       hpOk: state.wagons.every((w) => w.hp >= 0 && w.hp <= (wagonDefs.get(w.type_id).durability + 1e-6)),
       finite: JSON.stringify(state).indexOf('NaN') === -1,
     },

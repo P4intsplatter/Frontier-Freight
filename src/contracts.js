@@ -171,7 +171,7 @@ export function deliver(state, uid, id, now) {
   if (cargoQty(w.cargo, c.goodId) < c.qty) return { ok: false, error: 'Not enough cargo.' };
 
   takeCargo(w.cargo, c.goodId, c.qty);
-  state.cash += c.reward;
+  w.cash = Math.max(0, Math.round(Number(w.cash) || 0)) + c.reward;
   cs.active.splice(i, 1);
   pushLog(state, `Delivered ${c.title}: +$${c.reward}`);
   return { ok: true, reward: c.reward };

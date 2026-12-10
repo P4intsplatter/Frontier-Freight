@@ -19,8 +19,8 @@ function midGame() {
   let t = 1_000_000_000_000;
   economy.tick(s, t, rng);
   for (let i = 0; i < 200; i++) { t += 60000; economy.tick(s, t, rng); }
-  s.cash = 4321; s.level = 4; s.xp = 250; s.skills.trailcraft = 410;
-  s.wagons.push({ uid: 'w2', type_id: 'farm_wagon', hp: 55.5, guards: 1, cargo: { hard_tack: 40 }, location: 'omaha', trip: null });
+  s.wagons[0].cash = 4000; s.level = 4; s.xp = 250; s.skills.trailcraft = 410;
+  s.wagons.push({ uid: 'w2', type_id: 'farm_wagon', hp: 55.5, guards: 1, cargo: { hard_tack: 40 }, cash: 321, location: 'omaha', trip: null });
   s.log.push('Delivered something');
   s.contracts.active.push({ id: 'c1', tplId: 't', title: 'Run', goodId: 'hard_tack', qty: 3, fromId: 'omaha', toId: 'denver', reward: 99, deadlineMs: t + 5000, minLevel: 1 });
   s.meta = { rev: 12, savedAt_ms: t, deviceId: 'phone' };
@@ -58,7 +58,8 @@ const strip = (s) => { const c = JSON.parse(JSON.stringify(s)); delete c.towns; 
   // a bare save object (a localStorage dump) works too
   const bare = await transfer.decodeSave(JSON.stringify(s));
   assert.equal(bare.ok, true);
-  assert.equal(bare.state.cash, 4321);
+  assert.equal(bare.state.wagons[0].cash + bare.state.wagons[1].cash, 4321);
+  assert.deepEqual(bare.state.wagons.map((w) => w.cash), [4000, 321], 'each wagon keeps its own money through a save code');
 }
 
 // ---- messy pasting: whitespace, line wraps, surrounding spaces

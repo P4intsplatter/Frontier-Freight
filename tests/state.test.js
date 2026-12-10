@@ -54,7 +54,8 @@ const s2 = newGame(12345);
 assert.deepEqual(s1, s2);
 assert.equal(s1.version, 1);
 assert.equal(s1.seed, 12345);
-assert.equal(s1.cash, STARTING_CASH);
+assert.equal(s1.wagons[0].cash, STARTING_CASH, 'the starting money rides on the first wagon');
+assert.equal(s1.cash, undefined, 'there is no shared pool any more');
 assert.equal(s1.level, 1);
 assert.equal(s1.xp, 0);
 assert.equal(s1.lastTick_ms, 0);
@@ -86,7 +87,8 @@ const partial = {
 const migrated = migrate(partial);
 assert.equal(migrated.version, 1);
 assert.equal(migrated.seed, 99);
-assert.equal(migrated.cash, 1200);
+assert.equal(migrated.wagons[0].cash, 1200, 'an older save keeps one pool of money: it goes on the first wagon');
+assert.equal(migrated.cash, undefined);
 assert.equal(migrated.skills.trailcraft, 150);
 assert.equal(migrated.towns.omaha.stock.cornmeal, 40);
 assert.deepEqual(migrated.towns.omaha.shock, {});
@@ -102,7 +104,7 @@ globalThis.localStorage = {
 };
 
 assert.equal(load(), null);
-s1.cash = 875;
+s1.wagons[0].cash = 875;
 save(s1);
 const loaded = load();
 assert.deepEqual(loaded, s1);
@@ -118,4 +120,29 @@ delete globalThis.localStorage;
   base.wagons[0].cost = { flour: 3 };
   assert.equal(migrate(JSON.parse(JSON.stringify(base))).wagons[0].cost, undefined);
   console.log('state cost OK');
+}
+
+// new games start with shelves scaled to the market size, so the first visit is not a famine
+{
+  const { MARKET_VOLUME } = await import("../src/config.js");
+  const g = newGame(3);
+  for (const [t, econ] of Object.entries(economy)) {
+    for (const id of Object.keys(econ)) {
+      const core = (econ[id].prod + econ[id].cons) * 2 * MARKET_VOLUME;
+      const q = g.towns[t].stock[id];
+      assert.ok(q >= core - 1 && q <= Math.max(5, core + 10) + 1, `${t}/${id}: starting shelf ${q} should track ${core.toFixed(1)}`);
+    }
+  }
+  console.log("state shelves OK");
+}
+
+// money lives on each wagon and survives a save
+{
+  const old = { seed: 5, cash: 900, wagons: [{ uid: "a", type_id: "buckboard", cargo: {}, location: "omaha" }, { uid: "b", type_id: "buckboard", cargo: {}, location: "omaha" }] };
+  const m = migrate(old);
+  assert.deepEqual(m.wagons.map((w) => w.cash), [900, 0], "legacy cash goes on the first wagon, the rest start empty");
+  const split = migrate({ seed: 5, wagons: [{ uid: "a", type_id: "buckboard", cargo: {}, cash: 120.4 }, { uid: "b", type_id: "buckboard", cargo: {}, cash: 80 }, { uid: "c", type_id: "buckboard", cargo: {}, cash: "x" }, { uid: "d", type_id: "buckboard", cargo: {}, cash: -5 }] });
+  assert.deepEqual(split.wagons.map((w) => w.cash), [120, 80, 0, 0], "per-wagon money is kept, rounded, and never negative");
+  assert.equal(migrate(JSON.parse(JSON.stringify(split))).wagons[0].cash, 120, "and it round-trips");
+  console.log("wagon cash OK");
 }

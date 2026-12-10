@@ -183,3 +183,14 @@ small{font-size:14px;opacity:.8}
 .mk-list .hold{color:var(--pos);font-weight:700}
 
 .deal{margin:4px 0 2px;font-size:15px;padding:4px 8px;border-radius:6px;border-left:4px solid var(--gold);background:rgba(232,176,74,.16)}
+
+/* money rides on each wagon */
+#hud .purse{display:flex;flex-direction:column;line-height:1.05}
+#hud .tot{font-size:12px;opacity:.85}
+.moneybox{position:fixed;z-index:80}
+.moneybox .opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.moneybox .opts .btn{flex:1 1 90px}
+.modal.moneybox .btn[aria-pressed=true]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.modal.moneybox{background:#1c3550}
+.sellrow{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:6px}
+.cash-line b{color:var(--pos)}

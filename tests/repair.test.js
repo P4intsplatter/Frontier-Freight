@@ -13,8 +13,8 @@ const T0 = 1_000_000;
 const buck = data.wagons.find((w) => w.id === 'buckboard');
 const good = data.goods[0];
 const mk = (hp, cargo = {}, over = {}) => ({
-  cash: 1000, level: 1, skills: {},
-  wagons: [{ uid: 'w1', type_id: 'buckboard', hp, guards: 0, cargo, location: 'omaha', trip: null, ...over }],
+  level: 1, skills: {},
+  wagons: [{ uid: 'w1', type_id: 'buckboard', hp, guards: 0, cargo, cash: 1000, location: 'omaha', trip: null, ...over }],
 });
 
 // maxHp / canTravel threshold
@@ -69,13 +69,13 @@ const mk = (hp, cargo = {}, over = {}) => ({
   const cost = repair.repairCost(s.wagons[0]);
   const r = repair.repair(s, 'w1');
   assert.deepEqual([r.ok, r.cost], [true, cost]);
-  assert.equal(s.cash, 1000 - cost);
+  assert.equal(s.wagons[0].cash, 1000 - cost);
   assert.equal(s.wagons[0].hp, buck.durability);
   assert.equal(repair.repair(s, 'w1').error, 'ALREADY_FULL');
   assert.equal(repair.repair(s, 'nope').error, 'WAGON_NOT_FOUND');
 
   const poor = mk(10, { [good.id]: 1000 });
-  poor.cash = 0;
+  poor.wagons[0].cash = 0;
   assert.equal(repair.repair(poor, 'w1').error, 'INSUFFICIENT_CASH');
   assert.equal(poor.wagons[0].hp, 10);
 

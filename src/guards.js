@@ -29,7 +29,7 @@ export function quote(state, uid) {
   if (slots === 0) reason = 'NO_SLOTS';
   else if (!w.location || w.trip) reason = 'NOT_IN_TOWN';
   else if (guards >= slots) reason = 'FULL';
-  else if ((Number(state.cash) || 0) < GUARD_COST) reason = 'INSUFFICIENT_CASH';
+  else if ((Number(w.cash) || 0) < GUARD_COST) reason = 'INSUFFICIENT_CASH';
   return { guards, slots, cost: GUARD_COST, canHire: reason === '', reason };
 }
 
@@ -39,7 +39,7 @@ export function hire(state, uid) {
   if (!w) return { ok: false, error: 'WAGON_NOT_FOUND' };
   const q = quote(state, uid);
   if (!q.canHire) return { ok: false, error: q.reason };
-  state.cash -= GUARD_COST;
+  w.cash = Math.round(Number(w.cash) || 0) - GUARD_COST;
   w.guards = guardsOf(w) + 1;
   return { ok: true, cost: GUARD_COST };
 }

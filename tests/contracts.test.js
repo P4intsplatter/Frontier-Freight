@@ -14,8 +14,8 @@ const goods = list(data.goods, 'goods');
 const templates = list(data.contracts, 'contracts');
 
 const mkState = () => ({
-  version: 1, seed: 1, cash: 500, level: 1, xp: 0, skills: {},
-  wagons: [{ uid: 'w1', type_id: 'buckboard', hp: 100, guards: 0, cargo: {}, location: 'omaha', trip: null }],
+  version: 1, seed: 1, level: 1, xp: 0, skills: {},
+  wagons: [{ uid: 'w1', type_id: 'buckboard', hp: 100, guards: 0, cargo: {}, cash: 500, location: 'omaha', trip: null }],
   towns: {}, contracts: { active: [], available: [] }, lastTick_ms: 0, log: [],
 });
 
@@ -91,10 +91,10 @@ const NOW = 1_000_000;
 
   s.wagons[0].cargo = { [gid]: 5 };
   assert.equal(contracts.view(s, NOW).active[0].canDeliver, true);
-  const cash = s.cash;
+  const cash = s.wagons[0].cash;
   r = contracts.deliver(s, 'w1', 'a1', NOW);
   assert.deepEqual([r.ok, r.reward], [true, 120]);
-  assert.equal(s.cash, cash + 120);
+  assert.equal(s.wagons[0].cash, cash + 120);
   assert.equal(s.wagons[0].cargo[gid], 2);
   assert.equal(s.contracts.active.length, 0);
 
